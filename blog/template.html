@@ -168,10 +168,6 @@ table.fix tr:last-child td { border-bottom: 0; }
 .pkg ul { flex: 1; }
 .pkg .btn { margin-top: 16px; text-align: center; font-size: 15px; padding: 10px 16px; }
 .note { border-left: 4px solid var(--mark); background: var(--surface); padding: 14px 18px; margin: 24px 0; font-size: 16px; }
-.club-guide { margin: 40px 0 8px; padding: 24px 26px; border-radius: 12px; background: var(--surface); border: 1.5px solid var(--accent); }
-.club-guide .cg-eyebrow { font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
-.club-guide h2 { margin: 6px 0 8px; font-size: 24px; }
-.club-guide p { margin: 0 0 16px; font-size: 16px; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .btn { display: inline-block; font-family: var(--font-display); font-weight: 600; font-size: 16px; padding: 12px 22px; border-radius: 6px; background: var(--accent); color: var(--accent-ink); text-decoration: none; }
 .btn.ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
@@ -246,28 +242,18 @@ table.fix tr:last-child td { border-bottom: 0; }
 {{body}}
     </article>
 
-    {{club_guide}}
+
 
     {{faq}}
 
     {{sources}}
 
-    <section class="offer" id="offer">
-      <h2>Как подключить у вас</h2>
-      <div class="read">
-        <p>{{cta_lead}}</p>
-      </div>
-      <div class="pkgs">{{offers}}</div>
-      <div class="read">
-        <div class="note">Не знаете, с чего начать, — напишите мне в Telegram слово <span class="word">система</span>, посмотрим, какую рутину у вас можно отдать ИИ. Цены ориентировочные, итог зависит от объёма. Условия, гарантии и ограничения описаны в <a href="/iisystema/#offer">кейсе ii.systema</a>.</div>
-        <div class="cta-row">
-          <a class="btn" href="{{telegram}}" rel="noopener">Написать «система» в Telegram</a>
-          <a class="btn ghost" href="{{channel}}" rel="noopener">Канал с инструкциями</a>
-        </div>
-      </div>
-    </section>
+<section class="offer" id="offer"><div class="read">
+      <h2>Что из этого подойдёт тебе?</h2>
+      <p>За 60 минут разберём одну задачу из твоей работы. Покажу, с чего начать, как проверить результат и во сколько обойдутся сервисы. После встречи пришлю запись, конспект, слайды, промпт и план на неделю со скриншотами.</p>
+      <p><b>Личная консультация · 5 000 ₽ (≈ $60)</b></p><a class="btn" href="/konsultaciya/">Как проходит консультация →</a></div></section>
 
-    <section class="cases">
+      <section class="cases">
       <h2>Кейсы, на которых это проверено</h2>
       <ul>{{cases}}</ul>
     </section>
@@ -277,16 +263,19 @@ table.fix tr:last-child td { border-bottom: 0; }
     <p class="footer"><span>© {{year}} <a href="/">Пётр Соловаров</a></span><span><a href="/blog/">Блог</a> · <a href="/blog/rss.xml">RSS</a> · <a href="{{telegram}}" rel="noopener">Telegram</a></span></p>
   </main>
 </div>
-<script>
-// Клуб: с 1 января цена для новых — $79 (6 390 ₽), как на /club/ (страница статической сборки, поэтому меняем в браузере).
-if (Date.now() >= Date.parse('2027-01-01T00:00:00+03:00')) {
-  document.querySelectorAll('.js-club-price').forEach(function(el){ el.innerHTML = '6 390 ₽ <span class="usd">· $79</span> <small>в месяц</small>'; });
-  document.querySelectorAll('.js-club-term').forEach(function(el){ el.textContent = 'списывается раз в месяц, отменить можно в любой момент'; });
-}
-// Плашка «Инструкция в клубе»: какая тема ведёт людей в клуб — цель в Метрике.
-document.querySelectorAll('.js-club-guide').forEach(function(a){
-  a.addEventListener('click', function(){ if (window.ym) ym(113666612, 'reachGoal', 'club_guide_' + a.dataset.guide); });
-});
-</script>
+<!-- seller:start -->
+<div class="ii-seller" role="contentinfo" aria-label="Исполнитель и документы" style="position:relative;z-index:1;display:block;box-sizing:border-box;width:100%;padding:30px 6% 104px;background:#1e1e1c;color:#faf8f2;text-align:left;font:15px/1.6 Arial,sans-serif;overflow-wrap:anywhere">
+<div style="max-width:1160px;margin:0 auto">
+<strong style="font:700 17px/1.5 Arial,sans-serif;color:#fff">Исполнитель — Галочкин Пётр Игоревич</strong> · ИНН 381296231251<br>
+Личная консультация по ИИ · 60 минут · 5 000 ₽ за встречу<br>
+Место оказания услуги — онлайн в Telegram или Zoom. Запись на сайте petrsolovarov.ru.<br>
+Для связи и обращений <a style="color:#e4ff66;text-decoration:underline" href="mailto:petr.solovarov@gmail.com">petr.solovarov@gmail.com</a> · <a style="color:#e4ff66;text-decoration:underline" href="https://t.me/solovarov">@solovarov</a>
+<div style="display:flex;flex-wrap:wrap;gap:8px 22px;border-top:1px solid #ffffff44;padding-top:16px;margin-top:18px"><a style="color:#fff;text-decoration:underline;text-underline-offset:3px" href="/konsultaciya/">Программа и запись</a>
+<a style="color:#fff;text-decoration:underline;text-underline-offset:3px" href="/oferta/">Публичная оферта</a>
+<a style="color:#fff;text-decoration:underline;text-underline-offset:3px" href="/oferta/#refund">Оплата и возврат</a>
+<a style="color:#fff;text-decoration:underline;text-underline-offset:3px" href="/privacy/">Политика конфиденциальности</a>
+<a style="color:#fff;text-decoration:underline;text-underline-offset:3px" href="/consent/">Согласие на обработку данных</a>
+</div></div></div>
+<!-- seller:end -->
 </body>
 </html>

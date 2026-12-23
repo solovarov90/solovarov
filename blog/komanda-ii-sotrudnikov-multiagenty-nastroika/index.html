@@ -49,7 +49,7 @@
    "datePublished": "2026-11-10",
    "dateModified": "2026-11-12",
    "inLanguage": "ru-RU",
-   "wordCount": 4889,
+   "wordCount": 4856,
    "articleSection": "Автоматизация",
    "author": {
     "@id": "https://petrsolovarov.ru/#person"
@@ -299,10 +299,6 @@ table.fix tr:last-child td { border-bottom: 0; }
 .pkg ul { flex: 1; }
 .pkg .btn { margin-top: 16px; text-align: center; font-size: 15px; padding: 10px 16px; }
 .note { border-left: 4px solid var(--mark); background: var(--surface); padding: 14px 18px; margin: 24px 0; font-size: 16px; }
-.club-guide { margin: 40px 0 8px; padding: 24px 26px; border-radius: 12px; background: var(--surface); border: 1.5px solid var(--accent); }
-.club-guide .cg-eyebrow { font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
-.club-guide h2 { margin: 6px 0 8px; font-size: 24px; }
-.club-guide p { margin: 0 0 16px; font-size: 16px; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .btn { display: inline-block; font-family: var(--font-display); font-weight: 600; font-size: 16px; padding: 12px 22px; border-radius: 6px; background: var(--accent); color: var(--accent-ink); text-decoration: none; }
 .btn.ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
@@ -363,7 +359,7 @@ table.fix tr:last-child td { border-bottom: 0; }
     <p class="lead">ИИ-сотрудник для бизнеса: как настроить, чтобы несколько агентов не болтали вместо работы. Регламент до 200 строк, конвейер шагов и отчёт из трёх колонок.</p>
     <div class="byline">
       <img src="https://petrsolovarov.ru/photo_2025-10-16_22-35-32.jpg" alt="Пётр Соловаров" width="44" height="44" loading="eager">
-      <div class="meta-line"><b>Пётр Соловаров</b>Опубликовано <time datetime="2026-11-10">10 ноября 2026</time> · обновлено <time datetime="2026-11-12">12 ноября 2026</time> · 4 889 слов</div>
+      <div class="meta-line"><b>Пётр Соловаров</b>Опубликовано <time datetime="2026-11-10">10 ноября 2026</time> · обновлено <time datetime="2026-11-12">12 ноября 2026</time> · 4 856 слов</div>
     </div>
   </header>
 
@@ -681,31 +677,20 @@ table.fix tr:last-child td { border-bottom: 0; }
 <li><strong>Добавь проверку и человека.</strong> После агента-исполнителя поставь проверку: отдельную модель, правило или чек-лист. Замечания возвращают работу исполнителю, не больше двух раз. Всё, что уходит клиенту или меняет рабочую систему, применяется только по твоей кнопке.</li>
 </ol>
 <p>Когда первый шаг работает, добавляй следующий в ту же цепочку: исполнитель, проверка, человек. Каждый новый агент получает свою инструкцию и свою сессию, общий чат им не нужен. Как это выглядит на целом проекте, показано в <a href="/iisystema/">кейсе ii.systema</a>.</p>
-<p>Если хочешь автоматизировать процессы без бесконечной ручной перепроверки, напиши «система» мне в личку <a href="https://t.me/solovarov">t.me/solovarov</a>. Посмотрим, что у тебя можно отдать ИИ и как выстроить надёжный конвейер задач.</p>
     </article>
 
-    <aside class="club-guide" aria-label="Инструкция в клубе"><div class="cg-eyebrow">Пошаговая инструкция в Клубе ii.systema</div><h2>AGENTS.md: правила для ИИ в проекте</h2><p>Шаблон из семи правил и опыт «одна задача с файлом и без»: код в 2,4 раза короче. Две ошибки с разрешениями, на которых застревают все.</p><a class="btn js-club-guide" data-guide="agents-md" href="/club/?from=guide-agents-md">Смотреть в клубе →</a></aside>
+
 
     <section class="faq" id="faq"><h2>Частые вопросы</h2><div class="qa"><h3 id="faq-1">Зачем делить задачи между несколькими ИИ-агентами, если можно использовать один чат?</h3><p>Один чат на всё быстро разрастается, и модель хуже видит то, что было в середине разговора. Когда у каждого шага своя короткая инструкция и своя сессия, агент держит в голове только свою часть. У меня так работают сценарии роликов, проверка штампов и статьи блога, каждый шаг отдельным запуском.</p></div><div class="qa"><h3 id="faq-2">Почему агенты начинают галлюцинировать при длинном диалоге?</h3><p>Длинная сессия забивает контекст, и факты из начала работы теряются в середине. Debashish Ghosal 09.11.2026 описал агента, который через 20 минут работы отчитался о зелёных тестах, хотя тесты вообще не запускались. Лечится внешней проверкой и коротким файлом состояния, куда агент пишет только проверенные факты.</p></div><div class="qa"><h3 id="faq-3">Как ограничить размер инструкций для ИИ-сотрудника?</h3><p>Держи файл правил AGENTS.md или CLAUDE.md в пределах 150–200 строк и пиши глаголами действия. Файл читается при каждом запуске, поэтому длинный регламент тратит лимит и размывает внимание. Подробности выноси в отдельные навыки, которые агент открывает только под задачу.</p></div><div class="qa"><h3 id="faq-4">Что делать, если ИИ-агент упёрся в лимит сообщений посреди процесса?</h3><p>Сохраняй номер сессии и продолжай ту же сессию после сброса лимита. В Claude Code это флаг --resume, агент помнит решения и не повторяет готовые шаги. У меня 01.10.2026 так продолжились три монтажа после сброса лимита в 16:39, без моего участия.</p></div><div class="qa"><h3 id="faq-5">Нужно ли программировать, чтобы настроить маршрутизацию задач между агентами?</h3><p>Простую цепочку можно собрать в Make или n8n без кода: запись заявки в таблицу, потом запрос к нейросети, потом уведомление человеку. Очередь, автопродолжение после лимита и отчёты из облачных сессий я собирал уже кодом, на Python и Claude Code.</p></div><div class="qa"><h3 id="faq-6">Как проверять ночную автономную работу ИИ-сотрудников за одну минуту?</h3><p>Требуй от агента в конце отчёт в трёх полях, Статус, Результат и Ссылки, в строке базы Notion. Статус один из трёх, Готово, Нужен ты или Не вышло, а в Результате отдельно написано, что агент не проверил. Утром ты читаешь статусы и открываешь только строки с вопросом или ошибкой.</p></div><div class="qa"><h3 id="faq-7">Сколько стоит держать ИИ-сотрудника на сервере?</h3><p>Сервер для ботов у меня стоит от 500 рублей в месяц, основная работа идёт по подписке Claude. Резерв через платный API включается только при лимите и ограничен потолком 3 доллара в сутки. Клиентская система «Второй мозг» с платным софтом выходит около 22 000–25 000 рублей в месяц.</p></div></section>
 
     <section class="sources" id="sources"><h2>Источники</h2><ul><li><a href="https://dev.to/debashish_ghosal/why-your-ai-agent-is-brilliant-for-20-minutes-and-then-starts-lying-232j" rel="noopener">Debashish Ghosal, «Why Your AI Agent Is Brilliant for 20 Minutes and Then Starts Lying», DEV Community</a> <span>опубликовано 09.11.2026; агент через 20 минут сообщил о тестах, которые не запускались; файл состояния и внешняя проверка</span></li><li><a href="https://dev.to/elliot_brenya/i-gave-my-startup-6-ai-employees-they-talked-more-than-they-worked-480p" rel="noopener">Elliot Brenya sarfo, «I Gave My Startup 6 AI Employees. They Talked More Than They Worked.», DEV Community</a> <span>опубликовано 09.11.2026; шесть ИИ-сотрудников, 330 строк чата и 75 сделанных дел за первую неделю</span></li><li><a href="https://app.notion.com/p/AGENTS-md-7-3f3dfdb14822814da13ad4e0b76816c1" rel="noopener">Шаблон AGENTS.md и 7 правил для ИИ-разработчиков и бизнеса (Notion, 08.10.2026)</a> <span>длина файла правил 150–200 строк, правила глаголами действия</span></li><li><a href="https://app.notion.com/p/AGENTS-md-Watch-Claude-Code-40cdfdb1482281c5914ee676a2613e8f" rel="noopener">Журнал изменений ii.systema, колоды AGENTS.md, Watch и плагины (Notion, 02.11.2026)</a> <span>опыт с одной задачей, 36 строк без файла правил и 15 с файлом</span></li><li><a href="https://app.notion.com/p/3-408dfdb1482281fca974e7b5259e360c" rel="noopener">План Б для ИИ-бота, 3 шага защиты от сбоев (Notion, 29.10.2026)</a> <span>сохранить заявку в CRM или таблицу до запроса к нейросети</span></li><li><a href="https://petrsolovarov.ru/blog/claude-code-kak-sotrudnik-v-telegram/" rel="noopener">Claude Code как сотрудник в Telegram (petrsolovarov.ru, 21.10.2026)</a> <span>лимит на шаге 4 из 7, --resume, два бота на одной подписке с 18.10.2026</span></li><li><a href="https://petrsolovarov.ru/blog/claude-code-agent-telegram-server/" rel="noopener">Как запустить Claude Code в Telegram на своём сервере (petrsolovarov.ru, 31.10.2026)</a> <span>сервер 2 ядра, две задачи одновременно, потолок 90 минут на задачу</span></li><li><a href="https://petrsolovarov.ru/blog/pochemu-limit-claude-bystro-konchaetsya/" rel="noopener">Почему лимит Claude по подписке кончается к обеду (petrsolovarov.ru, 31.10.2026)</a> <span>резерв на API Sonnet 5.5 с потолком $3 в сутки, ошибка раннера REEL-61</span></li><li><a href="https://github.com/solovarov90/ii-systema/blob/main/brain-bot/README.md" rel="noopener">README бота «Мозг» в репозитории ii-systema</a> <span>статусы облачных задач, отчёт Статус / Результат / Ссылки, напоминание через 2 часа без отчёта</span></li><li><a href="https://petrsolovarov.ru/blog/media-konveyer-na-ii/" rel="noopener">Медиа-конвейер на ИИ (petrsolovarov.ru, 18.10.2026)</a> <span>сервер для ботов от 500 ₽ в месяц</span></li><li><a href="https://petrsolovarov.ru/iisystema/" rel="noopener">Кейс ii.systema</a> <span>вся система целиком</span></li></ul></section>
 
-    <section class="offer" id="offer">
-      <h2>Как подключить у вас</h2>
-      <div class="read">
-        <p>Я настраиваю ИИ-сотрудника под одну твою рутину целиком, с регламентом, очередью, отчётом и проверкой человеком. Потом можно добавить следующий шаг конвейера или сопровождение.</p>
-      </div>
-      <div class="pkgs"><div class="pkg"><h3>Консультация</h3><div class="price">5 000 ₽ <span class="usd">· $65</span></div><div class="term">60 минут в Telegram или Zoom</div><ul><li>Разбираем вашу задачу и рутину, которую можно отдать ИИ</li><li>Какие инструменты взять и сколько они стоят в месяц</li><li>План внедрения по шагам: что сделать самому, что заказать</li></ul><a class="btn ghost" href="https://t.me/iisystema_producer_bot?start=consult" rel="noopener">Оплатить консультацию</a></div><div class="pkg main"><h3>Внедрение под ключ</h3><div class="price">от 90 000 ₽ <span class="usd">· от $1 150</span></div><div class="term">1–3 недели, разово</div><ul><li>Собираю систему из статьи под ваши задачи на вашем сервере и вашей подписке</li><li>Telegram-бот, права, очередь, резерв на случай лимита, учёт в Notion</li><li>Обучение сотрудника и 30 дней сопровождения, консультация засчитывается</li></ul><a class="btn" href="https://t.me/solovarov" rel="noopener">Обсудить внедрение</a></div><div class="pkg"><h3>Сопровождение</h3><div class="price">29 000 ₽ <span class="usd">· $365</span> <small>в месяц</small></div><div class="term">после запуска, отмена в любой месяц</div><ul><li>Слежу, чтобы система работала, и чиню поломки</li><li>Обновляю правила под новые возможности нейросетей</li><li>Еженедельный отчёт и до четырёх часов доработок</li></ul><a class="btn ghost" href="https://t.me/solovarov" rel="noopener">Обсудить сопровождение</a></div><div class="pkg"><h3>Клуб ii.systema</h3><div class="price js-club-price">3 990 ₽ <span class="usd">· $50</span> <small>в месяц</small></div><div class="term js-club-term">цена основателя до 31 декабря, списывается раз в месяц, отменить можно в любой момент</div><ul><li>Каждую неделю — одна сборка из моей системы, которую повторите у себя</li><li>Разбор вашей задачи и созвон раз в две недели</li><li>Чат участников и библиотека со стартовым набором</li></ul><a class="btn ghost" href="/club/">Вступить в клуб</a></div></div>
-      <div class="read">
-        <div class="note">Не знаете, с чего начать, — напишите мне в Telegram слово <span class="word">система</span>, посмотрим, какую рутину у вас можно отдать ИИ. Цены ориентировочные, итог зависит от объёма. Условия, гарантии и ограничения описаны в <a href="/iisystema/#offer">кейсе ii.systema</a>.</div>
-        <div class="cta-row">
-          <a class="btn" href="https://t.me/solovarov" rel="noopener">Написать «система» в Telegram</a>
-          <a class="btn ghost" href="https://t.me/solovarovp" rel="noopener">Канал с инструкциями</a>
-        </div>
-      </div>
-    </section>
+<section class="offer" id="offer"><div class="read">
+      <h2>Что из этого подойдёт тебе?</h2>
+      <p>За 60 минут разберём одну задачу из твоей работы. Покажу, с чего начать, как проверить результат и во сколько обойдутся сервисы. После встречи пришлю запись, конспект, слайды, промпт и план на неделю со скриншотами.</p>
+      <p><b>Личная консультация · 5 000 ₽ (≈ $60)</b></p><a class="btn" href="/konsultaciya/">Как проходит консультация →</a></div></section>
 
-    <section class="cases">
+      <section class="cases">
       <h2>Кейсы, на которых это проверено</h2>
       <ul><li><a href="/iisystema/">Кейс ii.systema: медиа-конвейер на ИИ</a><span>44 ролика за 14 дней, 170 942 просмотра, воронка по кодовому слову</span></li><li><a href="/vetctschool/">Кейс VetCTschool: голосовой чеклист для ветеринарных радиологов</a><span>4 622 заключения КТ стали проверяемой базой знаний</span></li></ul>
     </section>
@@ -715,16 +700,19 @@ table.fix tr:last-child td { border-bottom: 0; }
     <p class="footer"><span>© 2026 <a href="/">Пётр Соловаров</a></span><span><a href="/blog/">Блог</a> · <a href="/blog/rss.xml">RSS</a> · <a href="https://t.me/solovarov" rel="noopener">Telegram</a></span></p>
   </main>
 </div>
-<script>
-// Клуб: с 1 января цена для новых — $79 (6 390 ₽), как на /club/ (страница статической сборки, поэтому меняем в браузере).
-if (Date.now() >= Date.parse('2027-01-01T00:00:00+03:00')) {
-  document.querySelectorAll('.js-club-price').forEach(function(el){ el.innerHTML = '6 390 ₽ <span class="usd">· $79</span> <small>в месяц</small>'; });
-  document.querySelectorAll('.js-club-term').forEach(function(el){ el.textContent = 'списывается раз в месяц, отменить можно в любой момент'; });
-}
-// Плашка «Инструкция в клубе»: какая тема ведёт людей в клуб — цель в Метрике.
-document.querySelectorAll('.js-club-guide').forEach(function(a){
-  a.addEventListener('click', function(){ if (window.ym) ym(113666612, 'reachGoal', 'club_guide_' + a.dataset.guide); });
-});
-</script>
+<!-- seller:start -->
+<div class="ii-seller" role="contentinfo" aria-label="Исполнитель и документы" style="position:relative;z-index:1;display:block;box-sizing:border-box;width:100%;padding:30px 6% 104px;background:#1e1e1c;color:#faf8f2;text-align:left;font:15px/1.6 Arial,sans-serif;overflow-wrap:anywhere">
+<div style="max-width:1160px;margin:0 auto">
+<strong style="font:700 17px/1.5 Arial,sans-serif;color:#fff">Исполнитель — Галочкин Пётр Игоревич</strong> · ИНН 381296231251<br>
+Личная консультация по ИИ · 60 минут · 5 000 ₽ за встречу<br>
+Место оказания услуги — онлайн в Telegram или Zoom. Запись на сайте petrsolovarov.ru.<br>
+Для связи и обращений <a style="color:#e4ff66;text-decoration:underline" href="mailto:petr.solovarov@gmail.com">petr.solovarov@gmail.com</a> · <a style="color:#e4ff66;text-decoration:underline" href="https://t.me/solovarov">@solovarov</a>
+<div style="display:flex;flex-wrap:wrap;gap:8px 22px;border-top:1px solid #ffffff44;padding-top:16px;margin-top:18px"><a style="color:#fff;text-decoration:underline;text-underline-offset:3px" href="/konsultaciya/">Программа и запись</a>
+<a style="color:#fff;text-decoration:underline;text-underline-offset:3px" href="/oferta/">Публичная оферта</a>
+<a style="color:#fff;text-decoration:underline;text-underline-offset:3px" href="/oferta/#refund">Оплата и возврат</a>
+<a style="color:#fff;text-decoration:underline;text-underline-offset:3px" href="/privacy/">Политика конфиденциальности</a>
+<a style="color:#fff;text-decoration:underline;text-underline-offset:3px" href="/consent/">Согласие на обработку данных</a>
+</div></div></div>
+<!-- seller:end -->
 </body>
 </html>

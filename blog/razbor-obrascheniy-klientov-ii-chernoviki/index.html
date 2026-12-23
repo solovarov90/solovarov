@@ -49,7 +49,7 @@
    "datePublished": "2026-11-09",
    "dateModified": "2026-11-11",
    "inLanguage": "ru-RU",
-   "wordCount": 4841,
+   "wordCount": 4795,
    "articleSection": "Продажи и заявки",
    "author": {
     "@id": "https://petrsolovarov.ru/#person"
@@ -299,10 +299,6 @@ table.fix tr:last-child td { border-bottom: 0; }
 .pkg ul { flex: 1; }
 .pkg .btn { margin-top: 16px; text-align: center; font-size: 15px; padding: 10px 16px; }
 .note { border-left: 4px solid var(--mark); background: var(--surface); padding: 14px 18px; margin: 24px 0; font-size: 16px; }
-.club-guide { margin: 40px 0 8px; padding: 24px 26px; border-radius: 12px; background: var(--surface); border: 1.5px solid var(--accent); }
-.club-guide .cg-eyebrow { font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
-.club-guide h2 { margin: 6px 0 8px; font-size: 24px; }
-.club-guide p { margin: 0 0 16px; font-size: 16px; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .btn { display: inline-block; font-family: var(--font-display); font-weight: 600; font-size: 16px; padding: 12px 22px; border-radius: 6px; background: var(--accent); color: var(--accent-ink); text-decoration: none; }
 .btn.ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
@@ -363,7 +359,7 @@ table.fix tr:last-child td { border-bottom: 0; }
     <p class="lead">Нейросеть для обработки обращений клиентов: как ИИ сортирует заявки, готовит черновик ответа по базе знаний, а человек отправляет его в один клик. Схема, кейс и поломки.</p>
     <div class="byline">
       <img src="https://petrsolovarov.ru/photo_2025-10-16_22-35-32.jpg" alt="Пётр Соловаров" width="44" height="44" loading="eager">
-      <div class="meta-line"><b>Пётр Соловаров</b>Опубликовано <time datetime="2026-11-09">9 ноября 2026</time> · обновлено <time datetime="2026-11-11">11 ноября 2026</time> · 4 841 слов</div>
+      <div class="meta-line"><b>Пётр Соловаров</b>Опубликовано <time datetime="2026-11-09">9 ноября 2026</time> · обновлено <time datetime="2026-11-11">11 ноября 2026</time> · 4 795 слов</div>
     </div>
   </header>
 
@@ -637,31 +633,21 @@ table.fix tr:last-child td { border-bottom: 0; }
 <li><strong>Защита переписки.</strong> Обезличивание и журнал обращений к ИИ, если в переписке имена, телефоны и адреса клиентов.</li>
 </ol>
 <p>Чего я не обещаю: конкретного сокращения времени ответа в разах. Замера «до и после» по времени ответа у меня пока нет, и цифру я не называю. Зато есть проверяемая планка приёмки: база знаний отвечает на контрольные вопросы, а карточки закрываются действием менеджера.</p>
-<p>Если хочешь начать сам, без кода, сделай три вещи на этой неделе. Заведи таблицу, куда руками или через Make пишется каждое обращение. Собери страницу с частыми вопросами и правильными ответами. Вставь её в Claude или ChatGPT вместе с двумя правилами из шага 3 и неделю отвечай клиентам только через черновики. Через неделю будет видно, сколько черновиков ты отправил без правок. Если захочешь собрать то же самое под твой поток с карточками и базой знаний, напиши мне слово «система» в личку <a href="https://t.me/solovarov">t.me/solovarov</a>. Посмотрим, как устроены обращения в твоём деле и что можно безопасно перевести на ИИ с проверкой в один клик.</p>
+<p>Если хочешь начать сам, без кода, сделай три вещи на этой неделе. Заведи таблицу, куда руками или через Make пишется каждое обращение. Собери страницу с частыми вопросами и правильными ответами. Вставь её в Claude или ChatGPT вместе с двумя правилами из шага 3 и неделю отвечай клиентам только через черновики. Через неделю будет видно, сколько черновиков ты отправил без правок.</p>
     </article>
 
-    
+
 
     <section class="faq" id="faq"><h2>Частые вопросы</h2><div class="qa"><h3 id="faq-1">Что делать, если клиент задал вопрос, которого нет в базе знаний компании?</h3><p>Модель не должна додумывать. В правилах прямо написано отвечать только по регламенту, а при нехватке данных ставить метку «Сомневаюсь». Такой черновик уходит человеку, он отвечает сам, и хороший ответ потом становится новой карточкой в базе знаний после подтверждения администратора.</p></div><div class="qa"><h3 id="faq-2">Как защитить коммерческую тайну и персональные данные клиентов при передаче текста в нейросеть?</h3><p>Ставить слой обезличивания между перепиской и нейросетью. В проекте JE 3.0 переписка хранится на сервере компании, перед отправкой в ИИ настоящие значения заменяются метками, а каждое обращение к модели пишется в журнал. Настоящие имена возвращаются только внутри компании, в черновике для менеджера.</p></div><div class="qa"><h3 id="faq-3">Сколько времени уходит у сотрудника на модерацию черновика ответа?</h3><p>Точного замера по времени у меня нет, поэтому цифру не называю. Устроено так, чтобы проверка была одним действием, кнопкой «Отправить» или правкой словами. А читать нужно только черновики с меткой «Сомневаюсь» и темы про деньги, договоры и жалобы.</p></div><div class="qa"><h3 id="faq-4">Можно ли подключить такую систему, если переписка идёт одновременно в Telegram, WhatsApp и на почте?</h3><p>Да, схема от канала не зависит. Каждое сообщение сначала попадает в одну таблицу или CRM, дальше с ним работают одинаково. Мои проекты живут в Telegram, а в инструкции «План Б для ИИ-бота» показано, как поставить запись в таблицу сразу после вебхука Telegram или WhatsApp в Make или n8n.</p></div><div class="qa"><h3 id="faq-5">Какая модель лучше справляется с генерацией черновиков ответов для бизнеса?</h3><p>Черновики для клиентов у меня пишет Claude Opus по подписке, тексты попроще и запасной путь закрывает Gemini. Выбирать лучше на своих задачах. Возьми десяток настоящих обращений, прогони их через две модели и посмотри, какой ответ ты отправил бы без правок.</p></div><div class="qa"><h3 id="faq-6">Что произойдет, если облако нейросети упадет или временно не ответит?</h3><p>Заявка не потеряется, если её записать в базу до запроса к нейросети. Дальше бот переключается на запасную модель другой компании, а если не отвечают обе, клиент получает честный автоответ, что сообщение принято. Таймаут основной модели стоит держать в пределах 10–15 секунд.</p></div><div class="qa"><h3 id="faq-7">Почему бы не дать ИИ отвечать клиентам самому, без человека?</h3><p>Модели ошибаются уверенно, и клиент видит такую ошибку сразу. Поэтому в моих проектах бот клиентам сам не пишет, сообщение уходит после кнопки человека. Автоматически можно отпускать только типовые ответы с меткой «Уверен», и то с выборочной проверкой 3–5 случайных ответов дважды в неделю.</p></div></section>
 
     <section class="sources" id="sources"><h2>Источники</h2><ul><li><a href="https://petrsolovarov.ru/je30/" rel="noopener">Кейс JE 3.0 на petrsolovarov.ru</a> <span>сотни клиентов в Telegram-группах, правило «решает человек», обезличивание, до 10 карточек в день, около 2 центов за ответ, 8 из 10 контрольных вопросов; данные на 18.10.2026</span></li><li><a href="https://github.com/solovarov90/je30-server/blob/main/scripts/waiting.py" rel="noopener">Модуль «Клиент ждёт ответа» проекта JE 3.0</a> <span>проверка каждые 15 минут, два режима ожидания, рабочее время 9–21 МСК; закрытый репозиторий, состояние на 19.10.2026</span></li><li><a href="https://app.notion.com/p/JE-3-0-26-10-5-405dfdb14822818bbf51ed5f4f79dfd2" rel="noopener">Журнал изменений, замечания менеджеров JE 3.0</a> <span>карточка «клиент ждёт ответа» дублирует обход менеджеров каждые 25–30 минут; 26.10.2026</span></li><li><a href="https://app.notion.com/p/JE-3-0-a-407dfdb14822812cac88cadb127fefd6" rel="noopener">Журнал изменений, авто-принятие карточек JE 3.0</a> <span>карточка закрывается сама через 20 рабочих минут после закрытого разговора; 28.10.2026</span></li><li><a href="https://app.notion.com/p/407dfdb148228127a1aac70551e43fa9" rel="noopener">Как перестать проверять каждый ответ ИИ: два правила для ассистента</a> <span>метки «Уверен / Сомневаюсь», деньги, договоры и жалобы всегда на проверку, 3–5 случайных ответов дважды в неделю; 28.10.2026</span></li><li><a href="https://app.notion.com/p/3-408dfdb1482281fca974e7b5259e360c" rel="noopener">План Б для ИИ-бота: 3 шага защиты от сбоев</a> <span>запись заявки до запроса к нейросети, запасная модель, таймаут 10–15 секунд, автоответ при полном сбое; 29.10.2026</span></li><li><a href="https://app.notion.com/p/Notion-JE-3-0-409dfdb1482281b192ede0ba783e38ff" rel="noopener">Журнал изменений, вопросы клиентов в боте «Мозг»</a> <span>вопрос клиента разбирается по коду, Notion и базе знаний, черновик уходит в группу после подтверждения; 30.10.2026</span></li><li><a href="https://github.com/solovarov90/ii-systema/blob/main/brain-bot/README.md" rel="noopener">README бота «Мозг», карточка пачки и вопросы клиентов</a> <span>разбор после 3 минут тишины, пачка из 35 сообщений 29.10.2026 одной карточкой; закрытый репозиторий, состояние на 05.11.2026</span></li><li><a href="https://app.notion.com/p/Instagram-40fdfdb14822817394a9e95b0c0b3557" rel="noopener">Журнал изменений, ответы в директе Instagram</a> <span>2 661 человек написали «система», ответы в директе никто не видел, карточки и черновики Петру; 05.11.2026</span></li><li><a href="https://app.notion.com/p/40cdfdb14822818eb5a5f64ce79d4249" rel="noopener">Посты канала: что отвечаю на сотни сообщений в личке</a> <span>почти 1000 человек прислали кодовое слово, диалоги разбирал сам с телефона; 02.11.2026</span></li><li><a href="https://arxiv.org/abs/2610.31662" rel="noopener">Gibbs, Han, Tibshirani, Zrnic. Reliable AI-Assisted Decisions via Selective Auditing (arXiv:2610.31662)</a> <span>препринт от 22.10.2026 о выборочной проверке решений ИИ по оценке уверенности</span></li></ul></section>
 
-    <section class="offer" id="offer">
-      <h2>Как подключить у вас</h2>
-      <div class="read">
-        <p>Я собираю такую схему под твой поток обращений: сохраняю заявки, подключаю базу знаний и правила проверки, а черновики приходят менеджеру в Telegram с кнопкой отправки.</p>
-      </div>
-      <div class="pkgs"><div class="pkg"><h3>Консультация</h3><div class="price">5 000 ₽ <span class="usd">· $65</span></div><div class="term">60 минут в Telegram или Zoom</div><ul><li>Разбираем вашу задачу и рутину, которую можно отдать ИИ</li><li>Какие инструменты взять и сколько они стоят в месяц</li><li>План внедрения по шагам: что сделать самому, что заказать</li></ul><a class="btn ghost" href="https://t.me/iisystema_producer_bot?start=consult" rel="noopener">Оплатить консультацию</a></div><div class="pkg main"><h3>Внедрение под ключ</h3><div class="price">от 90 000 ₽ <span class="usd">· от $1 150</span></div><div class="term">1–3 недели, разово</div><ul><li>Собираю систему из статьи под ваши задачи на вашем сервере и вашей подписке</li><li>Telegram-бот, права, очередь, резерв на случай лимита, учёт в Notion</li><li>Обучение сотрудника и 30 дней сопровождения, консультация засчитывается</li></ul><a class="btn" href="https://t.me/solovarov" rel="noopener">Обсудить внедрение</a></div><div class="pkg"><h3>Сопровождение</h3><div class="price">29 000 ₽ <span class="usd">· $365</span> <small>в месяц</small></div><div class="term">после запуска, отмена в любой месяц</div><ul><li>Слежу, чтобы система работала, и чиню поломки</li><li>Обновляю правила под новые возможности нейросетей</li><li>Еженедельный отчёт и до четырёх часов доработок</li></ul><a class="btn ghost" href="https://t.me/solovarov" rel="noopener">Обсудить сопровождение</a></div><div class="pkg"><h3>Клуб ii.systema</h3><div class="price js-club-price">3 990 ₽ <span class="usd">· $50</span> <small>в месяц</small></div><div class="term js-club-term">цена основателя до 31 декабря, списывается раз в месяц, отменить можно в любой момент</div><ul><li>Каждую неделю — одна сборка из моей системы, которую повторите у себя</li><li>Разбор вашей задачи и созвон раз в две недели</li><li>Чат участников и библиотека со стартовым набором</li></ul><a class="btn ghost" href="/club/">Вступить в клуб</a></div></div>
-      <div class="read">
-        <div class="note">Не знаете, с чего начать, — напишите мне в Telegram слово <span class="word">система</span>, посмотрим, какую рутину у вас можно отдать ИИ. Цены ориентировочные, итог зависит от объёма. Условия, гарантии и ограничения описаны в <a href="/iisystema/#offer">кейсе ii.systema</a>.</div>
-        <div class="cta-row">
-          <a class="btn" href="https://t.me/solovarov" rel="noopener">Написать «система» в Telegram</a>
-          <a class="btn ghost" href="https://t.me/solovarovp" rel="noopener">Канал с инструкциями</a>
-        </div>
-      </div>
-    </section>
+<section class="offer" id="offer"><div class="read">
+      <h2>Что из этого подойдёт тебе?</h2>
+      <p>За 60 минут разберём одну задачу из твоей работы. Покажу, с чего начать, как проверить результат и во сколько обойдутся сервисы. После встречи пришлю запись, конспект, слайды, промпт и план на неделю со скриншотами.</p>
+      <p><b>Личная консультация · 5 000 ₽ (≈ $60)</b></p><a class="btn" href="/konsultaciya/">Как проходит консультация →</a></div></section>
 
-    <section class="cases">
+      <section class="cases">
       <h2>Кейсы, на которых это проверено</h2>
       <ul><li><a href="/iisystema/">Кейс ii.systema: медиа-конвейер на ИИ</a><span>44 ролика за 14 дней, 170 942 просмотра, воронка по кодовому слову</span></li><li><a href="/vetctschool/">Кейс VetCTschool: голосовой чеклист для ветеринарных радиологов</a><span>4 622 заключения КТ стали проверяемой базой знаний</span></li></ul>
     </section>
@@ -671,16 +657,19 @@ table.fix tr:last-child td { border-bottom: 0; }
     <p class="footer"><span>© 2026 <a href="/">Пётр Соловаров</a></span><span><a href="/blog/">Блог</a> · <a href="/blog/rss.xml">RSS</a> · <a href="https://t.me/solovarov" rel="noopener">Telegram</a></span></p>
   </main>
 </div>
-<script>
-// Клуб: с 1 января цена для новых — $79 (6 390 ₽), как на /club/ (страница статической сборки, поэтому меняем в браузере).
-if (Date.now() >= Date.parse('2027-01-01T00:00:00+03:00')) {
-  document.querySelectorAll('.js-club-price').forEach(function(el){ el.innerHTML = '6 390 ₽ <span class="usd">· $79</span> <small>в месяц</small>'; });
-  document.querySelectorAll('.js-club-term').forEach(function(el){ el.textContent = 'списывается раз в месяц, отменить можно в любой момент'; });
-}
-// Плашка «Инструкция в клубе»: какая тема ведёт людей в клуб — цель в Метрике.
-document.querySelectorAll('.js-club-guide').forEach(function(a){
-  a.addEventListener('click', function(){ if (window.ym) ym(113666612, 'reachGoal', 'club_guide_' + a.dataset.guide); });
-});
-</script>
+<!-- seller:start -->
+<div class="ii-seller" role="contentinfo" aria-label="Исполнитель и документы" style="position:relative;z-index:1;display:block;box-sizing:border-box;width:100%;padding:30px 6% 104px;background:#1e1e1c;color:#faf8f2;text-align:left;font:15px/1.6 Arial,sans-serif;overflow-wrap:anywhere">
+<div style="max-width:1160px;margin:0 auto">
+<strong style="font:700 17px/1.5 Arial,sans-serif;color:#fff">Исполнитель — Галочкин Пётр Игоревич</strong> · ИНН 381296231251<br>
+Личная консультация по ИИ · 60 минут · 5 000 ₽ за встречу<br>
+Место оказания услуги — онлайн в Telegram или Zoom. Запись на сайте petrsolovarov.ru.<br>
+Для связи и обращений <a style="color:#e4ff66;text-decoration:underline" href="mailto:petr.solovarov@gmail.com">petr.solovarov@gmail.com</a> · <a style="color:#e4ff66;text-decoration:underline" href="https://t.me/solovarov">@solovarov</a>
+<div style="display:flex;flex-wrap:wrap;gap:8px 22px;border-top:1px solid #ffffff44;padding-top:16px;margin-top:18px"><a style="color:#fff;text-decoration:underline;text-underline-offset:3px" href="/konsultaciya/">Программа и запись</a>
+<a style="color:#fff;text-decoration:underline;text-underline-offset:3px" href="/oferta/">Публичная оферта</a>
+<a style="color:#fff;text-decoration:underline;text-underline-offset:3px" href="/oferta/#refund">Оплата и возврат</a>
+<a style="color:#fff;text-decoration:underline;text-underline-offset:3px" href="/privacy/">Политика конфиденциальности</a>
+<a style="color:#fff;text-decoration:underline;text-underline-offset:3px" href="/consent/">Согласие на обработку данных</a>
+</div></div></div>
+<!-- seller:end -->
 </body>
 </html>

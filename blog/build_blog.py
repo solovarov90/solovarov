@@ -53,76 +53,8 @@ CASES = [
 
 # Страницы продуктов: попадают в sitemap и в llms.txt.
 PRODUCTS = [
-    {"url": "/uslugi/", "title": "Продукты и цены ii.systema", "note": "вся линейка: набор, консультация, клуб, пилот, внедрение, конвейер, сопровождение"},
-    {"url": "/konsultaciya/", "title": "Консультация по внедрению ИИ", "note": "60 минут, 5 000 ₽ · $65, засчитывается во внедрение"},
-    {"url": "/club/", "title": "Клуб ii.systema", "note": "сборка из системы каждую неделю, 3 990 ₽ · $50 в месяц до 31 декабря"},
-    {"url": "/avtootvet/", "title": "Набор «Автоответ на кодовое слово»", "note": "слово под роликом → ссылка в директ, 1 990 ₽ · $25"},
-    {"url": "/jarvis/", "title": "Набор «Свой Джарвис»", "note": "Telegram-бот и голос на Claude Code по подписке, 2 990 ₽ · $39"},
+    {"url": "/konsultaciya/", "title": "Личная консультация по внедрению ИИ", "note": "60 минут, 5 000 ₽ (≈ $60). Запись, конспект, слайды, промпт и план на неделю со скриншотами."},
 ]
-
-# Предложения в блоке «Как подключить у вас»: цена сразу в рублях и долларах, у каждого своя кнопка.
-# Консультация и клуб оплачиваются через бота продюсера (личная ссылка Продамуса, после оплаты бот пишет сам),
-# остальное — разговор в личке по слову «система».
-PRODUCER_BOT = "https://t.me/iisystema_producer_bot"
-OFFERS = {
-    "consult": {"title": "Консультация", "rub": "5 000 ₽", "usd": "$65", "term": "60 минут в Telegram или Zoom",
-                "items": ["Разбираем вашу задачу и рутину, которую можно отдать ИИ",
-                          "Какие инструменты взять и сколько они стоят в месяц",
-                          "План внедрения по шагам: что сделать самому, что заказать"],
-                "btn": "Оплатить консультацию", "href": PRODUCER_BOT + "?start=consult"},
-    "build": {"title": "Внедрение под ключ", "rub": "от 90 000 ₽", "usd": "от $1 150", "term": "1–3 недели, разово",
-              "items": ["Собираю систему из статьи под ваши задачи на вашем сервере и вашей подписке",
-                        "Telegram-бот, права, очередь, резерв на случай лимита, учёт в Notion",
-                        "Обучение сотрудника и 30 дней сопровождения, консультация засчитывается"],
-              "btn": "Обсудить внедрение", "href": TELEGRAM, "main": True},
-    "pilot": {"title": "Пилот", "rub": "59 000 ₽", "usd": "$740", "term": "14 дней, 10 роликов",
-              "items": ["Настройка стиля монтажа под ваш бренд", "Подключение YouTube, Instagram и TikTok",
-                        "10 роликов от референса до выкладки, вы записываете дубли по суфлёру",
-                        "Отчёт с цифрами по каждому ролику"],
-              "btn": "Обсудить пилот", "href": TELEGRAM},
-    "conveyor": {"title": "Конвейер под ключ", "rub": "190 000 ₽", "usd": "$2 400", "term": "10–14 рабочих дней, разово",
-                 "items": ["Всё из пилота, система остаётся у вас: сервер, Telegram-бот, суфлёр, учёт в Notion",
-                           "Кодовое слово, автоответы в комментариях и страница «Материалы»",
-                           "Воронка с отчётом каждое утро",
-                           "Обучение сотрудника и 30 дней сопровождения, пилот засчитывается"],
-                 "btn": "Обсудить конвейер", "href": TELEGRAM, "main": True},
-    "support": {"title": "Сопровождение", "rub": "29 000 ₽", "usd": "$365", "per": "в месяц",
-                "term": "после запуска, отмена в любой месяц",
-                "items": ["Слежу, чтобы система работала, и чиню поломки",
-                          "Обновляю правила под новые возможности нейросетей",
-                          "Еженедельный отчёт и до четырёх часов доработок"],
-                "btn": "Обсудить сопровождение", "href": TELEGRAM},
-    "club": {"title": "Клуб ii.systema", "rub": "3 990 ₽", "usd": "$50", "per": "в месяц", "js": "club",
-             "term": "цена основателя до 31 декабря, списывается раз в месяц, отменить можно в любой момент",
-             "items": ["Каждую неделю — одна сборка из моей системы, которую повторите у себя",
-                       "Разбор вашей задачи и созвон раз в две недели",
-                       "Чат участников и библиотека со стартовым набором"],
-             "btn": "Вступить в клуб", "href": "/club/"},
-}
-# Подробные инструкции слайдами, которые лежат в клубе (колоды по залетевшим роликам: живые скрины, ошибки, видео).
-# Статья на эту тему ставит во frontmatter club_guide: <ключ> — под текстом появляется плашка с кнопкой в клуб.
-CLUB_GUIDES = {
-    "jarvis": {"title": "Свой Джарвис за 9 шагов",
-               "what": "Telegram-бот и живой голосовой разговор на Claude Code по подписке: память, голосовые, Notion. "
-                       "17 слайдов с настоящими скринами, три ошибки, на которых спотыкаются, и готовый набор файлов."},
-    "omniroute": {"title": "Бесплатный Claude Code через OmniRoute",
-                  "what": "Установка шлюза по шагам, какие бесплатные провайдеры правда работают с Claude Code, а какие нет. "
-                          "19 слайдов и пять настоящих ошибок с решением."},
-    "watch": {"title": "Watch: Claude разбирает любое видео",
-              "what": "Плагин, который даёт Claude смотреть ролики: установка из России без ключа Gemini, разбор "
-                      "настоящего ролика за минуту, промпты под три задачи."},
-    "plugins": {"title": "Плагины для Claude Code: проверено руками",
-                "what": "Ponytail, Agent Skills, Claude Code Setup и claude-mem на одной задаче: что сокращает код втрое, "
-                        "а что молча не работает. Как проверить плагин до установки."},
-    "agents-md": {"title": "AGENTS.md: правила для ИИ в проекте",
-                  "what": "Шаблон из семи правил и опыт «одна задача с файлом и без»: код в 2,4 раза короче. "
-                          "Две ошибки с разрешениями, на которых застревают все."},
-}
-
-# По рубрике: про ролики — пилот и конвейер, про остальное — внедрение и сопровождение.
-# Во frontmatter можно задать свой набор: offers: [consult, build, club]
-OFFERS_BY_CLUSTER = {"Контент и видео": ["consult", "pilot", "conveyor", "club"]}
-OFFERS_DEFAULT = ["consult", "build", "support", "club"]
 
 RU_MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"]
 
@@ -355,39 +287,6 @@ def json_ld(article: dict, faq_html_present: bool) -> str:
     return json.dumps(data, ensure_ascii=False, indent=1).replace("</", "<\\/")
 
 
-def offers_block(article: dict) -> str:
-    keys = article.get("offers") or OFFERS_BY_CLUSTER.get(article["cluster"], OFFERS_DEFAULT)
-    if isinstance(keys, str):
-        keys = [k.strip() for k in keys.split(",")]
-    cards = []
-    for key in keys:
-        o = OFFERS.get(key)
-        if not o:
-            raise SystemExit(f"{article['slug']}: нет предложения «{key}», есть: {', '.join(OFFERS)}")
-        js = o.get("js")
-        per = f' <small>{esc(o["per"])}</small>' if o.get("per") else ""
-        items = "".join(f"<li>{esc(i)}</li>" for i in o["items"])
-        ext = "" if o["href"].startswith("/") else ' rel="noopener"'
-        cards.append(
-            f'<div class="pkg{" main" if o.get("main") else ""}"><h3>{esc(o["title"])}</h3>'
-            f'<div class="price{" js-club-price" if js else ""}">{esc(o["rub"])} <span class="usd">· {esc(o["usd"])}</span>{per}</div>'
-            f'<div class="term{" js-club-term" if js else ""}">{esc(o["term"])}</div><ul>{items}</ul>'
-            f'<a class="btn{"" if o.get("main") else " ghost"}" href="{esc(o["href"])}"{ext}>{esc(o["btn"])}</a></div>')
-    return "".join(cards)
-
-
-def club_guide_block(article: dict) -> str:
-    key = article.get("club_guide")
-    if not key:
-        return ""
-    g = CLUB_GUIDES.get(key)
-    if not g:
-        raise SystemExit(f"{article['slug']}: нет инструкции клуба «{key}», есть: {', '.join(CLUB_GUIDES)}")
-    return (f'<aside class="club-guide" aria-label="Инструкция в клубе"><div class="cg-eyebrow">Пошаговая инструкция в Клубе ii.systema</div>'
-            f'<h2>{esc(g["title"])}</h2><p>{esc(g["what"])}</p>'
-            f'<a class="btn js-club-guide" data-guide="{esc(key)}" href="/club/?from=guide-{esc(key)}">Смотреть в клубе →</a></aside>')
-
-
 def build_article(article: dict, template: str, all_articles: list[dict]) -> None:
     body_html, toc = md_to_html(article["body_md"])
 
@@ -433,7 +332,6 @@ def build_article(article: dict, template: str, all_articles: list[dict]) -> Non
     if str(article["updated"]) != str(article["date"]):
         updated_html = f' · обновлено <time datetime="{esc(article["updated"])}">{ru_date(article["updated"])}</time>'
 
-    offers_html = offers_block(article)
     cta_lead = article["cta"] or "Я настраиваю систему, о которой рассказал выше, под вашу нишу, голос и площадки. Снимаете вы или ваш эксперт, остальное делает конвейер."
 
     ctx = {
@@ -457,8 +355,6 @@ def build_article(article: dict, template: str, all_articles: list[dict]) -> Non
         "related": related_html,
         "cases": cases_html,
         "cta_lead": esc(cta_lead),
-        "offers": offers_html,
-        "club_guide": club_guide_block(article),
         "telegram": TELEGRAM,
         "channel": CHANNEL,
         "author_name": esc(AUTHOR["name"]),
@@ -567,7 +463,7 @@ def build_llms(articles: list[dict]) -> None:
         "",
         "> Внедряю ИИ в бизнес и показываю на своих проектах, как это работает: конвейер коротких роликов из одного человека, автоответы по кодовому слову, базы знаний из документов. Все цифры в статьях и кейсах взяты из моих систем и указаны с датой.",
         "",
-        "Язык сайта: русский. Автор всех текстов: Пётр Соловаров. Связь: https://t.me/solovarov (слово «система» — разговор о задаче; консультация 5 000 ₽ · $65, внедрение от 90 000 ₽ · от $1 150, клуб 3 990 ₽ · $50 в месяц).",
+        "Язык сайта — русский. Автор — Пётр Соловаров. Запись на консультацию по ИИ — https://petrsolovarov.ru/konsultaciya/.",
         "",
         "## Статьи блога",
         "",

@@ -49,7 +49,7 @@
    "datePublished": "2026-10-31",
    "dateModified": "2026-10-31",
    "inLanguage": "ru-RU",
-   "wordCount": 4781,
+   "wordCount": 4744,
    "articleSection": "Продажи и заявки",
    "author": {
     "@id": "https://petrsolovarov.ru/#person"
@@ -299,10 +299,6 @@ table.fix tr:last-child td { border-bottom: 0; }
 .pkg ul { flex: 1; }
 .pkg .btn { margin-top: 16px; text-align: center; font-size: 15px; padding: 10px 16px; }
 .note { border-left: 4px solid var(--mark); background: var(--surface); padding: 14px 18px; margin: 24px 0; font-size: 16px; }
-.club-guide { margin: 40px 0 8px; padding: 24px 26px; border-radius: 12px; background: var(--surface); border: 1.5px solid var(--accent); }
-.club-guide .cg-eyebrow { font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
-.club-guide h2 { margin: 6px 0 8px; font-size: 24px; }
-.club-guide p { margin: 0 0 16px; font-size: 16px; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .btn { display: inline-block; font-family: var(--font-display); font-weight: 600; font-size: 16px; padding: 12px 22px; border-radius: 6px; background: var(--accent); color: var(--accent-ink); text-decoration: none; }
 .btn.ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
@@ -358,12 +354,12 @@ table.fix tr:last-child td { border-bottom: 0; }
   </ol>
 
   <header class="hero">
-    <div class="eyebrow">Кейс · Продажи и заявки · 27 мин чтения</div>
+    <div class="eyebrow">Кейс · Продажи и заявки · 26 мин чтения</div>
     <h1>Как запустить рекламу в Meta через Claude и Pipeboard без Ads Manager</h1>
     <p class="lead">Как настроить рекламу Meta через нейросеть: Claude с коннектором Pipeboard собрал мне кампании, креативы и лендинг с пикселем. Цифры за 2 дня и что сломалось.</p>
     <div class="byline">
       <img src="https://petrsolovarov.ru/photo_2025-10-16_22-35-32.jpg" alt="Пётр Соловаров" width="44" height="44" loading="eager">
-      <div class="meta-line"><b>Пётр Соловаров</b>Опубликовано <time datetime="2026-10-31">31 октября 2026</time> · 4 781 слов</div>
+      <div class="meta-line"><b>Пётр Соловаров</b>Опубликовано <time datetime="2026-10-31">31 октября 2026</time> · 4 744 слов</div>
     </div>
   </header>
 
@@ -717,31 +713,20 @@ table.fix tr:last-child td { border-bottom: 0; }
 <li>в кабинете работает команда, и изменения из чата могут столкнуться с чужими.</li>
 </ul>
 <p>Я пришёл к этой связке, потому что у меня уже был конвейер роликов. Как он устроен, я разобрал в статье <a href="/blog/media-konveyer-na-ii/">про медиа-конвейер на ИИ</a>. Ролики, которые набрали просмотры в органике, стали готовыми креативами, а Claude просто забрал из них лучшие.</p>
-<p>Если хочешь автоматизировать рекламу и завязать заявки на ИИ без найма новых людей, напиши мне слово «система» в личку <a href="https://t.me/solovarov">t.me/solovarov</a>. Разберём твою воронку и наметим, как может выглядеть запуск у тебя.</p>
     </article>
 
-    
+
 
     <section class="faq" id="faq"><h2>Частые вопросы</h2><div class="qa"><h3 id="faq-1">Может ли Claude списать лишние деньги с карты без моего ведома?</h3><p>У меня правило: Claude создаёт всё на паузе, а включает рекламу только после моего «да». Дневной бюджет кампании задаю и проверяю я, у меня это 300 000 ₫ в день. Карту и токены я ввожу сам, Claude их не видит.</p></div><div class="qa"><h3 id="faq-2">Нужно ли оплачивать API Claude или достаточно обычной подписки?</h3><p>Мне хватило подписки. Коннектор Pipeboard подключается в claude.ai как обычный коннектор, и дальше вся работа идёт в чате. Отдельно я плачу только Pipeboard, когда бесплатных запросов перестало хватать.</p></div><div class="qa"><h3 id="faq-3">Какие лимиты действуют на бесплатном тарифе Pipeboard?</h3><p>На странице тарифов Pipeboard на 31 октября 2026 года бесплатный план даёт 30 запросов к кабинету в неделю и 2 рекламных кабинета. Pro стоит 29,90 доллара в месяц, запросы без лимита, 3 кабинета, первые 7 дней бесплатно. Мне 30 запросов хватило на один день работы.</p></div><div class="qa"><h3 id="faq-4">Почему привязка Instagram-аккаунта в Meta может отваливаться при настройке через ИИ?</h3><p>Объявление от имени Instagram-аккаунта можно сделать, только если аккаунт привязан к странице Facebook. У меня @ii.systema не был привязан, и рекламу из рилсов собрать не получалось. Я привязал его в приложении Instagram за минуту, а переподключать Pipeboard не понадобилось.</p></div><div class="qa"><h3 id="faq-5">Как отслеживать конверсии, если лид засчитывается по клику в Telegram?</h3><p>Кнопка «Написать в Telegram» на лендинге отправляет событие Lead в пиксель Meta и цель в Метрику. У каждого объявления своя метка, и в личку человек приходит со своим кодовым словом, так я вижу, с какой рекламы он пришёл. 28 октября я перевёл лид на реальную подписку на канал, потому что клики оказались слишком дешёвыми.</p></div><div class="qa"><h3 id="faq-6">Зачем использовать Claude для рекламы, если есть готовые автоправила в Facebook Ads?</h3><p>Автоправила включают и выключают то, что уже собрано. Claude собирает саму кампанию, пишет тексты, верстает креативы, ставит метки и читает статистику по моей просьбе. Автоправила можно оставить, они друг другу не мешают.</p></div><div class="qa"><h3 id="faq-7">Сколько времени занимает запуск кампании через Claude?</h3><p>Первую кампанию с лендингом, пикселем и тремя креативами Claude собрал 27 октября 2026 года, в тот же день она пошла в показы. Вторую, из четырёх рилсов, он собрал 28 октября. От меня в обоих случаях были проверка и «да».</p></div></section>
 
     <section class="sources" id="sources"><h2>Источники</h2><ul><li><a href="https://app.notion.com/p/Meta-Claude-Pipeboard-407dfdb14822816aa374f80ad22ce849" rel="noopener">Журнал изменений: Реклама Meta: Claude управляет кабинетом через Pipeboard</a> <span>подключение коннектора, правило «всё на паузе», лимит бесплатного плана и лид-формы, 27–28.10.2026</span></li><li><a href="https://app.notion.com/p/Telegram-407dfdb1482281a1ac18db9c3de4ff29" rel="noopener">Журнал изменений: Кампания «Внедрение ИИ — Лиды»</a> <span>устройство лендинга и пикселя, цифры за 27–28.10.2026</span></li><li><a href="https://app.notion.com/p/ii-systema-Instagram-4-407dfdb1482281048faeca1dc647c77a" rel="noopener">Журнал изменений: Рилсы ii.systema в рекламе: Instagram привязан к странице, 4 ролика</a> <span>привязка Instagram к странице и кампания из рилсов, 28.10.2026</span></li><li><a href="https://app.notion.com/p/407dfdb14822817dbe57d7b3514a5f5f" rel="noopener">Журнал изменений: Креативы на фото Петра</a> <span>третья кампания на фото из фотобанка, 28.10.2026</span></li><li><a href="https://pipeboard.co/pricing" rel="noopener">Тарифы Pipeboard</a> <span>лимиты бесплатного плана и цена Pro, проверено 31.10.2026</span></li><li><a href="https://www.facebook.com/ads/leadgen/tos" rel="noopener">Условия лид-рекламы Meta</a> <span>страница, где администратор страницы принимает условия лид-форм</span></li><li><a href="https://petrsolovarov.ru/iisystema/" rel="noopener">Кейс ii.systema на petrsolovarov.ru</a> <span>конвейер роликов, из которого взяты рилсы для рекламы</span></li><li><a href="https://app.notion.com/p/MCP-Claude-Instagram-3f6dfdb148228172a655c1a02fb08025" rel="noopener">Пошаговая настройка MCP-коннектора Claude для Instagram</a> <span>материал к ролику о подключении Claude к аналитике Instagram, 21.10.2026</span></li></ul></section>
 
-    <section class="offer" id="offer">
-      <h2>Как подключить у вас</h2>
-      <div class="read">
-        <p>Я подключу Claude к твоему рекламному кабинету, соберу лендинг с пикселем и кодовыми словами и первую кампанию из твоих роликов. Включаешь рекламу ты сам, одним «да».</p>
-      </div>
-      <div class="pkgs"><div class="pkg"><h3>Консультация</h3><div class="price">5 000 ₽ <span class="usd">· $65</span></div><div class="term">60 минут в Telegram или Zoom</div><ul><li>Разбираем вашу задачу и рутину, которую можно отдать ИИ</li><li>Какие инструменты взять и сколько они стоят в месяц</li><li>План внедрения по шагам: что сделать самому, что заказать</li></ul><a class="btn ghost" href="https://t.me/iisystema_producer_bot?start=consult" rel="noopener">Оплатить консультацию</a></div><div class="pkg main"><h3>Внедрение под ключ</h3><div class="price">от 90 000 ₽ <span class="usd">· от $1 150</span></div><div class="term">1–3 недели, разово</div><ul><li>Собираю систему из статьи под ваши задачи на вашем сервере и вашей подписке</li><li>Telegram-бот, права, очередь, резерв на случай лимита, учёт в Notion</li><li>Обучение сотрудника и 30 дней сопровождения, консультация засчитывается</li></ul><a class="btn" href="https://t.me/solovarov" rel="noopener">Обсудить внедрение</a></div><div class="pkg"><h3>Сопровождение</h3><div class="price">29 000 ₽ <span class="usd">· $365</span> <small>в месяц</small></div><div class="term">после запуска, отмена в любой месяц</div><ul><li>Слежу, чтобы система работала, и чиню поломки</li><li>Обновляю правила под новые возможности нейросетей</li><li>Еженедельный отчёт и до четырёх часов доработок</li></ul><a class="btn ghost" href="https://t.me/solovarov" rel="noopener">Обсудить сопровождение</a></div><div class="pkg"><h3>Клуб ii.systema</h3><div class="price js-club-price">3 990 ₽ <span class="usd">· $50</span> <small>в месяц</small></div><div class="term js-club-term">цена основателя до 31 декабря, списывается раз в месяц, отменить можно в любой момент</div><ul><li>Каждую неделю — одна сборка из моей системы, которую повторите у себя</li><li>Разбор вашей задачи и созвон раз в две недели</li><li>Чат участников и библиотека со стартовым набором</li></ul><a class="btn ghost" href="/club/">Вступить в клуб</a></div></div>
-      <div class="read">
-        <div class="note">Не знаете, с чего начать, — напишите мне в Telegram слово <span class="word">система</span>, посмотрим, какую рутину у вас можно отдать ИИ. Цены ориентировочные, итог зависит от объёма. Условия, гарантии и ограничения описаны в <a href="/iisystema/#offer">кейсе ii.systema</a>.</div>
-        <div class="cta-row">
-          <a class="btn" href="https://t.me/solovarov" rel="noopener">Написать «система» в Telegram</a>
-          <a class="btn ghost" href="https://t.me/solovarovp" rel="noopener">Канал с инструкциями</a>
-        </div>
-      </div>
-    </section>
+<section class="offer" id="offer"><div class="read">
+      <h2>Что из этого подойдёт тебе?</h2>
+      <p>За 60 минут разберём одну задачу из твоей работы. Покажу, с чего начать, как проверить результат и во сколько обойдутся сервисы. После встречи пришлю запись, конспект, слайды, промпт и план на неделю со скриншотами.</p>
+      <p><b>Личная консультация · 5 000 ₽ (≈ $60)</b></p><a class="btn" href="/konsultaciya/">Как проходит консультация →</a></div></section>
 
-    <section class="cases">
+      <section class="cases">
       <h2>Кейсы, на которых это проверено</h2>
       <ul><li><a href="/iisystema/">Кейс ii.systema: медиа-конвейер на ИИ</a><span>44 ролика за 14 дней, 170 942 просмотра, воронка по кодовому слову</span></li><li><a href="/vetctschool/">Кейс VetCTschool: голосовой чеклист для ветеринарных радиологов</a><span>4 622 заключения КТ стали проверяемой базой знаний</span></li></ul>
     </section>
@@ -751,16 +736,19 @@ table.fix tr:last-child td { border-bottom: 0; }
     <p class="footer"><span>© 2026 <a href="/">Пётр Соловаров</a></span><span><a href="/blog/">Блог</a> · <a href="/blog/rss.xml">RSS</a> · <a href="https://t.me/solovarov" rel="noopener">Telegram</a></span></p>
   </main>
 </div>
-<script>
-// Клуб: с 1 января цена для новых — $79 (6 390 ₽), как на /club/ (страница статической сборки, поэтому меняем в браузере).
-if (Date.now() >= Date.parse('2027-01-01T00:00:00+03:00')) {
-  document.querySelectorAll('.js-club-price').forEach(function(el){ el.innerHTML = '6 390 ₽ <span class="usd">· $79</span> <small>в месяц</small>'; });
-  document.querySelectorAll('.js-club-term').forEach(function(el){ el.textContent = 'списывается раз в месяц, отменить можно в любой момент'; });
-}
-// Плашка «Инструкция в клубе»: какая тема ведёт людей в клуб — цель в Метрике.
-document.querySelectorAll('.js-club-guide').forEach(function(a){
-  a.addEventListener('click', function(){ if (window.ym) ym(113666612, 'reachGoal', 'club_guide_' + a.dataset.guide); });
-});
-</script>
+<!-- seller:start -->
+<div class="ii-seller" role="contentinfo" aria-label="Исполнитель и документы" style="position:relative;z-index:1;display:block;box-sizing:border-box;width:100%;padding:30px 6% 104px;background:#1e1e1c;color:#faf8f2;text-align:left;font:15px/1.6 Arial,sans-serif;overflow-wrap:anywhere">
+<div style="max-width:1160px;margin:0 auto">
+<strong style="font:700 17px/1.5 Arial,sans-serif;color:#fff">Исполнитель — Галочкин Пётр Игоревич</strong> · ИНН 381296231251<br>
+Личная консультация по ИИ · 60 минут · 5 000 ₽ за встречу<br>
+Место оказания услуги — онлайн в Telegram или Zoom. Запись на сайте petrsolovarov.ru.<br>
+Для связи и обращений <a style="color:#e4ff66;text-decoration:underline" href="mailto:petr.solovarov@gmail.com">petr.solovarov@gmail.com</a> · <a style="color:#e4ff66;text-decoration:underline" href="https://t.me/solovarov">@solovarov</a>
+<div style="display:flex;flex-wrap:wrap;gap:8px 22px;border-top:1px solid #ffffff44;padding-top:16px;margin-top:18px"><a style="color:#fff;text-decoration:underline;text-underline-offset:3px" href="/konsultaciya/">Программа и запись</a>
+<a style="color:#fff;text-decoration:underline;text-underline-offset:3px" href="/oferta/">Публичная оферта</a>
+<a style="color:#fff;text-decoration:underline;text-underline-offset:3px" href="/oferta/#refund">Оплата и возврат</a>
+<a style="color:#fff;text-decoration:underline;text-underline-offset:3px" href="/privacy/">Политика конфиденциальности</a>
+<a style="color:#fff;text-decoration:underline;text-underline-offset:3px" href="/consent/">Согласие на обработку данных</a>
+</div></div></div>
+<!-- seller:end -->
 </body>
 </html>
