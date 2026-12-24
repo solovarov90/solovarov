@@ -4,44 +4,77 @@ const track = (event, data = {}) => {
   if (window.gtag) gtag('event','consult_'+event,data)
 }
 document.querySelectorAll('.buy').forEach(a=>a.addEventListener('click',()=>track(a.dataset.src)))
-const fields=['pain','choice','line1','line2','result','key','draft','check','prompt']
-const topics=['leads','content','meet']
-const plans=[
-  fields.map(key=>one('#'+key).textContent),
-  ['«После эфира не знаю, с чего начать пост»','Разберём короткий фрагмент твоего выступления. Выберем одну мысль и сохраним твои слова.',
-   'Из записи · Сначала я смотрю, где клиент остался без ответа.','Из записи · А уже потом считаю, сколько заявок пришло.',
-   'Черновик начала поста','Первый абзац','Утром я сначала проверяю, кому мы вчера забыли ответить. Считать новые заявки буду после этого.',
-   'Сверим абзац с записью. Уберём обороты, которых ты не используешь, и факты, которых в записи нет.',
-   'Выдели одну мысль из расшифровки. Напиши начало поста от первого лица. Под ним приведи точные слова из исходника, на которые опираешься. Не добавляй цифры и истории.'],
-  ['«На созвоне договорились, а кто делает — забыли»','Возьмём фрагмент встречи. Отделим то, что люди обещали сделать, от идей, которые только обсудили.',
-   'Участник А · Я пришлю смету к пятнице.','Участник Б · Может, позовём ещё дизайнера?',
-   'Поручения и открытые вопросы','Одна задача, один вопрос','А пришлёт смету к пятнице. Приглашение дизайнера ещё не согласовано. Ответственного пока нет.',
-   'Проверим, что ИИ не записал предложение как принятое решение и не придумал исполнителя.',
-   'Собери решения встречи в таблицу. Для каждого укажи задачу, ответственного, срок и цитату. Если данных нет, напиши «уточнить». Идеи без решения вынеси в отдельный список.']
-]
-let selected=-1
-const copy=one('#copy')
-function selectTopic(i){
-  selected=i
-  document.querySelectorAll('.switch button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.id)===i))
-  fields.forEach((key,n)=>one('#'+key).textContent=plans[i][n])
-  copy.textContent='Скопировать запрос'
-  track('example',{topic:topics[i]})
-  links()
+const sampleFields = ['inputTitle','inputText','inputMore','outputTitle','draft','outputMore','methodText','prompt']
+const examples = {
+  leads: Object.fromEntries(sampleFields.map(id=>[id,one('#'+id).textContent])),
+  content: {
+    inputTitle: 'Фрагмент твоего эфира',
+    inputText: '«Когда я не знаю, что снимать, иду в чаты с клиентами. Ну, смотрю, что чаще всего спрашивают. И снимаю ответы».',
+    outputTitle: 'Пост для Telegram',
+    draft: 'Где брать темы для роликов?',
+    outputMore: 'Моя шпаргалка — переписка с клиентами. Нахожу частые вопросы и снимаю короткие ответы. Один вопрос — один ролик.',
+    methodText: 'Выберем одну мысль из твоего эфира. Покажу, как убрать повторы с помощью ИИ и подобрать первую строку. Вместе отредактируем пост, чтобы он звучал в твоём стиле.',
+    prompt: 'Преврати фрагмент эфира в короткий пост для Telegram от первого лица. Начни с вопроса, на который я отвечаю в записи. Дальше объясни мой способ простыми словами. Сохрани мой тон, убери повторы. Не добавляй факты и обещания.'
+  },
+  meet: {
+    inputTitle: 'Фрагмент созвона',
+    inputText: '«Я пришлю смету к пятнице», — говорит Анна.',
+    inputMore: '«Может, позовём дизайнера?» — предлагает Илья.',
+    outputTitle: 'Задачи и открытые вопросы',
+    draft: 'Анна пришлёт смету к пятнице.',
+    outputMore: 'Пока не решили, приглашать ли дизайнера.',
+    methodText: 'Покажу, как с помощью ИИ собрать в один список задачи, сроки и ответственных. Сверим итог с записью. Например, Илья предложил позвать дизайнера, но не обещал сделать это сам.',
+    prompt: 'Составь итоги встречи. Для каждой договорённости укажи, кто что сделает и к какому сроку. Отдельно выпиши предложения, по которым ещё нет решения. Не назначай ответственных и не придумывай сроки.'
+  }
 }
-document.querySelectorAll('.switch button').forEach(btn=>btn.onclick=()=>selectTopic(Number(btn.dataset.id)))
+const copy = one('#copy')
+const copyLabel = copy.textContent
+const manualCopy = one('#manual-copy')
+const sampleLink = one('#sampleLink')
+const worksheet = {href:sampleLink.getAttribute('href'), text:sampleLink.textContent}
+let selected = null
+function selectTopic(topic){
+  if (!Object.prototype.hasOwnProperty.call(examples,topic)) return
+  selected = topic
+  document.querySelectorAll('.switch button').forEach(btn=>{
+    btn.setAttribute('aria-pressed',btn.dataset.topic === topic)
+  })
+  const example = examples[topic]
+  for (const field of sampleFields) {
+    const el = one('#'+field)
+    el.textContent = example[field] || ''
+    el.hidden = !example[field]
+  }
+  one('.request').open = false
+  copy.textContent = copyLabel
+  manualCopy.hidden = true
+  manualCopy.value = ''
+  sampleLink.href = topic==='leads' ? worksheet.href : '#pack'
+  sampleLink.textContent = topic==='leads' ? worksheet.text : 'Все материалы консультации ↓'
+  track('example',{topic})
+  links()
+  sticky()
+}
+document.querySelectorAll('.switch button').forEach(btn=>{
+  btn.onclick=()=>selectTopic(btn.dataset.topic)
+})
 copy.onclick=async()=>{
-  try{
-    await navigator.clipboard.writeText(one('#prompt').textContent)
-    copy.textContent='Запрос скопирован ✓'
-  }catch(e){
-    const r=document.createRange()
-    r.selectNodeContents(one('#prompt'))
-    window.getSelection().removeAllRanges()
-    window.getSelection().addRange(r)
+  const topic = selected || 'leads'
+  const sample = examples[topic]
+  const text = [sample.prompt,'',sample.inputText,sample.inputMore].filter(v=>v!=null).join('\n').trim()
+  try {
+    await navigator.clipboard.writeText(text)
+    if (topic !== (selected || 'leads')) return
+    copy.textContent='Запрос и пример скопированы ✓'
+  } catch {
+    if (topic !== (selected || 'leads')) return
+    manualCopy.value=text
+    manualCopy.hidden=false
+    manualCopy.focus()
+    manualCopy.select()
     copy.textContent='Скопируй выделенный текст'
   }
-  track('sample_copy',{topic:topics[Math.max(0,selected)]})
+  track('sample_copy',{topic})
 }
 const params=new URLSearchParams(location.search)
 function source(){
@@ -63,12 +96,11 @@ function source(){
   return 'site'
 }
 function links(){
-  const key=source()+'_'+(topics[selected]||'task')
+  const key=source()+'_'+(selected||'task')
   document.querySelectorAll('a.buy').forEach(a=>a.href='https://t.me/iisystema_producer_bot?start=consult_'+key)
 }
 links()
-const example=topics.indexOf(params.get('topic'))
-if(example>=0)selectTopic(example)
+if(params.has('topic')) selectTopic(params.get('topic'))
 const modal=one('dialog')
 if(modal.showModal) document.querySelectorAll('.screens a').forEach(a=>a.onclick=e=>{
   e.preventDefault()

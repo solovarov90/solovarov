@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://petrsolovarov.ru/iisystema/img/notion-conveyor.jpg">
 <meta property="og:type" content="website"><meta property="og:url" content="https://petrsolovarov.ru/konsultaciya/">
 <meta name="theme-color" content="#faf8f2">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <!-- Яндекс.Метрика и Google Analytics (те же счётчики, что на главной) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L8LDD3GC32"></script>
 <script>
@@ -35,28 +35,51 @@ ym(113666612,'init',{webvisor:true,clickmap:true,accurateTrackBounce:true,trackL
 <a class="buy" data-src="hero" href="https://t.me/iisystema_producer_bot?start=consult">Записаться за 5 000 ₽ <span aria-hidden="true">↗</span></a>
 <small>Онлайн в Telegram или Zoom · 5 000 ₽ ≈ $60<br>Сначала откроется бот. Время согласуем в переписке.</small></div>
 <figure class="portrait"><img src="/photo-440.webp" alt="Пётр Соловаров" width="440" height="552" fetchpriority="high"><figcaption>Пётр Соловаров <span>Автор ii.systema</span></figcaption>
-<a class="ticket" href="#example">Пример плана<span>7 дней ↘</span></a></figure>
+<a class="ticket" href="primer.html">Пример плана<span>7 дней ↘</span></a></figure>
 </section>
 <div class="ink"><div class="wrap pathway">
 <div><b>До встречи</b>Пришли пример без имён и контактов. Если его нельзя показать, опиши задачу своими словами.</div>
 <div><b>За один час</b>Разберём пример на экране, сравним ответ ИИ с тем, что тебе нужно, и поправим запрос.</div>
 <div><b>После встречи</b>Пришлю в Telegram материалы, чтобы ты смог повторить всё сам и проверить результат через неделю.</div>
 </div></div>
-<section class="wrap block" id="example">
-<p class="eyebrow">01 / Примеры работы на встрече</p>
-<h2>Что можно сделать <em>за один час</em></h2>
-<p class="intro">Выбери задачу и посмотри, с чем можно прийти и что мы составим вместе. Это учебные примеры.</p>
-<div class="switch" aria-label="Примеры задач"><button aria-pressed="true" data-id="0">Заявки</button><button aria-pressed="false" data-id="1">Контент</button><button aria-pressed="false" data-id="2">Встречи</button></div>
-<div class="work" aria-live="polite">
-<div class="piece"><span class="mono">Твоя задача</span><h3 id="pain">«Теряю вопросы клиентов в переписке»</h3>
-<p id="choice">Возьмём короткий диалог. Клиент спросил про доставку и оплату. Менеджер ответил только про оплату.</p>
-<div class="source"><span id="line1">Клиент · Можно оплатить по счёту? И успеете доставить в пятницу?</span><span id="line2">Менеджер · Да, выставим счёт сегодня.</span></div></div>
-<div class="piece out"><span class="mono">Что сделаем на экране</span><h3 id="result">Список вопросов без ответа</h3>
-<div class="example-result"><b id="key">Осталось уточнить</b><p id="draft">Возможна ли доставка в пятницу? Перед ответом нужно проверить график доставки.</p></div>
-<p id="check">Проверим, что ИИ заметил пропуск и не пообещал клиенту доставку без подтверждения.</p></div></div>
-<div class="request"><div><h3>Пример запроса к ИИ</h3><p id="prompt">Найди в диалоге вопросы клиента. Для каждого покажи фразу с ответом. Если её нет, напиши, что уточнить у менеджера. Не придумывай сроки.</p></div>
-<button type="button" id="copy">Скопировать запрос</button></div>
-<div class="row example-links"><a class="under" href="primer.html">Пример слайдов и рабочий лист по заявкам ↗</a><a class="under" href="#price">Условия и запись ↓</a></div>
+<section class="wrap block" id="example" aria-labelledby="example-title">
+<p class="eyebrow">01 / Примеры работы с ИИ</p>
+<h2 id="example-title">Что сделаем <em>за час</em></h2>
+<p class="intro">Выбери задачу. Вместе составим запрос к ИИ, который ты сможешь использовать снова.</p>
+<div class="switch" role="group" aria-label="Выбери результат консультации">
+  <button type="button" aria-pressed="true" aria-controls="sample" data-topic="leads">Ответ клиенту</button>
+  <button type="button" aria-pressed="false" aria-controls="sample" data-topic="content">Пост из эфира</button>
+  <button type="button" aria-pressed="false" aria-controls="sample" data-topic="meet">Итоги встречи</button>
+</div>
+<div id="sample" aria-live="polite" aria-atomic="true">
+  <div class="work">
+    <div class="piece">
+      <span class="mono">С чем прийти</span>
+      <h3 id="inputTitle">Переписка с клиентом</h3>
+      <p id="inputText">«Привезёте в четверг? Сколько стоит доставка?» — спрашивает клиент.</p>
+      <p id="inputMore">«В четверг после обеда», — отвечает менеджер.</p>
+    </div>
+    <div class="piece out">
+      <svg class="step-arrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 20h19m-8-8 8 8-8 8" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="mono">Что получишь</span>
+      <h3 id="outputTitle">Черновик ответа</h3>
+      <p id="draft">«Подскажите, пожалуйста, в какой район привезти заказ? Тогда я смогу посчитать стоимость доставки».</p>
+      <p id="outputMore" hidden></p>
+    </div>
+  </div>
+  <div class="method">
+    <h3>Как я помогу</h3>
+    <p id="methodText">Менеджер пропустил вопрос о цене. Покажу, как с помощью ИИ находить такие пропуски и готовить ответы. Проверим запрос ещё на одном диалоге.</p>
+  </div>
+</div>
+<details class="request">
+  <summary>Попробовать на этом примере</summary>
+  <p id="prompt">Найди в переписке вопросы клиента, на которые менеджер не ответил. Напиши короткое продолжение диалога от лица менеджера. Если для расчёта доставки не хватает района, уточни его. Не придумывай цену или сроки.</p>
+  <p class="prompt-help">Вставь запрос в чат с ИИ. Пример уже будет в конце. Потом замени его своим текстом без имён и контактов.</p>
+  <button type="button" id="copy" aria-live="polite">Скопировать запрос с примером</button>
+  <textarea id="manual-copy" readonly hidden aria-label="Запрос с примером для ручного копирования"></textarea>
+</details>
+<div class="row example-links"><a class="under" id="sampleLink" href="primer.html">Пример слайдов и рабочий лист по заявкам ↗</a><a class="under" href="#price">Условия и запись ↓</a></div>
 </section>
 <section id="pack" class="plum"><div class="wrap block">
 <p class="eyebrow">02 / Материалы встречи</p>
@@ -105,7 +128,7 @@ ym(113666612,'init',{webvisor:true,clickmap:true,accurateTrackBounce:true,trackL
 </main>
 <footer class="wrap"><span>© Пётр Соловаров</span><a href="/oferta/">Условия встречи</a><a href="#price">Записаться ↑</a></footer>
 <div class="sticky"><a class="buy" data-src="sticky" href="https://t.me/iisystema_producer_bot?start=consult">Записаться за 5 000 ₽ <span aria-hidden="true">↗</span></a></div>
-<script src="app.js?v=5"></script><!-- seller:start -->
+<script src="app.js?v=6"></script><!-- seller:start -->
 <div class="ii-seller" role="contentinfo" aria-label="Исполнитель и документы" style="position:relative;z-index:1;display:block;box-sizing:border-box;width:100%;padding:30px 6% 104px;background:#1e1e1c;color:#faf8f2;text-align:left;font:15px/1.6 Arial,sans-serif;overflow-wrap:anywhere">
 <div style="max-width:1160px;margin:0 auto">
 <strong style="font:700 17px/1.5 Arial,sans-serif;color:#fff">Исполнитель — Галочкин Пётр Игоревич</strong> · ИНН 381296231251<br>
