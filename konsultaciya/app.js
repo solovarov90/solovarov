@@ -1,5 +1,7 @@
 const one = s => document.querySelector(s)
+const invitePage = document.documentElement.hasAttribute('data-invite')
 const track = (event, data = {}) => {
+  if (invitePage) return
   if (window.ym) ym(113666612,'reachGoal','consult_'+event,data)
   if (window.gtag) gtag('event','consult_'+event,data)
 }
@@ -72,6 +74,10 @@ function source(){
   return 'site'
 }
 function links(){
+  if (invitePage) {
+    if(window.promoLinks) window.promoLinks(selected)
+    return
+  }
   const channel=source()
   document.querySelectorAll('a.buy').forEach(a=>{
     const topic = selected || (a.dataset.src==='example' ? 'leads' : 'task')
@@ -97,12 +103,13 @@ function sticky(){
   const example = one('#example').getBoundingClientRect()
   const sample = one('#example .buy').getBoundingClientRect()
   const inScenario = example.top < innerHeight*0.45 && example.bottom > innerHeight*0.45
-  const label = inScenario ? examples[selected || 'leads'].bookTopic+' · 5 000 ₽' : 'Записаться за 5 000 ₽'
+  const amount = invitePage ? '0 ₽' : '5 000 ₽'
+  const label = inScenario ? examples[selected || 'leads'].bookTopic+' · '+amount : 'Записаться за '+amount
   const stickyLabel = one('#stickyLabel')
   if (stickyLabel.textContent !== label) stickyLabel.textContent = label
   const target = inScenario ? one('#example .buy').href : one('.hero .buy').href
   const button = one('.sticky .buy')
-  if (button.href !== target) button.href = target
+  if (target && button.href !== target) button.href = target
   const inlineVisible = sample.top < innerHeight-36 && sample.bottom > 0
   one('.sticky').classList.toggle('on',withinPage && !inlineVisible)
 }
