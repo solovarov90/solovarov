@@ -6,7 +6,16 @@
   <atom:link href="https://petrsolovarov.ru/blog/rss.xml" rel="self" type="application/rss+xml"/>
   <description>Статьи и инструкции про внедрение ИИ в бизнес: конвейеры контента, автоответы, базы знаний. Факты из своих проектов.</description>
   <language>ru</language>
-  <lastBuildDate>Fri, 20 Nov 2026 09:00:00 +0300</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 09:00:00 +0300</lastBuildDate>
+  <item>
+    <title>Мониторинг конкурентов нейросетью: как настроить ИИ-агента и скилл</title>
+    <link>https://petrsolovarov.ru/blog/monitoring-konkurentov-ii-agent-skill/</link>
+    <guid isPermaLink="true">https://petrsolovarov.ru/blog/monitoring-konkurentov-ii-agent-skill/</guid>
+    <pubDate>Thu, 24 Dec 2026 09:00:00 +0300</pubDate>
+    <category>Автоматизация</category>
+    <description>Мониторинг конкурентов нейросетью: открытые источники, скилл Claude Code, история цен и сводка в Telegram. Пошаговая схема запуска и честные ограничения.</description>
+    <enclosure url="https://petrsolovarov.ru/blog/monitoring-konkurentov-ii-agent-skill/img/cover.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>GPT-6.2 Astra и Sol: что умеют и стоит ли менять на них Claude в бизнесе</title>
     <link>https://petrsolovarov.ru/blog/gpt-6-2-astra-sol-dlya-biznesa-claude/</link>
