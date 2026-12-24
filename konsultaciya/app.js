@@ -4,34 +4,34 @@ const track = (event, data = {}) => {
   if (window.gtag) gtag('event','consult_'+event,data)
 }
 document.querySelectorAll('.buy').forEach(a=>a.addEventListener('click',()=>track(a.dataset.src)))
-const sampleFields = ['inputTitle','inputText','inputMore','outputTitle','draft','outputMore','methodText','prompt']
+const sampleFields = ['opening','pain','role','training','step1','step2','step3','trial','takeaway','bookTopic']
 const examples = {
   leads: Object.fromEntries(sampleFields.map(id=>[id,one('#'+id).textContent])),
   content: {
-    inputTitle: 'Фрагмент твоего эфира',
-    inputText: '«Когда я не знаю, что снимать, иду в чаты с клиентами. Ну, смотрю, что чаще всего спрашивают. И снимаю ответы».',
-    outputTitle: 'Пост для Telegram',
-    draft: 'Где брать темы для роликов?',
-    outputMore: 'Моя шпаргалка — переписка с клиентами. Нахожу частые вопросы и снимаю короткие ответы. Один вопрос — один ролик.',
-    methodText: 'Выберем одну мысль из твоего эфира. Покажу, как убрать повторы с помощью ИИ и подобрать первую строку. Вместе отредактируем пост, чтобы он звучал в твоём стиле.',
-    prompt: 'Преврати фрагмент эфира в короткий пост для Telegram от первого лица. Начни с вопроса, на который я отвечаю в записи. Дальше объясни мой способ простыми словами. Сохрани мой тон, убери повторы. Не добавляй факты и обещания.'
+    opening: '«Столько идей, а в канале опять тишина»',
+    pain: 'В телефоне копятся голосовые и записи эфиров. Чтобы сделать из них пост и сценарий ролика, нужен целый вечер. После работы сил уже нет, и ты снова откладываешь публикацию.',
+    role: 'ИИ-редактор в твоём стиле',
+    training: 'Собираем твой «второй мозг» из лучших постов, эфиров и вопросов аудитории. На этих примерах учим ИИ-редактора писать твоими словами.',
+    step1: 'Принимает голосовое в Telegram и выделяет главную мысль.',
+    step2: 'Находит пример из твоей практики, готовит пост для канала и сценарий короткого ролика.',
+    step3: 'Присылает оба черновика тебе на проверку. За тобой остаются правки и решение о публикации.',
+    trial: 'Возьмём одно голосовое или фрагмент эфира и пару твоих постов. Выделим особенности твоего стиля и вместе с ИИ сделаем первый черновик для канала.',
+    takeaway: 'Ты получишь черновик поста, правила для редактора и план, как превращать новые голосовые в публикации и сценарии роликов.',
+    bookTopic: 'Разобрать мой контент'
   },
   meet: {
-    inputTitle: 'Фрагмент созвона',
-    inputText: '«Я пришлю смету к пятнице», — говорит Анна.',
-    inputMore: '«Может, позовём дизайнера?» — предлагает Илья.',
-    outputTitle: 'Задачи и открытые вопросы',
-    draft: 'Анна пришлёт смету к пятнице.',
-    outputMore: 'Пока не решили, приглашать ли дизайнера.',
-    methodText: 'Покажу, как с помощью ИИ собрать в один список задачи, сроки и ответственных. Сверим итог с записью. Например, Илья предложил позвать дизайнера, но не обещал сделать это сам.',
-    prompt: 'Составь итоги встречи. Для каждой договорённости укажи, кто что сделает и к какому сроку. Отдельно выпиши предложения, по которым ещё нет решения. Не назначай ответственных и не придумывай сроки.'
+    opening: '«А кто должен был отправить смету?»',
+    pain: 'На созвоне обещали смету к пятнице. Уже пятница, а клиент всё ещё ждёт. Все думали, что этим занимается кто-то другой. И вот ты снова ищешь ответственного и объясняешься с клиентом.',
+    role: 'ИИ-ассистент для встреч',
+    training: 'Собираем «второй мозг» команды из договорённостей, списка проектов и ролей сотрудников. Учим ассистента отличать принятое решение от идеи, которую просто обсудили.',
+    step1: 'После созвона собирает в один список, кто что обещал и к какому сроку.',
+    step2: 'Показывает, где забыли назначить ответственного или договориться о дате.',
+    step3: 'После твоего подтверждения ставит задачи и напоминает о сроках в Telegram.',
+    trial: 'Возьмём фрагмент расшифровки твоего созвона. Вместе с ИИ составим список поручений, сверим его с записью и найдём задачи, за которые никто не взялся.',
+    takeaway: 'Ты получишь протокол с задачами и сроками, шаблон для следующих созвонов и план настройки напоминаний в Telegram.',
+    bookTopic: 'Разобрать мои встречи'
   }
 }
-const copy = one('#copy')
-const copyLabel = copy.textContent
-const manualCopy = one('#manual-copy')
-const sampleLink = one('#sampleLink')
-const worksheet = {href:sampleLink.getAttribute('href'), text:sampleLink.textContent}
 let selected = null
 function selectTopic(topic){
   if (!Object.prototype.hasOwnProperty.call(examples,topic)) return
@@ -39,43 +39,19 @@ function selectTopic(topic){
   document.querySelectorAll('.switch button').forEach(btn=>{
     btn.setAttribute('aria-pressed',btn.dataset.topic === topic)
   })
-  const example = examples[topic]
-  for (const field of sampleFields) {
-    const el = one('#'+field)
-    el.textContent = example[field] || ''
-    el.hidden = !example[field]
-  }
-  one('.request').open = false
-  copy.textContent = copyLabel
-  manualCopy.hidden = true
-  manualCopy.value = ''
-  sampleLink.href = topic==='leads' ? worksheet.href : '#pack'
-  sampleLink.textContent = topic==='leads' ? worksheet.text : 'Все материалы консультации ↓'
+  for (const field of sampleFields) one('#'+field).textContent = examples[topic][field]
   track('example',{topic})
   links()
   sticky()
 }
 document.querySelectorAll('.switch button').forEach(btn=>{
-  btn.onclick=()=>selectTopic(btn.dataset.topic)
-})
-copy.onclick=async()=>{
-  const topic = selected || 'leads'
-  const sample = examples[topic]
-  const text = [sample.prompt,'',sample.inputText,sample.inputMore].filter(v=>v!=null).join('\n').trim()
-  try {
-    await navigator.clipboard.writeText(text)
-    if (topic !== (selected || 'leads')) return
-    copy.textContent='Запрос и пример скопированы ✓'
-  } catch {
-    if (topic !== (selected || 'leads')) return
-    manualCopy.value=text
-    manualCopy.hidden=false
-    manualCopy.focus()
-    manualCopy.select()
-    copy.textContent='Скопируй выделенный текст'
+  btn.onclick=()=>{
+    selectTopic(btn.dataset.topic)
+    if (innerWidth <= 950 && one('#sample').getBoundingClientRect().top > innerHeight * .48) {
+      one('.switch').scrollIntoView({block:'start'})
+    }
   }
-  track('sample_copy',{topic})
-}
+})
 const params=new URLSearchParams(location.search)
 function source(){
   const u=params.get('utm_source'), m=params.get('utm_medium'), c=params.get('utm_campaign')
@@ -96,8 +72,11 @@ function source(){
   return 'site'
 }
 function links(){
-  const key=source()+'_'+(selected||'task')
-  document.querySelectorAll('a.buy').forEach(a=>a.href='https://t.me/iisystema_producer_bot?start=consult_'+key)
+  const channel=source()
+  document.querySelectorAll('a.buy').forEach(a=>{
+    const topic = selected || (a.dataset.src==='example' ? 'leads' : 'task')
+    a.href='https://t.me/iisystema_producer_bot?start=consult_'+channel+'_'+topic
+  })
 }
 links()
 if(params.has('topic')) selectTopic(params.get('topic'))
@@ -114,7 +93,18 @@ modal.onclick=e=>{if(e.target===modal)modal.close()}
 one('video').addEventListener('play',()=>track('john_play'),{once:true})
 one('video').addEventListener('ended',()=>track('john_end'),{once:true})
 function sticky(){
-  one('.sticky').classList.toggle('on',one('.hero .buy').getBoundingClientRect().bottom<0 && one('#price').getBoundingClientRect().top>innerHeight-80)
+  const withinPage = one('.hero .buy').getBoundingClientRect().bottom<0 && one('#price').getBoundingClientRect().top>innerHeight-80
+  const example = one('#example').getBoundingClientRect()
+  const sample = one('#example .buy').getBoundingClientRect()
+  const inScenario = example.top < innerHeight*0.45 && example.bottom > innerHeight*0.45
+  const label = inScenario ? examples[selected || 'leads'].bookTopic+' · 5 000 ₽' : 'Записаться за 5 000 ₽'
+  const stickyLabel = one('#stickyLabel')
+  if (stickyLabel.textContent !== label) stickyLabel.textContent = label
+  const target = inScenario ? one('#example .buy').href : one('.hero .buy').href
+  const button = one('.sticky .buy')
+  if (button.href !== target) button.href = target
+  const inlineVisible = sample.top < innerHeight-36 && sample.bottom > 0
+  one('.sticky').classList.toggle('on',withinPage && !inlineVisible)
 }
 addEventListener('scroll',sticky,{passive:true})
 addEventListener('resize',sticky)

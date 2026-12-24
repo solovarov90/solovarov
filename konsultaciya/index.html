@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://petrsolovarov.ru/iisystema/img/notion-conveyor.jpg">
 <meta property="og:type" content="website"><meta property="og:url" content="https://petrsolovarov.ru/konsultaciya/">
 <meta name="theme-color" content="#faf8f2">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <!-- Яндекс.Метрика и Google Analytics (те же счётчики, что на главной) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L8LDD3GC32"></script>
 <script>
@@ -31,7 +31,7 @@ ym(113666612,'init',{webvisor:true,clickmap:true,accurateTrackBounce:true,trackL
 <section class="wrap hero">
 <div class="lead"><p class="eyebrow"><b></b> Пётр Соловаров · 60 минут один на один</p>
 <h1>Как использовать ИИ <em>в твоей работе?</em></h1>
-<p>Принеси одну задачу, на которую уходит много времени. Я покажу, какой сервис открыть, что написать и как проверить ответ. Вместе составим запрос, который ты сможешь использовать уже на следующий день.</p>
+<p>Клиенты ждут ответа, на контент нет времени, а команде приходится обо всём напоминать? За час разберём одну твою задачу, проверим на примере, что можно поручить ИИ, и составим план внедрения.</p>
 <a class="buy" data-src="hero" href="https://t.me/iisystema_producer_bot?start=consult">Записаться за 5 000 ₽ <span aria-hidden="true">↗</span></a>
 <small>Онлайн в Telegram или Zoom · 5 000 ₽ ≈ $60<br>Сначала откроется бот. Время согласуем в переписке.</small></div>
 <figure class="portrait"><img src="/photo-440.webp" alt="Пётр Соловаров" width="440" height="552" fetchpriority="high"><figcaption>Пётр Соловаров <span>Автор ii.systema</span></figcaption>
@@ -39,47 +39,55 @@ ym(113666612,'init',{webvisor:true,clickmap:true,accurateTrackBounce:true,trackL
 </section>
 <div class="ink"><div class="wrap pathway">
 <div><b>До встречи</b>Пришли пример без имён и контактов. Если его нельзя показать, опиши задачу своими словами.</div>
-<div><b>За один час</b>Разберём пример на экране, сравним ответ ИИ с тем, что тебе нужно, и поправим запрос.</div>
-<div><b>После встречи</b>Пришлю в Telegram материалы, чтобы ты смог повторить всё сам и проверить результат через неделю.</div>
+<div><b>За один час</b>Проверим, как ИИ справится с задачей, где понадобится человек и сколько будут стоить сервисы.</div>
+<div><b>После встречи</b>Пришлю в Telegram схему работы помощника, инструкцию и план на 7 дней, чтобы ты мог начать сам.</div>
 </div></div>
 <section class="wrap block" id="example" aria-labelledby="example-title">
-<p class="eyebrow">01 / Примеры работы с ИИ</p>
-<h2 id="example-title">Что сделаем <em>за час</em></h2>
-<p class="intro">Выбери задачу. Вместе составим запрос к ИИ, который ты сможешь использовать снова.</p>
-<div class="switch" role="group" aria-label="Выбери результат консультации">
-  <button type="button" aria-pressed="true" aria-controls="sample" data-topic="leads">Ответ клиенту</button>
-  <button type="button" aria-pressed="false" aria-controls="sample" data-topic="content">Пост из эфира</button>
-  <button type="button" aria-pressed="false" aria-controls="sample" data-topic="meet">Итоги встречи</button>
-</div>
-<div id="sample" aria-live="polite" aria-atomic="true">
-  <div class="work">
-    <div class="piece">
-      <span class="mono">С чем прийти</span>
-      <h3 id="inputTitle">Переписка с клиентом</h3>
-      <p id="inputText">«Привезёте в четверг? Сколько стоит доставка?» — спрашивает клиент.</p>
-      <p id="inputMore">«В четверг после обеда», — отвечает менеджер.</p>
+  <div class="situations">
+    <div class="pick">
+    <p class="eyebrow">01 / Выбери свою ситуацию</p>
+    <h2 id="example-title">Узнаёшь <em>себя?</em></h2>
+    <div class="switch" role="group" aria-label="Что мешает тебе в работе?">
+      <button type="button" aria-pressed="true" aria-controls="sample" data-topic="leads">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2ZM7.5 9H16m-8.5 4H13"/></svg>
+        Заявки теряются в чатах
+      </button>
+      <button type="button" aria-pressed="false" aria-controls="sample" data-topic="content">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m10 8 6 4-6 4Z"/></svg>
+        На контент нет времени
+      </button>
+      <button type="button" aria-pressed="false" aria-controls="sample" data-topic="meet">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l2 2 4-5M3 16l2 2 4-5M13 6h8m-8 10h8"/></svg>
+        После встреч всё на мне
+      </button>
     </div>
-    <div class="piece out">
-      <svg class="step-arrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 20h19m-8-8 8 8-8 8" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span class="mono">Что получишь</span>
-      <h3 id="outputTitle">Черновик ответа</h3>
-      <p id="draft">«Подскажите, пожалуйста, в какой район привезти заказ? Тогда я смогу посчитать стоимость доставки».</p>
-      <p id="outputMore" hidden></p>
+    </div>
+    <div class="scenario-action">
+    <a class="buy" data-src="example" href="https://t.me/iisystema_producer_bot?start=consult_site_leads"><b><span id="bookTopic">Разобрать мои заявки</span> · 5&nbsp;000&nbsp;₽</b> <span aria-hidden="true">↗</span></a>
+    <small>Консультация онлайн, 60 минут. Начать можно самому по моему плану. Подключение и настройка оплачиваются отдельно. Если поручишь внедрение мне, зачту 5 000 ₽.</small>
     </div>
   </div>
-  <div class="method">
-    <h3>Как я помогу</h3>
-    <p id="methodText">Менеджер пропустил вопрос о цене. Покажу, как с помощью ИИ находить такие пропуски и готовить ответы. Проверим запрос ещё на одном диалоге.</p>
+  <div class="scenario">
+    <div id="sample" aria-live="polite" aria-atomic="true">
+      <p class="opening" id="opening">«Спасибо, мы уже заказали у других»</p>
+      <p class="pain" id="pain">Когда отвечаешь сам, заявки ждут, пока ты освободишься. Когда есть отдел продаж, в часы пик и менеджеры не успевают за всеми чатами. А клиент уже пишет конкурентам.</p>
+      <div class="solution">
+        <span class="mono">Что можно внедрить</span>
+        <h3 id="role">ИИ-менеджер по продажам</h3>
+        <p id="training">Собираем «второй мозг» компании — базу из твоих прайсов, условий работы и лучших переписок. На ней обучаем ИИ-менеджера и подключаем его к чатам.</p>
+        <ul>
+          <li id="step1">Сразу отвечает на новую заявку, даже ночью.</li>
+          <li id="step2">Уточняет заказ и называет цену по прайсу. Если нужен расчёт, передаёт тебе заявку со всеми деталями.</li>
+          <li id="step3">Утром показывает, кто готов заказать, кому перезвонить и кто ещё ждёт расчёта.</li>
+        </ul>
+      </div>
+      <div class="session">
+        <h3>Что сделаем на консультации</h3>
+        <p id="trial">Возьмём одну заявку без имён и контактов. Покажу, как научить ИИ отвечать по твоему прайсу. Проверим, какие вопросы он задаст клиенту и когда подключит тебя.</p>
+        <p id="takeaway">Ты получишь сценарий диалога, список материалов для обучения и план подключения ИИ-менеджера к твоим чатам.</p>
+      </div>
+    </div>
   </div>
-</div>
-<details class="request">
-  <summary>Попробовать на этом примере</summary>
-  <p id="prompt">Найди в переписке вопросы клиента, на которые менеджер не ответил. Напиши короткое продолжение диалога от лица менеджера. Если для расчёта доставки не хватает района, уточни его. Не придумывай цену или сроки.</p>
-  <p class="prompt-help">Вставь запрос в чат с ИИ. Пример уже будет в конце. Потом замени его своим текстом без имён и контактов.</p>
-  <button type="button" id="copy" aria-live="polite">Скопировать запрос с примером</button>
-  <textarea id="manual-copy" readonly hidden aria-label="Запрос с примером для ручного копирования"></textarea>
-</details>
-<div class="row example-links"><a class="under" id="sampleLink" href="primer.html">Пример слайдов и рабочий лист по заявкам ↗</a><a class="under" href="#price">Условия и запись ↓</a></div>
 </section>
 <section id="pack" class="plum"><div class="wrap block">
 <p class="eyebrow">02 / Материалы встречи</p>
@@ -92,9 +100,9 @@ ym(113666612,'init',{webvisor:true,clickmap:true,accurateTrackBounce:true,trackL
 <article><span>04</span><h3>Инструкция со скриншотами</h3><p>Куда зайти, что вставить и что должно появиться на экране. Отмечу места, где проще всего ошибиться.</p></article>
 <article><span>05</span><h3>Готовый запрос к ИИ</h3><p>Текст запроса можно скопировать. Рядом оставлю образец ответа и отмечу, что заменить для следующей задачи.</p></article>
 <article><span>06</span><h3>Расходы и проверка</h3><p>Перечислю сервисы и их тарифы. Дам чек-лист, по которому ты проверишь точность ответа и решишь, стоит ли платить за подписку.</p></article>
-</div><div class="row"><a class="buy" data-src="pack" href="https://t.me/iisystema_producer_bot?start=consult">Записаться за 5 000 ₽ <span aria-hidden="true">↗</span></a><a class="under" href="primer.html">Посмотреть пример материалов ↗</a></div></div></section>
+</div><div class="row"><a class="buy" data-src="pack" href="https://t.me/iisystema_producer_bot?start=consult">Записаться за 5 000 ₽ <span aria-hidden="true">↗</span></a><a class="under" href="primer.html">Посмотреть план запуска ИИ-менеджера ↗</a></div></div></section>
 <section class="wrap block" id="cases"><p class="eyebrow">03 / Моя практика</p><h2>Где я применяю <em>эти приёмы</em></h2>
-<p class="intro">Вот три проекта, над которыми я работал. На консультации возьмём один подходящий приём и попробуем на твоём примере. Разработка целой системы в часовой разбор не входит.</p>
+<p class="intro">Вот три проекта из моей практики. На консультации покажу, какие решения подойдут тебе и с чего можно начать своими силами.</p>
 <div class="story" id="john">
 <div class="player"><video controls playsinline preload="metadata" aria-label="Голосовой отзыв Джона о системе для рабочих чатов, 42 секунды" src="john.mp4#t=0.1"></video></div>
 <div><span class="mono">JE30 / Отзыв о внедрении · 00:42</span>
@@ -110,7 +118,7 @@ ym(113666612,'init',{webvisor:true,clickmap:true,accurateTrackBounce:true,trackL
 <dialog aria-label="Экран проекта"><form method="dialog"><button aria-label="Закрыть">×</button></form><img alt=""><p></p></dialog>
 </section>
 <section class="ink"><div class="wrap block time"><div><p class="eyebrow">04 / Встреча один на один</p><h2>Как пройдёт <em>наш час</em></h2><p>Для встречи понадобится Telegram или Zoom. Удобнее быть за компьютером, чтобы сразу пробовать шаги вместе со мной.</p></div>
-<ol><li><b>00–15 мин</b><h3>Выберем один шаг</h3>Ты показываешь, как решаешь задачу сегодня. Уточним, что занимает больше всего времени и какой ответ тебя устроит.</li><li><b>15–40 мин</b><h3>Проверим на примере</h3>Я покажу сервис на экране. Составим запрос, проверим ответ по исходным данным и исправим неточности.</li><li><b>40–60 мин</b><h3>Сверим план и расходы</h3>Сравним тарифы и запишем, как повторить разбор самому. Выберем, что посчитать через неделю, например минуты на один отчёт или число пропущенных вопросов.</li></ol></div></section>
+<ol><li><b>00–15 мин</b><h3>Выберем один шаг</h3>Ты показываешь, как решаешь задачу сегодня. Уточним, что занимает больше всего времени и какой ответ тебя устроит.</li><li><b>15–40 мин</b><h3>Проверим на примере</h3>На экране зададим помощнику правила и проверим, как он справится с твоим примером. Решим, где можно доверить ему работу, а где нужен человек.</li><li><b>40–60 мин</b><h3>Сверим план и расходы</h3>Выберем сервисы и посчитаем расходы. Запишем шаги на неделю и решим, как проверить пользу. Например, сравним, сколько заявок оставалось без ответа раньше и сколько теперь.</li></ol></div></section>
 <section class="wrap block end" id="price"><div class="cost"><p class="eyebrow">Консультация с Петром</p><h2>5 000 ₽ <small>≈ $60</small></h2>
 <p>Разовая цена за встречу и персональные материалы. Оплата в рублях, без подписки.</p>
 <ul><li>60 минут в Telegram или Zoom</li><li>Конспект, слайды и запись по согласию</li><li>Инструкция со скриншотами и готовый запрос</li><li>План на неделю, расходы и чек-лист</li></ul>
@@ -127,8 +135,8 @@ ym(113666612,'init',{webvisor:true,clickmap:true,accurateTrackBounce:true,trackL
 </div></section>
 </main>
 <footer class="wrap"><span>© Пётр Соловаров</span><a href="/oferta/">Условия встречи</a><a href="#price">Записаться ↑</a></footer>
-<div class="sticky"><a class="buy" data-src="sticky" href="https://t.me/iisystema_producer_bot?start=consult">Записаться за 5 000 ₽ <span aria-hidden="true">↗</span></a></div>
-<script src="app.js?v=6"></script><!-- seller:start -->
+<div class="sticky"><a class="buy" data-src="sticky" href="https://t.me/iisystema_producer_bot?start=consult"><b id="stickyLabel">Записаться за 5 000 ₽</b> <span aria-hidden="true">↗</span></a></div>
+<script src="app.js?v=7"></script><!-- seller:start -->
 <div class="ii-seller" role="contentinfo" aria-label="Исполнитель и документы" style="position:relative;z-index:1;display:block;box-sizing:border-box;width:100%;padding:30px 6% 104px;background:#1e1e1c;color:#faf8f2;text-align:left;font:15px/1.6 Arial,sans-serif;overflow-wrap:anywhere">
 <div style="max-width:1160px;margin:0 auto">
 <strong style="font:700 17px/1.5 Arial,sans-serif;color:#fff">Исполнитель — Галочкин Пётр Игоревич</strong> · ИНН 381296231251<br>
