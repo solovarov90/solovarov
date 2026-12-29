@@ -6,7 +6,16 @@
   <atom:link href="https://petrsolovarov.ru/blog/rss.xml" rel="self" type="application/rss+xml"/>
   <description>Статьи и инструкции про внедрение ИИ в бизнес: конвейеры контента, автоответы, базы знаний. Факты из своих проектов.</description>
   <language>ru</language>
-  <lastBuildDate>Thu, 24 Dec 2026 09:00:00 +0300</lastBuildDate>
+  <lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0300</lastBuildDate>
+  <item>
+    <title>Как нарезать вебинар на Shorts и Reels нейросетью: настройка AutoClip</title>
+    <link>https://petrsolovarov.ru/blog/kak-narezat-vebinar-na-shorts-reels-autoclip/</link>
+    <guid isPermaLink="true">https://petrsolovarov.ru/blog/kak-narezat-vebinar-na-shorts-reels-autoclip/</guid>
+    <pubDate>Tue, 29 Dec 2026 09:00:00 +0300</pubDate>
+    <category>Контент и видео</category>
+    <description>Как нарезать вебинар на Shorts и Reels нейросетью AutoClip. Разбираю локальную настройку, отбор фрагментов, вертикальный кадр и проверку субтитров перед выпуском.</description>
+    <enclosure url="https://petrsolovarov.ru/blog/kak-narezat-vebinar-na-shorts-reels-autoclip/img/cover.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>Мониторинг конкурентов нейросетью: как настроить ИИ-агента и скилл</title>
     <link>https://petrsolovarov.ru/blog/monitoring-konkurentov-ii-agent-skill/</link>

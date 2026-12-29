@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как нарезать вебинар на Shorts и Reels нейросетью: настройка AutoClip — блог Петра Соловарова</title>
+<meta name="description" content="Как нарезать вебинар на Shorts и Reels нейросетью AutoClip. Разбираю локальную настройку, отбор фрагментов, вертикальный кадр и проверку субтитров перед выпуском.">
+<meta name="author" content="Пётр Соловаров">
+
+<link rel="canonical" href="https://petrsolovarov.ru/blog/kak-narezat-vebinar-na-shorts-reels-autoclip/">
+<link rel="alternate" type="application/rss+xml" title="Блог Петра Соловарова" href="https://petrsolovarov.ru/blog/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Пётр Соловаров">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Как нарезать вебинар на Shorts и Reels нейросетью: настройка AutoClip">
+<meta property="og:description" content="Как нарезать вебинар на Shorts и Reels нейросетью AutoClip. Разбираю локальную настройку, отбор фрагментов, вертикальный кадр и проверку субтитров перед выпуском.">
+<meta property="og:url" content="https://petrsolovarov.ru/blog/kak-narezat-vebinar-na-shorts-reels-autoclip/">
+<meta property="og:image" content="https://petrsolovarov.ru/blog/kak-narezat-vebinar-na-shorts-reels-autoclip/img/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Как нарезать вебинар на Shorts и Reels нейросетью AutoClip">
+<meta property="article:published_time" content="2026-12-29">
+<meta property="article:author" content="https://petrsolovarov.ru/">
+<meta property="article:section" content="Контент и видео">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Как нарезать вебинар на Shorts и Reels нейросетью: настройка AutoClip">
+<meta name="twitter:description" content="Как нарезать вебинар на Shorts и Reels нейросетью AutoClip. Разбираю локальную настройку, отбор фрагментов, вертикальный кадр и проверку субтитров перед выпуском.">
+<meta name="twitter:image" content="https://petrsolovarov.ru/blog/kak-narezat-vebinar-na-shorts-reels-autoclip/img/cover.jpg">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://petrsolovarov.ru/blog/kak-narezat-vebinar-na-shorts-reels-autoclip/#article",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://petrsolovarov.ru/blog/kak-narezat-vebinar-na-shorts-reels-autoclip/"
+   },
+   "headline": "Как нарезать вебинар на Shorts и Reels нейросетью: настройка AutoClip",
+   "description": "Как нарезать вебинар на Shorts и Reels нейросетью AutoClip. Разбираю локальную настройку, отбор фрагментов, вертикальный кадр и проверку субтитров перед выпуском.",
+   "image": [
+    "https://petrsolovarov.ru/blog/kak-narezat-vebinar-na-shorts-reels-autoclip/img/cover.jpg"
+   ],
+   "datePublished": "2026-12-29",
+   "dateModified": "2026-12-29",
+   "inLanguage": "ru-RU",
+   "wordCount": 2436,
+   "articleSection": "Контент и видео",
+   "author": {
+    "@id": "https://petrsolovarov.ru/#person"
+   },
+   "publisher": {
+    "@id": "https://petrsolovarov.ru/#person"
+   },
+   "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://petrsolovarov.ru/blog/#blog",
+    "name": "Блог Петра Соловарова"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://petrsolovarov.ru/#person",
+   "name": "Пётр Соловаров",
+   "url": "https://petrsolovarov.ru/",
+   "image": "https://petrsolovarov.ru/photo_2025-10-16_22-35-32.jpg",
+   "jobTitle": "Внедряю ИИ в бизнес: конвейеры контента, автоответы, базы знаний",
+   "sameAs": [
+    "https://t.me/solovarov",
+    "https://t.me/solovarovp",
+    "https://www.instagram.com/ii.systema/"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Главная",
+     "item": "https://petrsolovarov.ru/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Блог",
+     "item": "https://petrsolovarov.ru/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Как нарезать вебинар на Shorts и Reels нейросетью: настройка AutoClip",
+     "item": "https://petrsolovarov.ru/blog/kak-narezat-vebinar-na-shorts-reels-autoclip/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://petrsolovarov.ru/blog/kak-narezat-vebinar-na-shorts-reels-autoclip/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Сколько времени занимает обработка часового вебинара в AutoClip?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "У меня нет замера AutoClip на часовом русскоязычном вебинаре. На своём файле засеки отдельно время от импорта до экспорта и время, которое ты потратил на отбор и правки. Первый запуск с загрузкой моделей запиши отдельно."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Нужна ли дорогая видеокарта для запуска AutoClip?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "В инструкции AutoClip на 25.11.2026 нет единого минимума по видеокарте. Для пробы начни со своего компьютера и замерь полный проход на коротком отрывке. Покупку железа имеет смысл обсуждать, когда видно, какой этап тормозит."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Понимает ли AutoClip русскую речь и специальную терминологию?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "По документации AutoClip поддерживает локальный Whisper, а Whisper умеет распознавать русский. На своей записи проверь, как модель пишет имена, названия продуктов и термины. Ошибку в расшифровке легко унести в субтитры и пропустить при отборе фрагментов."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Чем AutoClip отличается от облачных сервисов нарезки?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "У AutoClip открытый код, а монтаж и экспорт идут на твоём компьютере. При подключении облачной модели, по документации проекта, наружу могут уходить текст, отдельные кадры или звук в зависимости от выбранного режима. Для закрытых записей проверь настройки распознавания и анализа по отдельности."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Что делать, если на вебинаре спикер показывал презентацию?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Сначала проверь, читается ли слайд на телефоне и видно ли то, на что ссылается спикер. Если вертикальная обрезка убрала важную часть, вынеси нужную область слайда отдельной вставкой или сохрани широкий кадр внутри вертикального холста. Когда без всей демонстрации смысл теряется, оставь фрагмент в длинной записи."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Можно ли публиковать нарезанные клипы сразу без ручной проверки?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Я бы сначала посмотрел готовый файл от начала до конца со звуком и отдельно проверил подписи без звука. Сверь имена и цифры с исходником, убедись, что конец фразы на месте, и проверь разрешение на публикацию, если в записи есть гости или участники вебинара."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<style>
+/* Статья блога. Наследует кейсы: палитра графит и золото, одна колонка 680 px, светлая и тёмная тема. */
+:root {
+  color-scheme: light dark;
+  --bg: #f6f3ee; --surface: #ffffff; --fg: #1a1814; --muted: #5d574c; --line: #ddd6c8;
+  --accent: #8a5a00; --accent-ink: #ffffff; --mark: #f0c264; --shot-bg: #14120f; --warn: #8a3b00;
+  --font-display: "Jost", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Open Sans", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12110e; --surface: #1b1914; --fg: #efe9dc; --muted: #a79f8e; --line: #302c24;
+    --accent: #e8a33d; --accent-ink: #14120f; --mark: #e8a33d; --shot-bg: #0a0907; --warn: #f0b35a;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12110e; --surface: #1b1914; --fg: #efe9dc; --muted: #a79f8e; --line: #302c24;
+  --accent: #e8a33d; --accent-ink: #14120f; --mark: #e8a33d; --shot-bg: #0a0907; --warn: #f0b35a;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); overflow-x: hidden; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 17px; line-height: 1.65; padding-inline: 20px; padding-block: 0 80px; overflow-wrap: anywhere; }
+img { max-width: 100%; height: auto; }
+.wrap { max-width: 1080px; margin-inline: auto; }
+.read { max-width: 680px; }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; }
+p { margin: 0 0 1em; }
+a { color: var(--accent); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 16px; align-items: center; padding-block: 20px; font-family: var(--font-display); font-weight: 500; color: var(--muted); font-size: 15px; letter-spacing: .02em; }
+.top a { color: inherit; text-decoration: none; }
+.top b { color: var(--fg); font-weight: 600; }
+.top nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.top nav a { white-space: nowrap; }
+.top nav a:hover { color: var(--accent); }
+
+.crumbs { font-size: 14px; color: var(--muted); margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--accent); }
+.crumbs li + li::before { content: "→"; margin-right: 8px; color: var(--line); }
+
+.hero { padding-block: 28px 36px; }
+.eyebrow { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .14em; font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 18px; }
+.hero h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 700; max-width: 17em; }
+.hero h1 span { background: linear-gradient(transparent 62%, var(--mark) 62% 92%, transparent 92%); }
+.lead { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); max-width: 40em; margin-top: 22px; }
+.byline { display: flex; align-items: center; gap: 14px; margin-top: 26px; font-size: 15px; color: var(--muted); flex-wrap: wrap; }
+.byline img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: 52% 18%; }
+.byline b { color: var(--fg); font-family: var(--font-display); font-weight: 600; display: block; font-size: 16px; }
+.byline .meta-line { line-height: 1.4; }
+.cover { margin: 0 0 8px; }
+.cover img { display: block; width: 100%; border-radius: 10px; border: 1px solid var(--line); background: var(--shot-bg); aspect-ratio: 1200 / 630; object-fit: cover; }
+
+.toc { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 22px; margin: 32px 0; font-size: 15px; }
+.toc-t { font-family: var(--font-display); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+.toc ol { margin: 0; padding-left: 1.3em; columns: 2; column-gap: 32px; }
+.toc li { margin-bottom: .35em; break-inside: avoid; }
+.toc a { text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.toc li::marker { color: var(--accent); font-family: var(--font-display); font-weight: 600; }
+
+.article { padding-top: 8px; }
+.article h2 { font-size: clamp(26px, 3.4vw, 34px); margin: 56px 0 18px; padding-top: 24px; border-top: 1px solid var(--line); scroll-margin-top: 20px; }
+.article h3 { font-size: 20px; margin: 28px 0 8px; }
+.article ul, .article ol { padding-left: 1.2em; margin: 0 0 1em; }
+.article li { margin-bottom: .45em; }
+.article li::marker { color: var(--accent); }
+.article blockquote { border-left: 4px solid var(--mark); background: var(--surface); padding: 14px 18px; margin: 24px 0; font-size: 16px; }
+.article blockquote p:last-child { margin-bottom: 0; }
+.article blockquote.warn { border-left-color: var(--warn); }
+.article code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+.article pre { background: var(--shot-bg); color: #efe9dc; padding: 16px 18px; border-radius: 8px; overflow-x: auto; font-size: 14px; line-height: 1.5; }
+.article pre code { background: none; border: 0; padding: 0; color: inherit; }
+.article hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+.article strong { font-weight: 700; }
+
+.shot { margin: 28px 0 8px; }
+.frame { background: var(--shot-bg); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.frame .bar { display: flex; gap: 6px; padding: 9px 12px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.frame .bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.18); }
+.frame img { display: block; width: 100%; height: auto; }
+.shot figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); line-height: 1.5; max-width: 60em; }
+.scheme { margin: 28px 0 8px; }
+.scheme svg { display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; box-sizing: border-box; font-family: var(--font-body); }
+.scheme figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); line-height: 1.5; max-width: 60em; }
+
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); margin: 24px 0; border-radius: 6px; }
+table.fix { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; background: var(--surface); }
+table.fix th, table.fix td { text-align: left; vertical-align: top; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+table.fix th { font-family: var(--font-display); font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); background: var(--bg); }
+table.fix td:first-child { font-weight: 600; min-width: 150px; }
+table.fix tr:last-child td { border-bottom: 0; }
+
+.flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 28px 0; list-style: none; padding: 0; counter-reset: s; }
+.flow li { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; font-size: 15px; line-height: 1.4; position: relative; margin: 0; }
+.flow li b { display: block; font-family: var(--font-display); font-size: 17px; margin-bottom: 4px; }
+.flow li::before { counter-increment: s; content: counter(s); position: absolute; top: 10px; right: 12px; font-family: var(--font-display); font-weight: 600; color: var(--accent); font-size: 13px; }
+
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin: 28px 0; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; overflow: hidden; }
+.figures div { padding: 18px 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 -1px -1px 0; }
+.figures strong { display: block; font-family: var(--font-display); font-size: 32px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.figures span { display: block; margin-top: 8px; font-size: 14px; color: var(--muted); line-height: 1.4; }
+
+.proof { border: 1px solid var(--accent); border-radius: 8px; padding: 18px 22px; margin: 28px 0; background: var(--surface); font-size: 16px; }
+.proof .proof-t { font-family: var(--font-display); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+.proof p:last-child { margin-bottom: 0; }
+
+.faq { margin-top: 56px; }
+.faq h2, .sources h2, .related h2, .offer h2 { font-size: clamp(26px, 3.4vw, 34px); margin: 0 0 18px; padding-top: 24px; border-top: 1px solid var(--line); }
+.qa { border-bottom: 1px solid var(--line); padding: 16px 0; }
+.qa:last-child { border-bottom: 0; }
+.qa h3 { font-size: 19px; margin: 0 0 8px; }
+.qa p { margin: 0; color: var(--fg); }
+
+.sources { margin-top: 48px; font-size: 15px; }
+.sources ul { padding-left: 1.2em; margin: 0; }
+.sources li { margin-bottom: .5em; }
+.sources li span { color: var(--muted); }
+
+.offer { margin-top: 64px; }
+.offer .read p { font-size: 17px; }
+.pkgs { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin: 28px 0; }
+.pkg { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 22px; display: flex; flex-direction: column; }
+.pkg.main { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.pkg h3 { margin: 0 0 4px; font-size: 21px; }
+.pkg .price { font-family: var(--font-display); font-size: 32px; font-weight: 700; margin: 6px 0 2px; }
+.pkg .price small { font-size: 15px; font-weight: 500; color: var(--muted); }
+.pkg .term { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+.pkg ul { padding-left: 1.1em; margin: 0; font-size: 15px; }
+.pkg li { margin-bottom: .4em; }
+.pkg .usd { font-size: 15px; font-weight: 600; color: var(--muted); margin-left: 4px; }
+.pkg ul { flex: 1; }
+.pkg .btn { margin-top: 16px; text-align: center; font-size: 15px; padding: 10px 16px; }
+.note { border-left: 4px solid var(--mark); background: var(--surface); padding: 14px 18px; margin: 24px 0; font-size: 16px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.btn { display: inline-block; font-family: var(--font-display); font-weight: 600; font-size: 16px; padding: 12px 22px; border-radius: 6px; background: var(--accent); color: var(--accent-ink); text-decoration: none; }
+.btn.ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+.word { font-family: var(--font-display); font-weight: 700; background: linear-gradient(transparent 62%, var(--mark) 62% 92%, transparent 92%); padding: 0 2px; }
+
+.related, .cases { margin-top: 48px; }
+.cases h2 { font-size: 20px; margin: 0 0 12px; }
+.related ul, .cases ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.related li, .cases li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; }
+.related li a, .cases li a { font-family: var(--font-display); font-weight: 600; text-decoration: none; font-size: 17px; }
+.related li span, .cases li span { display: block; color: var(--muted); font-size: 14px; margin-top: 4px; }
+.related-all-t { font-size: 18px; margin: 28px 0 12px; }
+.related ul.related-all { gap: 8px; }
+.related ul.related-all li { background: none; border: 0; border-radius: 0; padding: 0; }
+.related ul.related-all li a { font-family: inherit; font-weight: 400; font-size: 16px; text-decoration: underline; text-underline-offset: 3px; }
+
+.footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+.footer a { color: inherit; }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .toc ol { columns: 1; }
+  .top nav { gap: 6px 12px; }
+  .article h2 { margin-top: 44px; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=113666612', 'ym');
+
+    ym(113666612, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/113666612" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="/"><b>Пётр Соловаров</b> · блог</a>
+    <nav aria-label="Разделы сайта"><a href="/blog/">Все статьи</a><a href="/#projects">Кейсы</a><a href="https://t.me/solovarovp" rel="noopener">Канал</a></nav>
+  </div>
+
+  <ol class="crumbs" aria-label="Вы здесь">
+    <li><a href="/">Главная</a></li>
+    <li><a href="/blog/">Блог</a></li>
+    <li aria-current="page">Контент и видео</li>
+  </ol>
+
+  <header class="hero">
+    <div class="eyebrow">Разбор инструмента · Контент и видео · 14 мин чтения</div>
+    <h1>Как нарезать вебинар на Shorts и Reels нейросетью: настройка AutoClip</h1>
+    <p class="lead">Как нарезать вебинар на Shorts и Reels нейросетью AutoClip. Разбираю локальную настройку, отбор фрагментов, вертикальный кадр и проверку субтитров перед выпуском.</p>
+    <div class="byline">
+      <img src="https://petrsolovarov.ru/photo_2025-10-16_22-35-32.jpg" alt="Пётр Соловаров" width="44" height="44" loading="eager">
+      <div class="meta-line"><b>Пётр Соловаров</b>Опубликовано <time datetime="2026-12-29">29 декабря 2026</time> · 2 436 слов</div>
+    </div>
+  </header>
+
+  <figure class="cover">
+    <img src="/blog/kak-narezat-vebinar-na-shorts-reels-autoclip/img/cover.jpg" alt="Как нарезать вебинар на Shorts и Reels нейросетью AutoClip" width="1200" height="630" loading="eager" fetchpriority="high">
+  </figure>
+
+  <main class="read">
+    <nav class="toc" aria-label="Оглавление"><div class="toc-t">В статье</div><ol><li><a href="#zachem-narezat-dlinnye-vebinary-i-podkasty-na-korotkie-klipy">Зачем нарезать длинные вебинары и подкасты на короткие клипы?</a></li><li><a href="#chto-takoe-autoclip-i-kakaya-chast-raboty-idet-na-kompyutere">Что такое AutoClip и какая часть работы идёт на компьютере?</a></li><li><a href="#chto-nuzhno-dlya-zapuska-python-mesto-na-diske-i-videokarta">Что нужно для запуска: Python, место на диске и видеокарта?</a></li><li><a href="#kak-ustanovit-autoclip-i-sdelat-pervyy-eksport">Как установить AutoClip и сделать первый экспорт?</a></li><li><a href="#kak-autoclip-vybiraet-momenty-kadriruet-spikera-i-dobavlyaet">Как AutoClip выбирает моменты, кадрирует спикера и добавляет субтитры?</a></li><li><a href="#proveril-na-sebe-pochemu-ya-otkazalsya-ot-klipperov-dlya-kor">Проверил на себе: почему я отказался от клипперов для коротких дублей?</a></li><li><a href="#chto-lomaetsya-pri-avtomaticheskoy-narezke-i-kak-eto-zametit">Что ломается при автоматической нарезке и как это заметить?</a></li><li><a href="#chto-vybrat-onlayn-shkole-i-ekspertu-avtomaticheskiy-klipper">Что выбрать онлайн-школе и эксперту: автоматический клиппер или суфлёр?</a></li></ol></nav>
+    <article class="article">
+<p>Чтобы нарезать вебинар на Shorts и Reels нейросетью, открой запись в AutoClip, получи подборку фрагментов и выгрузи удачные в вертикальном формате с субтитрами. Если запись нельзя передавать в облако, настрой локальное распознавание речи и локальный анализ текста. Перед выпуском проверь, что каждый кусок понятен без вебинара, а важные детали остались в кадре.</p>
+<p>Ниже я разбираю <a href="https://github.com/zhouxiaoka/autoclip">документацию AutoClip</a> на 25 ноября 2026 года и даю порядок пробного запуска на своей записи. Личный опыт здесь про другую задачу: для коротких дублей в ii.systema я выбрал свой монтаж. Замера AutoClip на часовом вебинаре у меня нет.</p>
+<h2 id="zachem-narezat-dlinnye-vebinary-i-podkasty-na-korotkie-klipy">Зачем нарезать длинные вебинары и подкасты на короткие клипы?</h2>
+<p>Нарезка помогает достать из записи ответы, которые пригодятся людям за пределами вебинара. Для школы это могут быть объяснения типичных ошибок учеников. Для эксперта с подкастом подойдёт спорный вопрос, на который гость отвечает конкретно и доводит мысль до конца.</p>
+<p>Я бы начал с вопросов, которые уже звучат на консультациях, в переписке или на уроках. Допустим, на вебинаре про выбор CRM зритель спросил, зачем переносить заявки из таблицы. Если спикер назвал признак, по которому пора переходить, и объяснил, как его заметить, ответ можно смотреть отдельно. Если ведущий говорит «вот тут всё видно», а в кадре таблица с мелкими строками, сначала реши, как показать нужную строку на телефоне.</p>
+<p>Для первого прогона возьми запись, которую знаешь. Пометь по памяти места, где прозвучали сильные ответы. После обработки сравни свои пометки с подборкой программы: какие темы она нашла, какие пропустила, где забрала вступление и потеряла вывод. Так ты проверишь поиск по содержанию, даже если все файлы внешне получились аккуратными.</p>
+<p>Заранее реши, какие отрывки имеют право выйти из архива. Публичный эфир со своим выступлением и закрытое занятие с вопросами учеников требуют разной проверки. Убедись, что в выбранной записи можно показывать гостей, голоса участников и материалы на экране. Начинать проще с выпуска, который уже открыт и на который у тебя есть права.</p>
+<h2 id="chto-takoe-autoclip-i-kakaya-chast-raboty-idet-na-kompyutere">Что такое AutoClip и какая часть работы идёт на компьютере?</h2>
+<p>AutoClip — программа с открытым кодом, которая ищет подходящие куски длинной записи, меняет кадр под вертикальное видео и собирает файл с субтитрами. По <a href="https://github.com/zhouxiaoka/autoclip">документации проекта</a> монтаж и экспорт идут на твоём устройстве. Распознавание речи и анализ можно настроить отдельно, у себя или через внешнего поставщика модели.</p>
+<p>В цепочке полезно видеть три разные задачи. Сначала нужен текст с таймкодами, то есть отметками времени в исходнике. Он может прийти из готовых субтитров либо из Whisper или SenseVoice, программ для распознавания речи. Дальше AutoClip предлагает фрагменты. После отбора программа собирает клип, обрезает широкий кадр под нужный формат и может записать подписи прямо в изображение.</p>
+<p>Слово «локально» я бы проверял по этапам. Если ты выбрал облачное распознавание, по документации наружу отправляется аудио. При облачном анализе может уйти текст, а при анализе картинки внешней моделью — отдельные кадры. Даже один такой кадр может показать лишнее, если в записи открыта клиентская карточка. То, что экспорт лежит в папке на твоём диске, о приватности предыдущих шагов ничего не говорит.</p>
+<p>Для работы без подключения к облачной модели авторы предлагают локальный Whisper или SenseVoice в паре с моделью текста через Ollama или LM Studio. Ollama и LM Studio запускают такие модели на твоём устройстве. Проверь, какую модель программа использует на каждом шаге. Для закрытых записей я бы после установки и загрузки моделей сначала прогнал нейтральный файл с отключённым интернетом.</p>
+<h2 id="chto-nuzhno-dlya-zapuska-python-mesto-na-diske-i-videokarta">Что нужно для запуска: Python, место на диске и видеокарта?</h2>
+<p>Для первой пробы я бы взял готовый установщик. По <a href="https://github.com/zhouxiaoka/autoclip">README AutoClip</a> на 25.11.2026 настольная сборка рассчитана на Mac с Apple Silicon и Windows 10 или 11 x64. Python и FFmpeg, утилита для работы со звуком и видео, уже внутри. Для Linux и Mac с Intel авторы предлагают Docker. Python 3.10 или новее указан для отдельного запуска инструментов из командной строки.</p>
+<p>Единого минимума по памяти или видеокарте в README нет. Требования твоей связки зависят от того, какую модель речи и какую модель текста ты запускаешь, и от того, что лежит в архиве. Длинная запись с веб-камеры и длинная запись экрана в высоком разрешении дают разную нагрузку. До покупки железа проверь, открывается ли типичный исходник и выгружается ли клип на компьютере, который уже есть.</p>
+<p>Посмотри, на каком этапе уходит время. Если расшифровка идёт долго, повтори опыт с готовыми субтитрами, если они есть. Если подборка уже готова, а файл долго собирается, отдельно замерь экспорт. Оставь место на диске для исходника, моделей, временных файлов и результата. Время первого запуска запиши отдельно: загрузка моделей в этот замер попадёт, в повторный обычно уже нет.</p>
+<p>Облако может снять часть нагрузки с компьютера, но проверь, какие материалы туда уходят и сколько стоит выбранный сервис. При локальном запуске учитывай своё время на настройку и проверку, даже если у программы нет подписки. Сравнивай стоимость по клипам, которые готовы к выпуску после правок. Количество созданных файлов само по себе мало что говорит.</p>
+<h2 id="kak-ustanovit-autoclip-i-sdelat-pervyy-eksport">Как установить AutoClip и сделать первый экспорт?</h2>
+<p>Сначала прогони встроенный пример, затем свой короткий отрывок. Пример проверит, что приложение открывается и собирает клип. Запись с твоим звуком, планом и темой покажет, годится ли инструмент для архива. Порядок установки ниже взят из <a href="https://github.com/zhouxiaoka/autoclip">инструкции AutoClip</a> на 25.11.2026.</p>
+<ol>
+<li><strong>Установи приложение.</strong> С <a href="https://github.com/zhouxiaoka/autoclip/releases/latest">официальной страницы релизов</a> скачай файл <code>aarch64.dmg</code> для Mac с Apple Silicon или <code>x64-setup.exe</code> для Windows. Открой встроенный пример. Для него ключ к облачной модели не нужен.</li>
+<li><strong>Выбери способ обработки.</strong> В настройках подключи Ollama или LM Studio и проверь соединение. Для локальной расшифровки выбери Whisper или SenseVoice. Если у записи уже есть субтитры с отметками времени, проверь, совпадают ли они с этой версией видео. После обрезки вступления метки из старого файла будут вести в другие места.</li>
+<li><strong>Добавь копию исходника.</strong> Перетащи файл в приложение. Возьми отрывок с понятной темой, нормальным звуком и моментом, где говорящий меняется или на экране появляется слайд. Такой фрагмент проверит отбор и кадр, тогда как запись с одним неподвижным лицом покажет лишь простейший случай.</li>
+<li><strong>Выбери площадку и запусти генерацию.</strong> Открой карточки результата и сравни их с исходником. Проверь предыдущую и следующую фразы вокруг склейки. Иногда именно там остаётся имя, условие или вывод, ради которого выбран весь кусок.</li>
+<li><strong>Скачай черновик.</strong> Открой его в плеере на телефоне. Если кадр тесный, слова обрываются или подписи перекрывают демонстрацию, поправь клип перед выпуском. Сохрани исходник отдельно, чтобы можно было поднять соседние реплики или вернуть исходные субтитры.</li>
+</ol>
+<p>Для веб-версии нужны Git, Docker и Docker Compose v2, который запускает части приложения вместе. Команды из той же инструкции:</p>
+<pre><code class="language-bash">git clone https://github.com/zhouxiaoka/autoclip.git
+cd autoclip
+cp env.example .env
+mkdir -p data logs uploads
+docker compose up -d --build
+</code></pre>
+<p>Интерфейс откроется по адресу <code>http://localhost:3000</code>. Копирование <code>.env</code> создаёт файл настроек из образца. Для локального анализа выбери свой поставщик модели: в <a href="https://github.com/zhouxiaoka/autoclip/blob/main/env.example">примере <code>.env</code></a> есть настройки внешнего сервиса и подсказка для Ollama. Если модель запущена на компьютере, а AutoClip в Docker, проверь доступ к модели из контейнера: <code>localhost</code> внутри контейнера ведёт в сам контейнер.</p>
+<h2 id="kak-autoclip-vybiraet-momenty-kadriruet-spikera-i-dobavlyaet">Как AutoClip выбирает моменты, кадрирует спикера и добавляет субтитры?</h2>
+<p>По <a href="https://github.com/zhouxiaoka/autoclip">документации AutoClip</a> на 25.11.2026 программа предлагает фрагменты, умеет менять кадр вокруг говорящего для вертикали 9:16 и добавлять субтитры прямо в видео. Готовая расшифровка с отметками времени помогает пропустить распознавание речи. В описании проекта нет правила, что отбор держится на плотности речи или длине пауз. Я бы оценивал его по тому, какие куски программа предлагает на твоём материале.</p>
+<p><strong>Смысл.</strong> Удачный отрывок отвечает на конкретный вопрос. Например, «Переноси заявки в CRM, когда менеджер уже не может сказать, кто и когда перезвонит» можно разобрать и без предыстории. Фразу «На третьем этапе у нас было то же самое» придётся раскрыть: кто такие «мы» и что случилось. Если уточнение есть в соседней реплике, верни её. Если ответ держится на целой главе, выбери другой кусок.</p>
+<p><strong>Кадр.</strong> В разговоре крупным планом проверь, остаются ли в кадре глаза и жесты. В подкасте проверь перебивки и моменты, когда собеседники говорят одновременно. Если гость показывает деталь на слайде, сделай её крупной на время объяснения. Иначе зритель услышит «посмотри сюда» и увидит только лицо.</p>
+<p><strong>Субтитры.</strong> <a href="https://github.com/openai/whisper">Whisper</a> распознаёт русский язык, но имена, цифры и специальную лексику сверяй по звуку. Вшитые субтитры уже часть картинки. Если нашёл ошибку после экспорта, поправь исходный текст и собери видео заново. На телефоне проверь, читаются ли строки и не закрывают ли они слайд или нижнюю часть лица.</p>
+<h2 id="proveril-na-sebe-pochemu-ya-otkazalsya-ot-klipperov-dlya-kor">Проверил на себе: почему я отказался от клипперов для коротких дублей?</h2>
+<p>В проекте video-worker у меня уже был короткий дубль с заданной мыслью и финалом. Нужна была чистка всего дубля: убрать паузы и оговорки, сделать вертикальный кадр и добавить субтитры. По моей рабочей заметке от 18.10.2026 я отказался от openshorts и AutoClip для этой задачи. Поиск отрывка внутри длинной записи здесь был лишним шагом.</p>
+<p>Вот как выглядит результат на коротком дубле. По данным <a href="/iisystema/">кейса ii.systema</a> на 03.11.2026, из 108 секунд сырой записи REEL-6 «Свой Джарвис» получилось 82 секунды после вырезки пауз и добавления вставок. Порядок объяснения уже был в сценарии, поэтому монтаж мог рисовать графику под фразы. На снимке ниже мой конвейер. По нему нельзя судить, как AutoClip обработает вебинар.</p>
+<figure class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" decoding="async" alt="Сырой дубль и кадры готового ролика из конвейера ii.systema" src="/iisystema/img/before-after.jpg"></div><figcaption>Слева сырой дубль, справа готовый монтаж REEL-6 со вставками под речь.</figcaption></figure>
+<p>В своём монтаже я споткнулся на этапе, который зритель вообще не видит: компьютер ушёл в сон и оборвал обработку. Помогли автоповторы, это описано в <a href="/blog/ii-agenty-adobe-premiere-photoshop-avtomontazh/">разборе поломок автомонтажа</a> от 11.11.2026. Для пробы с длинным исходником я бы проверил, что компьютер не засыпает во время обработки, и дождался первого полного экспорта, прежде чем ставить в очередь архив.</p>
+<p>Для длинного эфира сам поиск фрагмента уже имеет смысл: запись есть, подходящие ответы лежат в разных местах, и ещё предстоит понять, какие стоит вытащить. Это причина взять клиппер на пробу. У меня нет подтверждённого результата AutoClip на таком эфире, поэтому вывод о пригодности делай по своим черновикам и времени, которое уйдёт на правки.</p>
+<h2 id="chto-lomaetsya-pri-avtomaticheskoy-narezke-i-kak-eto-zametit">Что ломается при автоматической нарезке и как это заметить?</h2>
+<p>На приёмке я бы проверял смысл, кадр, звук и подписи. Пройди весь готовый клип на телефоне со звуком, затем посмотри его без звука. Если что-то смущает, открой это место в исходнике. Чаще всего решение видно рядом со склейкой или на соседнем кадре.</p>
+<ul>
+<li><strong>Из фразы исчезло условие.</strong> Спикер сказал «так можно, если команда уже ведёт учёт», а клип сохранил только «так можно». Верни условие или убери фрагмент. Для совета с ценой, сроком или ограничением это важнее красивого начала.</li>
+<li><strong>Уехал кадр.</strong> На перебивке кадр держится за ведущего, хотя отвечает гость. На слайде обрезало подпись к графику. Проверь места смены говорящего и переходы на демонстрацию. Там, где обрезка мешает, оставь широкий план внутри вертикального кадра или поставь отдельную вставку.</li>
+<li><strong>Слова слышны плохо или текст расходится со звуком.</strong> Прослушай склейки в наушниках. Второй голос может заглушить ответ, а субтитры иногда дают убедительную, но неверную расшифровку. Сверь числа, названия и окончания фраз, включая последнее слово клипа.</li>
+<li><strong>В кадре осталось личное.</strong> Список участников, уведомление поверх презентации или адрес в углу браузера легко пропустить при чтении текста. Просмотри именно экспорт. Замажь лишнее, вырежи участок или откажись от клипа, если без него пропадает смысл.</li>
+</ul>
+<figure class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" decoding="async" alt="Контрольная раскадровка ролика в ii.systema" src="/iisystema/img/montage-sheet.jpg"></div><figcaption>Лист кадров моего монтажа помогает заметить ошибки картинки до просмотра ролика со звуком.</figcaption></figure>
+<p>Заодно пометь причину каждого отказа. Если почти все правки связаны с мелким экраном, начни со смены раскладки. Если у отрывков постоянно пропадает контекст, оставь автоматике поиск кандидатов и выставляй границы руками. Тогда не придётся заодно менять модель речи, которая уже справляется с записью.</p>
+<h2 id="chto-vybrat-onlayn-shkole-i-ekspertu-avtomaticheskiy-klipper">Что выбрать онлайн-школе и эксперту: автоматический клиппер или суфлёр?</h2>
+<p>Если у тебя есть записи с готовыми ответами, начни с нарезки. Если нужна новая тема с заранее продуманным началом, демонстрацией и концовкой, запиши короткий дубль по суфлёру. Можно вести оба формата рядом и выбирать способ под каждый выпуск.</p>
+<div class="tablewrap"><table class="fix">
+<thead>
+<tr>
+<th>Что у тебя на входе</th>
+<th>С чего начать</th>
+<th>Что проверить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Эфиры с вопросами учеников</td>
+<td>Предложить клипперу найти ответы</td>
+<td>Самодостаточность фразы и разрешение на публикацию</td>
+</tr>
+<tr>
+<td>Подкаст с гостем</td>
+<td>Нарезать самостоятельные реплики и диалоги</td>
+<td>Смена говорящего и точность цитаты</td>
+</tr>
+<tr>
+<td>Урок с показом экрана</td>
+<td>Найти отрывок по речи, затем собрать кадр вручную</td>
+<td>Слайд, курсор и подписи читаются на телефоне</td>
+</tr>
+<tr>
+<td>Новая тема под запуск</td>
+<td>Написать короткий сценарий и записать дубль</td>
+<td>Начало сразу называет тему, финал завершает мысль</td>
+</tr>
+</tbody>
+</table></div>
+<p>В своём блоге я могу записывать серию по суфлёру: текст идёт полоской над фронтальной камерой. 14 октября 2026 года я записал <strong>12 дублей за 25 минут</strong>, как описано в <a href="/blog/media-konveyer-na-ii/">статье о медиа-конвейере</a>. Это время записи по готовым сценариям, без подготовки текста и монтажа. Для сравнения со своим архивом замерь весь путь: от выбора темы или открытия файла до клипа, который можно выпускать.</p>
+<p>Для школы я бы начал с одного открытого вебинара, одного ответственного за приёмку и простого списка «выпускаем / правим / пропускаем». Если после прогона накапливается очередь понятных роликов, есть смысл настроить единое оформление и расписание. Если почти каждый отрывок приходится объяснять с нуля, используй запись как список тем и сними короткие ответы отдельно.</p>
+<p>Если у тебя скопились вебинары или подкасты и ты хочешь понять, что в их нарезке можно отдать программе, напиши мне слово <strong>«система»</strong> <a href="https://t.me/solovarov">в личку в Telegram</a>. Обсудим, с каких записей начать и где оставить проверку за человеком.</p>
+    </article>
+
+
+
+    <section class="faq" id="faq"><h2>Частые вопросы</h2><div class="qa"><h3 id="faq-1">Сколько времени занимает обработка часового вебинара в AutoClip?</h3><p>У меня нет замера AutoClip на часовом русскоязычном вебинаре. На своём файле засеки отдельно время от импорта до экспорта и время, которое ты потратил на отбор и правки. Первый запуск с загрузкой моделей запиши отдельно.</p></div><div class="qa"><h3 id="faq-2">Нужна ли дорогая видеокарта для запуска AutoClip?</h3><p>В инструкции AutoClip на 25.11.2026 нет единого минимума по видеокарте. Для пробы начни со своего компьютера и замерь полный проход на коротком отрывке. Покупку железа имеет смысл обсуждать, когда видно, какой этап тормозит.</p></div><div class="qa"><h3 id="faq-3">Понимает ли AutoClip русскую речь и специальную терминологию?</h3><p>По документации AutoClip поддерживает локальный Whisper, а Whisper умеет распознавать русский. На своей записи проверь, как модель пишет имена, названия продуктов и термины. Ошибку в расшифровке легко унести в субтитры и пропустить при отборе фрагментов.</p></div><div class="qa"><h3 id="faq-4">Чем AutoClip отличается от облачных сервисов нарезки?</h3><p>У AutoClip открытый код, а монтаж и экспорт идут на твоём компьютере. При подключении облачной модели, по документации проекта, наружу могут уходить текст, отдельные кадры или звук в зависимости от выбранного режима. Для закрытых записей проверь настройки распознавания и анализа по отдельности.</p></div><div class="qa"><h3 id="faq-5">Что делать, если на вебинаре спикер показывал презентацию?</h3><p>Сначала проверь, читается ли слайд на телефоне и видно ли то, на что ссылается спикер. Если вертикальная обрезка убрала важную часть, вынеси нужную область слайда отдельной вставкой или сохрани широкий кадр внутри вертикального холста. Когда без всей демонстрации смысл теряется, оставь фрагмент в длинной записи.</p></div><div class="qa"><h3 id="faq-6">Можно ли публиковать нарезанные клипы сразу без ручной проверки?</h3><p>Я бы сначала посмотрел готовый файл от начала до конца со звуком и отдельно проверил подписи без звука. Сверь имена и цифры с исходником, убедись, что конец фразы на месте, и проверь разрешение на публикацию, если в записи есть гости или участники вебинара.</p></div></section>
+
+    <section class="sources" id="sources"><h2>Источники</h2><ul><li><a href="https://github.com/zhouxiaoka/autoclip" rel="noopener">AutoClip — официальный репозиторий</a> <span>Документация на 25.11.2026: форматы установки, отбор фрагментов, кадрирование, экспорт и настройки обработки данных.</span></li><li><a href="https://github.com/zhouxiaoka/autoclip/releases/latest" rel="noopener">AutoClip — релизы</a> <span>Установщики проекта, сверено по документации 25.11.2026.</span></li><li><a href="https://github.com/zhouxiaoka/autoclip/blob/main/env.example" rel="noopener">AutoClip — пример настроек Docker</a> <span>Настройки подключения модели, сверено 25.11.2026.</span></li><li><a href="https://github.com/openai/whisper" rel="noopener">Whisper — официальный репозиторий</a> <span>Многоязычное распознавание речи, в том числе русский язык.</span></li><li><a href="https://petrsolovarov.ru/iisystema/" rel="noopener">Кейс ii.systema</a> <span>Данные на 03.11.2026: длительность дубля и монтажа REEL-6, сравнение кадров, контрольная раскадровка. Второй мозг: 833a5e41a1f5126640e7.</span></li><li><a href="https://petrsolovarov.ru/blog/media-konveyer-na-ii/" rel="noopener">Как одному человеку собрать медиа-конвейер на ИИ</a> <span>Замер записи по суфлёру от 14.10.2026. Второй мозг: 9eeb77099143d8667e79.</span></li><li><a href="https://petrsolovarov.ru/blog/ii-agenty-adobe-premiere-photoshop-avtomontazh/" rel="noopener">ИИ-агенты в Premiere и Photoshop</a> <span>11.11.2026. Что ломалось в своём конвейере и как проверяю монтаж. Второй мозг: 1200f3d86e15ed012759.</span></li></ul></section>
+
+<section class="offer" id="offer"><div class="read">
+      <h2>Что из этого подойдёт тебе?</h2>
+      <p>За 60 минут разберём одну задачу из твоей работы. Покажу, с чего начать, как проверить результат и во сколько обойдутся сервисы. После встречи пришлю запись, конспект, слайды, промпт и план на неделю со скриншотами.</p>
+      <p><b>Личная консультация · 5 000 ₽ (≈ $60)</b></p><a class="btn" href="/konsultaciya/">Как проходит консультация →</a></div></section>
+
+      <section class="cases">
+      <h2>Кейсы, на которых это проверено</h2>
+      <ul><li><a href="/iisystema/">Кейс ii.systema: медиа-конвейер на ИИ</a><span>44 ролика за 14 дней, 170 942 просмотра, воронка по кодовому слову</span></li><li><a href="/vetctschool/">Кейс VetCTschool: голосовой чеклист для ветеринарных радиологов</a><span>4 622 заключения КТ стали проверяемой базой знаний</span></li></ul>
+    </section>
+
+    <section class="related"><h2>Ещё в блоге</h2><ul><li><a href="/blog/ii-agenty-adobe-premiere-photoshop-avtomontazh/">ИИ-агенты в Premiere и Photoshop: что они умеют и кому заменят монтажёра</a><span>Контент и видео · 11 ноября 2026</span></li><li><a href="/blog/pochemu-rolik-zaletel/">Как понять, почему ролик залетел: разбор чужих рилс через ИИ</a><span>Контент и видео · 21 октября 2026</span></li><li><a href="/blog/skolko-stoit-ii-konveyer-rolikov/">Сколько стоит внедрить ИИ-конвейер роликов: смета, форматы и окупаемость</a><span>Контент и видео · 19 октября 2026</span></li><li><a href="/blog/media-konveyer-na-ii/">Как одному человеку собрать медиа-конвейер на ИИ: от чужого референса до выложенного ролика</a><span>Контент и видео · 18 октября 2026</span></li></ul><h3 class="related-all-t">Все статьи блога</h3><ul class="related-all"><li><a href="/blog/monitoring-konkurentov-ii-agent-skill/">Мониторинг конкурентов нейросетью: как настроить ИИ-агента и скилл</a></li><li><a href="/blog/gpt-6-2-astra-sol-dlya-biznesa-claude/">GPT-6.2 Astra и Sol: что умеют и стоит ли менять на них Claude в бизнесе</a></li><li><a href="/blog/gemini-4-thinking-budget-dlya-biznesa/">Gemini 4 Thinking: когда модели думать долго, а когда быстро, и сколько это стоит</a></li><li><a href="/blog/ii-agent-otpravlyaet-soobscheniya-bezopasno/">ИИ-агент пишет клиентам от твоего имени: как не дать ему отправить лишнее</a></li><li><a href="/blog/ii-administrator-dlya-fitnes-studii-zapis-abonementy/">ИИ-администратор для фитнес-студии: как настроить запись на занятия и продление абонементов</a></li><li><a href="/blog/claude-code-parallelnye-zadachi-biznes/">Параллельные задачи в Claude Code: что новые Projects меняют для бизнеса</a></li><li><a href="/blog/skilly-claude-code-instruktsii-dlya-agenta/">Скиллы для Claude Code: как создать инструкцию, чтобы агент делал задачу одинаково каждый раз</a></li><li><a href="/blog/pochemu-claude-tupeet-ot-mcp-konnektorov/">Почему Claude тупеет от MCP-коннекторов и как настроить инструменты</a></li><li><a href="/blog/komanda-ii-sotrudnikov-multiagenty-nastroika/">Команда ИИ-сотрудников: почему мультиагенты путаются и как настроить работу</a></li><li><a href="/blog/razbor-obrascheniy-klientov-ii-chernoviki/">Как разбирать обращения клиентов через ИИ: сортировка и черновики с проверкой</a></li><li><a href="/blog/pamyat-ii-agenta-dlya-biznesa-claude/">Память ИИ-агента: как сделать, чтобы Claude помнил бизнес и не путал контекст</a></li><li><a href="/blog/gemini-omni-1-2-flash-dlya-biznesa/">Gemini Omni 1.2 Flash: что умеет новая модель и как применить её в бизнесе</a></li><li><a href="/blog/bezopasno-li-puskat-claude-code-na-server/">Безопасно ли пускать Claude Code на свой сервер: как защитить данные бизнеса</a></li><li><a href="/blog/rasshifrovka-golosovyh-sozvonov-besplatno-na-kompyutere/">Как бесплатно расшифровать голосовые и созвоны нейросетью на своём компьютере</a></li><li><a href="/blog/zadachi-ii-golosom-telegram/">Как ставить задачи ИИ голосом в Telegram и получать готовый результат</a></li><li><a href="/blog/reklama-meta-cherez-claude-pipeboard/">Как запустить рекламу в Meta через Claude и Pipeboard без Ads Manager</a></li><li><a href="/blog/pochemu-limit-claude-bystro-konchaetsya/">Почему лимит Claude по подписке кончается к обеду и как растянуть его на день</a></li><li><a href="/blog/claude-code-agent-telegram-server/">Claude Code в Telegram на своём сервере: ИИ-агент по подписке без API</a></li><li><a href="/blog/avtootvet-kodovoe-slovo/">Автоответ в Instagram: как собирать заявки по кодовому слову через ИИ</a></li></ul></section>
+
+    <p class="footer"><span>© 2026 <a href="/">Пётр Соловаров</a></span><span><a href="/blog/">Блог</a> · <a href="/blog/rss.xml">RSS</a> · <a href="https://t.me/solovarov" rel="noopener">Telegram</a></span></p>
+  </main>
+</div>
+</body>
+</html>
