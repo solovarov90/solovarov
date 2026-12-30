@@ -75,7 +75,11 @@ function atlasSource(content){
 }
 function source(){
   const u=params.get('utm_source'), m=params.get('utm_medium'), c=params.get('utm_campaign')
-  if(u==='brain' && c==='second_brain_atlas')return atlasSource(params.get('utm_content')||'')
+  if(u==='brain' && c==='second_brain_atlas'){
+    const via=params.get('atlas_via')
+    const code=atlasSource(params.get('utm_content')||'')
+    return ['channel','bot','site','search'].includes(via) ? code+'via'+via : code
+  }
   if(c==='cast'||/^c[a-f0-9]{8}$/.test(params.get('utm_content')||''))return 'cast'
   if(c==='pin')return 'pin'
   if(m==='manager'||u==='manager')return 'manager'
