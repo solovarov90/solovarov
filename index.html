@@ -352,6 +352,28 @@
         }
 
         /* Social Links */
+        .hero-atlas {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            min-height: 44px;
+            margin: 12px 0 20px;
+            color: var(--text-primary);
+            font-size: clamp(.875rem, 3.7vw, 1rem);
+            font-weight: 500;
+            line-height: 1.4;
+            text-decoration: none;
+        }
+
+        .hero-atlas svg { flex: none; }
+        .hero-atlas span:first-of-type {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            text-decoration-color: rgba(255,255,255,.35);
+        }
+        .hero-atlas:hover span, .hero-atlas:focus-visible span { text-decoration-color: #ff643d; }
+        .hero-atlas:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 4px; }
+
         .hero-socials {
             display: flex;
             gap: 16px;
@@ -1065,6 +1087,13 @@
 
         <p class="hero-bio">На личной консультации разберём один процесс в твоей работе и соберём план внедрения ИИ на неделю. После встречи пришлю запись, конспект, слайды, промпт и инструкцию со скриншотами.</p>
         <a href="/konsultaciya/" class="contact-btn">Консультация · 60 минут · 5 000 ₽ ↗</a>
+        <a class="hero-atlas" href="https://brain.petrsolovarov.ru/atlas/">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#ff643d" stroke-width="3">
+                <path d="M10 0v20M0 10h20M3 3l14 14M3 17L17 3"/>
+            </svg>
+            <span>Второй мозг в моих проектах</span>
+            <span aria-hidden="true">↗</span>
+        </a>
         <div class="hero-socials">
             <a href="https://t.me/solovarov" target="_blank" rel="noopener" class="social-link">
                 <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
