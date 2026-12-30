@@ -287,6 +287,69 @@ def json_ld(article: dict, faq_html_present: bool) -> str:
     return json.dumps(data, ensure_ascii=False, indent=1).replace("</", "<\\/")
 
 
+ATLAS_URL = "https://brain.petrsolovarov.ru/atlas/cases/{id}/"
+ATLAS_ARTICLES = {
+    "vtoroy-mozg-dlya-biznesa-iz-svoih-materialov": "brain",
+    "pamyat-ii-agenta-dlya-biznesa-claude": "lapis",
+    "razbor-obrascheniy-klientov-ii-chernoviki": "je",
+    "komanda-ii-sotrudnikov-multiagenty-nastroika": "smart",
+    "zadachi-ii-golosom-telegram": "pult",
+    "skilly-claude-code-instruktsii-dlya-agenta": "seo",
+    "claude-code-agent-telegram-server": "jarvis",
+    "rasshifrovka-golosovyh-sozvonov-besplatno-na-kompyutere": "jarvis",
+}
+ATLAS_CARDS = {
+    "brain": ("Как я ищу ответ в заметках и рабочих архивах", "Личная память · У каждого найденного фрагмента есть ссылка на оригинал."),
+    "lapis": ("Как я восстановил рукопись после ошибки ИИ", "Вячеслав Ляпис · Где хранится оригинал и куда попадают правки агента."),
+    "je": ("Два клиента молчат месяц. Кому написать первым?", "JE 3.0 · Сравните историю сделок и посмотрите видеоотзыв Джона."),
+    "smart": ("Как из голосовой заметки получается пост", "SmartPosting · От первой мысли автора до публикаций и откликов читателей."),
+    "pult": ("Как найти задачу в переписке команды", "Проектный пульт · Как связать просьбу в Telegram с кодом и прошлым решением."),
+    "seo": ("Как я проверяю цифры в черновике статьи", "SEO-штаб · Откуда агент берёт факты и как возвращается к источникам."),
+    "jarvis": ("Как продолжить в браузере разговор из Telegram", "Джарвис · Как локальная расшифровка голоса попадает в общую сессию Claude Code."),
+    "voxvet": ("Как искать по архиву заключений КТ", "VoxVET · Как связаны находка, исходная фраза и конкретный случай."),
+    "avatar": ("Как проверить, отвечает ли ИИ в стиле эксперта", "Цифровой аватар · Почему точность фактов и интонацию оценивают отдельно."),
+    "mail": ("Что люди отвечают на каждом шаге рассылки", "Telegram · Как собрать причины отказа и найти исходный вопрос."),
+}
+# В незнакомой статье нужны все сигналы одной темы. При неоднозначности карточку пропускаем.
+ATLAS_SIGNALS = {
+    "brain": (r"втор\w+ мозг|баз\w+ знани|\brag\b", r"архив|документ|бизнес|заметк|источник"),
+    "lapis": (r"рукопис|авторск\w+ текст", r"редакт|оригинал|правк|восстанов"),
+    "je": (r"клиент|покупател", r"переписк|\bчат|диалог|истори\w+ сделок", r"разбир|разбор|анализ|верну|терять|пропус|молча|контрол"),
+    "smart": (r"голосов|надикт|авторск\w+ стил", r"\bпост(?:ы|ов|а|е|у|ом|ами|ах)?\b|публикаци"),
+    "pult": (r"задач|поручени", r"голос\w*|группов\w+ чат|переписк\w* команд"),
+    "seo": (r"seo|сео|поисков\w+ запрос", r"стат(?:ь|ей)|бриф|блог"),
+    "jarvis": (r"голосов\w+ (?:ассистент|помощник)|claude code в (?:telegram|телеграм)", r"telegram|телеграм"),
+    "voxvet": (r"ветеринар|voxvet", r"\bкт\b|заключени|радиолог"),
+    "avatar": (r"цифров\w+ (?:аватар|двойник)", r"эксперт|реакци|стил|интонаци"),
+    "mail": (r"рассылк", r"отказ|ответ\w* (?:на|клиент|подписчик)|обратн\w+ связ"),
+}
+
+
+def atlas_links(article: dict) -> str:
+    """Одна ссылка на публичный пример. Ручные ссылки автора имеют приоритет."""
+    import re
+    from html import escape
+
+    if article.get("draft"):
+        return ""
+    existing = f"{article.get('body_md', '')} {article.get('sources', '')}"
+    if "brain.petrsolovarov.ru/atlas/" in existing.casefold():
+        return ""
+    case = ATLAS_ARTICLES.get(article.get("slug"))
+    if not case:
+        text = " ".join(str(article.get(k) or "") for k in ("title", "description", "cluster", "topic"))
+        text = " ".join(text.casefold().replace("ё", "е").split())
+        matches = [key for key, signals in ATLAS_SIGNALS.items() if all(re.search(s, text) for s in signals)]
+        if len(matches) != 1:
+            return ""
+        case = matches[0]
+    title, note = ATLAS_CARDS[case]
+    url = ATLAS_URL.format(id=case)
+    return ('<section class="related"><h2>Из атласа "Второй мозг"</h2><ul><li>'
+            f'<a href="{escape(url)}" data-atlas-case="{case}">{escape(title)}</a>'
+            f'<span>{escape(note)}</span></li></ul></section>')
+
+
 def build_article(article: dict, template: str, all_articles: list[dict]) -> None:
     body_html, toc = md_to_html(article["body_md"])
 
@@ -352,7 +415,7 @@ def build_article(article: dict, template: str, all_articles: list[dict]) -> Non
         "body": body_html,
         "faq": faq_html,
         "sources": sources_html,
-        "related": related_html,
+        "related": atlas_links(article) + related_html,
         "cases": cases_html,
         "cta_lead": esc(cta_lead),
         "telegram": TELEGRAM,
