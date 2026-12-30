@@ -5,7 +5,10 @@ const track = (event, data = {}) => {
   if (window.ym) ym(113666612,'reachGoal','consult_'+event,data)
   if (window.gtag) gtag('event','consult_'+event,data)
 }
-document.querySelectorAll('.buy').forEach(a=>a.addEventListener('click',()=>track(a.dataset.src)))
+function topicFor(a){
+  return selected || (a.dataset.src==='example' ? 'leads' : 'task')
+}
+document.querySelectorAll('.buy').forEach(a=>a.addEventListener('click',()=>track(a.dataset.src,{consult_source:source(),consult_topic:topicFor(a)})))
 const sampleFields = ['opening','pain','role','training','step1','step2','step3','trial','takeaway','bookTopic']
 const examples = {
   leads: Object.fromEntries(sampleFields.map(id=>[id,one('#'+id).textContent])),
@@ -55,8 +58,24 @@ document.querySelectorAll('.switch button').forEach(btn=>{
   }
 })
 const params=new URLSearchParams(location.search)
+// Use bounded source codes understood by the consultation bot. Never forward raw UTM values.
+function atlasSource(content){
+  const match = /^(?:case|pick|show)_(brain|voxvet|lapis|je|otpusti|smart|avatar|seo|producer|jarvis|tech|iza|mail|pult|buddy)$/.exec(content)
+  if (match) return 'atlas' + match[1]
+  const pages = new Map([
+    ['home', 'home'],
+    ['john_review', 'john'],
+    ['smart_results', 'smart'],
+    ['smart_reviews', 'smart'],
+    ['guide_proverka-otveta-ii-po-arhivu-dokumentov', 'archive'],
+    ['guide_avtorskiy-stil-ii-golosovye-i-pravki', 'style'],
+    ['guide_kogda-napisat-klientu-posle-pauzy', 'clients']
+  ])
+  return 'atlas' + (pages.get(content) || '')
+}
 function source(){
   const u=params.get('utm_source'), m=params.get('utm_medium'), c=params.get('utm_campaign')
+  if(u==='brain' && c==='second_brain_atlas')return atlasSource(params.get('utm_content')||'')
   if(c==='cast'||/^c[a-f0-9]{8}$/.test(params.get('utm_content')||''))return 'cast'
   if(c==='pin')return 'pin'
   if(m==='manager'||u==='manager')return 'manager'
@@ -80,7 +99,7 @@ function links(){
   }
   const channel=source()
   document.querySelectorAll('a.buy').forEach(a=>{
-    const topic = selected || (a.dataset.src==='example' ? 'leads' : 'task')
+    const topic = topicFor(a)
     a.href='https://t.me/iisystema_producer_bot?start=consult_'+channel+'_'+topic
   })
 }
