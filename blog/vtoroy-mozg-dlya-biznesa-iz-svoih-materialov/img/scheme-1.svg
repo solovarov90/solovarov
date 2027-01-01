@@ -1,0 +1,74 @@
+<svg width="100%" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 670" role="img" aria-label="Схема второго мозга для бизнеса: сырьё из чатов ChatGPT, Telegram, почты, прайса и созвонов проходит чистку, собирается в базу по темам, к ней добавляется файл правил, и ИИ-помощник отвечает клиенту. Если ответа нет в базе, вопрос уходит человеку.">
+  <title>Второй мозг для бизнеса: от сырых материалов до ИИ-помощника</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--line)"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+
+  <!-- Ряд 1 -->
+  <rect x="40" y="40" width="320" height="150" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+  <circle cx="72" cy="72" r="17" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="72" y="78" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="18" fill="var(--accent)">1</text>
+  <text x="200" y="100" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="24" fill="var(--fg)">Сырьё</text>
+  <text x="200" y="138" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">Чаты ChatGPT, Telegram,</text>
+  <text x="200" y="164" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">почта, прайс, созвоны</text>
+
+  <line x1="362" y1="115" x2="434" y2="115" stroke="var(--line)" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="440" y="40" width="320" height="150" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+  <circle cx="472" cy="72" r="17" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="472" y="78" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="18" fill="var(--accent)">2</text>
+  <text x="600" y="100" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="24" fill="var(--fg)">Чистка</text>
+  <text x="600" y="138" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">Убрать имена, телефоны</text>
+  <text x="600" y="164" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">и всё устаревшее</text>
+
+  <line x1="762" y1="115" x2="834" y2="115" stroke="var(--line)" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="840" y="40" width="320" height="150" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+  <circle cx="872" cy="72" r="17" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="872" y="78" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="18" fill="var(--accent)">3</text>
+  <text x="1000" y="100" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="24" fill="var(--fg)">База по темам</text>
+  <text x="1000" y="138" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">Услуги, цены, ответы</text>
+  <text x="1000" y="164" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">на частые вопросы</text>
+
+  <!-- Переход на второй ряд -->
+  <path d="M1000 192 V235 H200 V274" fill="none" stroke="var(--line)" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- Ряд 2 -->
+  <rect x="40" y="280" width="320" height="150" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+  <circle cx="72" cy="312" r="17" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="72" y="318" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="18" fill="var(--accent)">4</text>
+  <text x="200" y="340" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="24" fill="var(--fg)">Файл правил</text>
+  <text x="200" y="378" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">Тон, границы, когда</text>
+  <text x="200" y="404" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">звать человека</text>
+
+  <line x1="362" y1="355" x2="434" y2="355" stroke="var(--line)" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="440" y="280" width="320" height="150" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.5"/>
+  <circle cx="472" cy="312" r="17" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="472" y="318" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="18" fill="var(--accent)">5</text>
+  <text x="600" y="340" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="24" fill="var(--fg)">ИИ-помощник</text>
+  <text x="600" y="378" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">Отвечает только</text>
+  <text x="600" y="404" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">по базе</text>
+
+  <line x1="762" y1="355" x2="834" y2="355" stroke="var(--accent)" stroke-width="3" marker-end="url(#arr-accent)"/>
+
+  <rect x="840" y="280" width="320" height="150" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+  <circle cx="872" cy="312" r="17" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="872" y="318" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="18" fill="var(--accent)">6</text>
+  <text x="1000" y="340" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="24" fill="var(--fg)">Ответ клиенту</text>
+  <text x="1000" y="378" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">По актуальному прайсу</text>
+  <text x="1000" y="404" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">и без выдумок</text>
+
+  <!-- Ветка «нет в базе» -->
+  <line x1="600" y1="432" x2="600" y2="514" stroke="var(--line)" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#arr)"/>
+  <text x="618" y="480" font-family="var(--font-body)" font-size="18" fill="var(--muted)">нет в базе</text>
+
+  <rect x="440" y="520" width="320" height="110" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+  <text x="600" y="564" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="24" fill="var(--fg)">Человек</text>
+  <text x="600" y="600" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">Отвечает и дополняет базу</text>
+</svg>

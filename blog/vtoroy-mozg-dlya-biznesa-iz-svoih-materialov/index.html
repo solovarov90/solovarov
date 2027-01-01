@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Второй мозг для бизнеса: как собрать базу для ИИ из чатов, прайса и созвонов — блог Петра Соловарова</title>
+<meta name="description" content="Второй мозг для бизнеса из своих материалов: как выгрузить чаты ChatGPT, переписки, прайс и созвоны в базу, по которой ИИ-помощник отвечает клиентам.">
+<meta name="author" content="Пётр Соловаров">
+
+<link rel="canonical" href="https://petrsolovarov.ru/blog/vtoroy-mozg-dlya-biznesa-iz-svoih-materialov/">
+<link rel="alternate" type="application/rss+xml" title="Блог Петра Соловарова" href="https://petrsolovarov.ru/blog/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Пётр Соловаров">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Второй мозг для бизнеса: как собрать базу для ИИ из чатов, прайса и созвонов">
+<meta property="og:description" content="Второй мозг для бизнеса из своих материалов: как выгрузить чаты ChatGPT, переписки, прайс и созвоны в базу, по которой ИИ-помощник отвечает клиентам.">
+<meta property="og:url" content="https://petrsolovarov.ru/blog/vtoroy-mozg-dlya-biznesa-iz-svoih-materialov/">
+<meta property="og:image" content="https://petrsolovarov.ru/blog/vtoroy-mozg-dlya-biznesa-iz-svoih-materialov/img/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Второй мозг для бизнеса, база для ИИ-помощника из чатов, прайса и созвонов">
+<meta property="article:published_time" content="2027-01-01">
+<meta property="article:author" content="https://petrsolovarov.ru/">
+<meta property="article:section" content="Документы и знания">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Второй мозг для бизнеса: как собрать базу для ИИ из чатов, прайса и созвонов">
+<meta name="twitter:description" content="Второй мозг для бизнеса из своих материалов: как выгрузить чаты ChatGPT, переписки, прайс и созвоны в базу, по которой ИИ-помощник отвечает клиентам.">
+<meta name="twitter:image" content="https://petrsolovarov.ru/blog/vtoroy-mozg-dlya-biznesa-iz-svoih-materialov/img/cover.jpg">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://petrsolovarov.ru/blog/vtoroy-mozg-dlya-biznesa-iz-svoih-materialov/#article",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://petrsolovarov.ru/blog/vtoroy-mozg-dlya-biznesa-iz-svoih-materialov/"
+   },
+   "headline": "Второй мозг для бизнеса: как собрать базу для ИИ из чатов, прайса и созвонов",
+   "description": "Второй мозг для бизнеса из своих материалов: как выгрузить чаты ChatGPT, переписки, прайс и созвоны в базу, по которой ИИ-помощник отвечает клиентам.",
+   "image": [
+    "https://petrsolovarov.ru/blog/vtoroy-mozg-dlya-biznesa-iz-svoih-materialov/img/cover.jpg"
+   ],
+   "datePublished": "2027-01-01",
+   "dateModified": "2027-01-01",
+   "inLanguage": "ru-RU",
+   "wordCount": 5373,
+   "articleSection": "Документы и знания",
+   "author": {
+    "@id": "https://petrsolovarov.ru/#person"
+   },
+   "publisher": {
+    "@id": "https://petrsolovarov.ru/#person"
+   },
+   "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://petrsolovarov.ru/blog/#blog",
+    "name": "Блог Петра Соловарова"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://petrsolovarov.ru/#person",
+   "name": "Пётр Соловаров",
+   "url": "https://petrsolovarov.ru/",
+   "image": "https://petrsolovarov.ru/photo_2025-10-16_22-35-32.jpg",
+   "jobTitle": "Внедряю ИИ в бизнес: конвейеры контента, автоответы, базы знаний",
+   "sameAs": [
+    "https://t.me/solovarov",
+    "https://t.me/solovarovp",
+    "https://www.instagram.com/ii.systema/"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Главная",
+     "item": "https://petrsolovarov.ru/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Блог",
+     "item": "https://petrsolovarov.ru/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Второй мозг для бизнеса: как собрать базу для ИИ из чатов, прайса и созвонов",
+     "item": "https://petrsolovarov.ru/blog/vtoroy-mozg-dlya-biznesa-iz-svoih-materialov/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://petrsolovarov.ru/blog/vtoroy-mozg-dlya-biznesa-iz-svoih-materialov/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Можно ли загрузить экспорт чатов ChatGPT целиком и сразу задавать вопросы?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Загрузить можно, толку будет мало. В архиве OpenAI лежит файл conversations.json со всеми диалогами подряд: черновики, ошибки, личные вопросы и устаревшие цены вперемешку. Сначала вытащи из него только рабочие ответы и решения, разложи по темам, и только потом отдавай помощнику."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Чем второй мозг для бизнеса отличается от памяти в ChatGPT или Claude?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Память в чате хранит то, что модель сама решила запомнить о тебе, и ты плохо её контролируешь. Второй мозг это твоя папка или база в Notion: ты сам решаешь, что в ней лежит, обновляешь прайс и видишь, из какого файла взят ответ. Как устроить память агента поверх такой базы, я разобрал в отдельной статье про память Claude."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Нужен ли программист, чтобы собрать базу знаний для ИИ-помощника?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Для самой базы нет: выгрузка, чистка, раскладка по папкам и файл правил делаются руками и обычными инструментами. Программист или настройщик нужен, когда помощник должен сам отвечать в Telegram или на сайте: тогда понадобится сценарий в Make или n8n с подключённой нейросетью через API, то есть через программный вход сервиса."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Как сделать, чтобы ИИ не выдумывал цены и сроки, которых нет в прайсе?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Держи прайс отдельным коротким файлом с датой и пропиши в правилах: цены и сроки бери только из этого файла, а если позиции нет, передай вопрос человеку. Потом прогони 20 реальных вопросов клиентов и отдельно проверь каждый ответ с цифрой. В VetCTschool я пошёл дальше: числа подставляет код из базы, нейросеть их не пишет."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Какие данные клиентов нельзя отдавать облачной нейросети?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ФИО, телефоны, адреса, переписки с именами, данные о здоровье, пароли и коммерческую тайну. По 152-ФЗ персональными считаются любые сведения, по которым можно определить человека, а здоровье отнесено к специальной категории. В облако отдавай прайс, описание услуг и обезличенные типовые ответы."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Как расшифровать записи созвонов, не отправляя их в облако?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Поставить распознавание речи Whisper на свой компьютер и гонять записи через него. Я так расшифровываю голосовые и дубли роликов на своей видеокарте, пошагово это описано в статье про расшифровку созвонов. В базу потом кладёшь выжимку: вопросы клиента, возражения и решения, без имён."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Как часто обновлять базу и кто за это отвечает?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Прайс и условия обновляй в тот же день, когда они меняются, иначе помощник начнёт называть старые цены. Частые вопросы и возражения удобно пополнять раз в неделю из новых переписок. Отвечает за базу один человек, и его имя стоит в файле правил."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<style>
+/* Статья блога. Наследует кейсы: палитра графит и золото, одна колонка 680 px, светлая и тёмная тема. */
+:root {
+  color-scheme: light dark;
+  --bg: #f6f3ee; --surface: #ffffff; --fg: #1a1814; --muted: #5d574c; --line: #ddd6c8;
+  --accent: #8a5a00; --accent-ink: #ffffff; --mark: #f0c264; --shot-bg: #14120f; --warn: #8a3b00;
+  --font-display: "Jost", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Open Sans", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12110e; --surface: #1b1914; --fg: #efe9dc; --muted: #a79f8e; --line: #302c24;
+    --accent: #e8a33d; --accent-ink: #14120f; --mark: #e8a33d; --shot-bg: #0a0907; --warn: #f0b35a;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12110e; --surface: #1b1914; --fg: #efe9dc; --muted: #a79f8e; --line: #302c24;
+  --accent: #e8a33d; --accent-ink: #14120f; --mark: #e8a33d; --shot-bg: #0a0907; --warn: #f0b35a;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); overflow-x: hidden; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 17px; line-height: 1.65; padding-inline: 20px; padding-block: 0 80px; overflow-wrap: anywhere; }
+img { max-width: 100%; height: auto; }
+.wrap { max-width: 1080px; margin-inline: auto; }
+.read { max-width: 680px; }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; }
+p { margin: 0 0 1em; }
+a { color: var(--accent); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 16px; align-items: center; padding-block: 20px; font-family: var(--font-display); font-weight: 500; color: var(--muted); font-size: 15px; letter-spacing: .02em; }
+.top a { color: inherit; text-decoration: none; }
+.top b { color: var(--fg); font-weight: 600; }
+.top nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.top nav a { white-space: nowrap; }
+.top nav a:hover { color: var(--accent); }
+
+.crumbs { font-size: 14px; color: var(--muted); margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--accent); }
+.crumbs li + li::before { content: "→"; margin-right: 8px; color: var(--line); }
+
+.hero { padding-block: 28px 36px; }
+.eyebrow { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .14em; font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 18px; }
+.hero h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 700; max-width: 17em; }
+.hero h1 span { background: linear-gradient(transparent 62%, var(--mark) 62% 92%, transparent 92%); }
+.lead { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); max-width: 40em; margin-top: 22px; }
+.byline { display: flex; align-items: center; gap: 14px; margin-top: 26px; font-size: 15px; color: var(--muted); flex-wrap: wrap; }
+.byline img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: 52% 18%; }
+.byline b { color: var(--fg); font-family: var(--font-display); font-weight: 600; display: block; font-size: 16px; }
+.byline .meta-line { line-height: 1.4; }
+.cover { margin: 0 0 8px; }
+.cover img { display: block; width: 100%; border-radius: 10px; border: 1px solid var(--line); background: var(--shot-bg); aspect-ratio: 1200 / 630; object-fit: cover; }
+
+.toc { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 22px; margin: 32px 0; font-size: 15px; }
+.toc-t { font-family: var(--font-display); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+.toc ol { margin: 0; padding-left: 1.3em; columns: 2; column-gap: 32px; }
+.toc li { margin-bottom: .35em; break-inside: avoid; }
+.toc a { text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.toc li::marker { color: var(--accent); font-family: var(--font-display); font-weight: 600; }
+
+.article { padding-top: 8px; }
+.article h2 { font-size: clamp(26px, 3.4vw, 34px); margin: 56px 0 18px; padding-top: 24px; border-top: 1px solid var(--line); scroll-margin-top: 20px; }
+.article h3 { font-size: 20px; margin: 28px 0 8px; }
+.article ul, .article ol { padding-left: 1.2em; margin: 0 0 1em; }
+.article li { margin-bottom: .45em; }
+.article li::marker { color: var(--accent); }
+.article blockquote { border-left: 4px solid var(--mark); background: var(--surface); padding: 14px 18px; margin: 24px 0; font-size: 16px; }
+.article blockquote p:last-child { margin-bottom: 0; }
+.article blockquote.warn { border-left-color: var(--warn); }
+.article code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+.article pre { background: var(--shot-bg); color: #efe9dc; padding: 16px 18px; border-radius: 8px; overflow-x: auto; font-size: 14px; line-height: 1.5; }
+.article pre code { background: none; border: 0; padding: 0; color: inherit; }
+.article hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+.article strong { font-weight: 700; }
+
+.shot { margin: 28px 0 8px; }
+.frame { background: var(--shot-bg); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.frame .bar { display: flex; gap: 6px; padding: 9px 12px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.frame .bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.18); }
+.frame img { display: block; width: 100%; height: auto; }
+.shot figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); line-height: 1.5; max-width: 60em; }
+.scheme { margin: 28px 0 8px; }
+.scheme svg { display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; box-sizing: border-box; font-family: var(--font-body); }
+.scheme figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); line-height: 1.5; max-width: 60em; }
+
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); margin: 24px 0; border-radius: 6px; }
+table.fix { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; background: var(--surface); }
+table.fix th, table.fix td { text-align: left; vertical-align: top; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+table.fix th { font-family: var(--font-display); font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); background: var(--bg); }
+table.fix td:first-child { font-weight: 600; min-width: 150px; }
+table.fix tr:last-child td { border-bottom: 0; }
+
+.flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 28px 0; list-style: none; padding: 0; counter-reset: s; }
+.flow li { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; font-size: 15px; line-height: 1.4; position: relative; margin: 0; }
+.flow li b { display: block; font-family: var(--font-display); font-size: 17px; margin-bottom: 4px; }
+.flow li::before { counter-increment: s; content: counter(s); position: absolute; top: 10px; right: 12px; font-family: var(--font-display); font-weight: 600; color: var(--accent); font-size: 13px; }
+
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin: 28px 0; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; overflow: hidden; }
+.figures div { padding: 18px 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 -1px -1px 0; }
+.figures strong { display: block; font-family: var(--font-display); font-size: 32px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.figures span { display: block; margin-top: 8px; font-size: 14px; color: var(--muted); line-height: 1.4; }
+
+.proof { border: 1px solid var(--accent); border-radius: 8px; padding: 18px 22px; margin: 28px 0; background: var(--surface); font-size: 16px; }
+.proof .proof-t { font-family: var(--font-display); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+.proof p:last-child { margin-bottom: 0; }
+
+.faq { margin-top: 56px; }
+.faq h2, .sources h2, .related h2, .offer h2 { font-size: clamp(26px, 3.4vw, 34px); margin: 0 0 18px; padding-top: 24px; border-top: 1px solid var(--line); }
+.qa { border-bottom: 1px solid var(--line); padding: 16px 0; }
+.qa:last-child { border-bottom: 0; }
+.qa h3 { font-size: 19px; margin: 0 0 8px; }
+.qa p { margin: 0; color: var(--fg); }
+
+.sources { margin-top: 48px; font-size: 15px; }
+.sources ul { padding-left: 1.2em; margin: 0; }
+.sources li { margin-bottom: .5em; }
+.sources li span { color: var(--muted); }
+
+.offer { margin-top: 64px; }
+.offer .read p { font-size: 17px; }
+.pkgs { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin: 28px 0; }
+.pkg { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 22px; display: flex; flex-direction: column; }
+.pkg.main { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.pkg h3 { margin: 0 0 4px; font-size: 21px; }
+.pkg .price { font-family: var(--font-display); font-size: 32px; font-weight: 700; margin: 6px 0 2px; }
+.pkg .price small { font-size: 15px; font-weight: 500; color: var(--muted); }
+.pkg .term { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+.pkg ul { padding-left: 1.1em; margin: 0; font-size: 15px; }
+.pkg li { margin-bottom: .4em; }
+.pkg .usd { font-size: 15px; font-weight: 600; color: var(--muted); margin-left: 4px; }
+.pkg ul { flex: 1; }
+.pkg .btn { margin-top: 16px; text-align: center; font-size: 15px; padding: 10px 16px; }
+.note { border-left: 4px solid var(--mark); background: var(--surface); padding: 14px 18px; margin: 24px 0; font-size: 16px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.btn { display: inline-block; font-family: var(--font-display); font-weight: 600; font-size: 16px; padding: 12px 22px; border-radius: 6px; background: var(--accent); color: var(--accent-ink); text-decoration: none; }
+.btn.ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+.word { font-family: var(--font-display); font-weight: 700; background: linear-gradient(transparent 62%, var(--mark) 62% 92%, transparent 92%); padding: 0 2px; }
+
+.related, .cases { margin-top: 48px; }
+.cases h2 { font-size: 20px; margin: 0 0 12px; }
+.related ul, .cases ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.related li, .cases li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; }
+.related li a, .cases li a { font-family: var(--font-display); font-weight: 600; text-decoration: none; font-size: 17px; }
+.related li span, .cases li span { display: block; color: var(--muted); font-size: 14px; margin-top: 4px; }
+.related-all-t { font-size: 18px; margin: 28px 0 12px; }
+.related ul.related-all { gap: 8px; }
+.related ul.related-all li { background: none; border: 0; border-radius: 0; padding: 0; }
+.related ul.related-all li a { font-family: inherit; font-weight: 400; font-size: 16px; text-decoration: underline; text-underline-offset: 3px; }
+
+.footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+.footer a { color: inherit; }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .toc ol { columns: 1; }
+  .top nav { gap: 6px 12px; }
+  .article h2 { margin-top: 44px; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=113666612', 'ym');
+
+    ym(113666612, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/113666612" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="/"><b>Пётр Соловаров</b> · блог</a>
+    <nav aria-label="Разделы сайта"><a href="/blog/">Все статьи</a><a href="/#projects">Кейсы</a><a href="https://t.me/solovarovp" rel="noopener">Канал</a></nav>
+  </div>
+
+  <ol class="crumbs" aria-label="Вы здесь">
+    <li><a href="/">Главная</a></li>
+    <li><a href="/blog/">Блог</a></li>
+    <li aria-current="page">Документы и знания</li>
+  </ol>
+
+  <header class="hero">
+    <div class="eyebrow">Инструкция · Документы и знания · 30 мин чтения</div>
+    <h1>Второй мозг для бизнеса: как собрать базу для ИИ из чатов, прайса и созвонов</h1>
+    <p class="lead">Второй мозг для бизнеса из своих материалов: как выгрузить чаты ChatGPT, переписки, прайс и созвоны в базу, по которой ИИ-помощник отвечает клиентам.</p>
+    <div class="byline">
+      <img src="https://petrsolovarov.ru/photo_2025-10-16_22-35-32.jpg" alt="Пётр Соловаров" width="44" height="44" loading="eager">
+      <div class="meta-line"><b>Пётр Соловаров</b>Опубликовано <time datetime="2027-01-01">1 января 2027</time> · 5 373 слов</div>
+    </div>
+  </header>
+
+  <figure class="cover">
+    <img src="/blog/vtoroy-mozg-dlya-biznesa-iz-svoih-materialov/img/cover.jpg" alt="Второй мозг для бизнеса, база для ИИ-помощника из чатов, прайса и созвонов" width="1200" height="630" loading="eager" fetchpriority="high">
+  </figure>
+
+  <main class="read">
+    <nav class="toc" aria-label="Оглавление"><div class="toc-t">В статье</div><ol><li><a href="#iz-chego-sobrat-vtoroy-mozg-dlya-biznesa-i-skolko-na-eto-nuz">Из чего собрать второй мозг для бизнеса и сколько на это нужно времени?</a></li><li><a href="#kakie-materialy-brat-v-bazu-a-kakie-srazu-vykinut">Какие материалы брать в базу, а какие сразу выкинуть?</a></li><li><a href="#kak-vygruzit-chaty-chatgpt-perepiski-v-telegram-i-pochtu-v-o">Как выгрузить чаты ChatGPT, переписки в Telegram и почту в один формат?</a></li><li><a href="#kak-prevratit-zapisi-sozvonov-v-tekst-prigodnyy-dlya-bazy">Как превратить записи созвонов в текст, пригодный для базы?</a></li><li><a href="#kak-razlozhit-prays-perepiski-i-sozvony-chtoby-ii-nahodil-nu">Как разложить прайс, переписки и созвоны, чтобы ИИ находил нужное?</a></li><li><a href="#kak-napisat-pravila-chtoby-ii-pomoschnik-otvechal-po-nim-i-n">Как написать правила, чтобы ИИ-помощник отвечал по ним и не выдумывал?</a></li><li><a href="#chto-hranit-lokalno-a-chto-mozhno-otdavat-v-oblako">Что хранить локально, а что можно отдавать в облако?</a></li><li><a href="#kak-proverit-chto-pomoschnik-otvechaet-pravilno-do-togo-kak-">Как проверить, что помощник отвечает правильно, до того как пустить его к клиентам?</a></li><li><a href="#kak-eto-ustroeno-u-menya-proveril-na-sebe">Как это устроено у меня: проверил на себе</a></li><li><a href="#kak-proverit-takoy-primer-na-svoih-materialah">Как проверить такой пример на своих материалах?</a></li></ol></nav>
+    <article class="article">
+<p>Второй мозг для бизнеса это папка или база в Notion, где лежат очищенные выгрузки чатов ChatGPT, переписки с клиентами, прайс и расшифровки созвонов, плюс короткий файл правил для ИИ. Помощник отвечает по этой базе и правилам, а вопрос без ответа в базе передаёт тебе. Персональные данные клиентов, пароли и коммерческую тайну держи и обрабатывай локально, в облако отдавай обезличенные выжимки, прайс и типовые ответы.</p>
+<p>Ниже пошагово: что собрать, как выгрузить, как вычистить, как разложить, какие правила написать и как проверить помощника до того, как он заговорит с клиентом. В конце расскажу, как такая база устроена у меня в проектах ii.systema и что в ней ломалось.</p>
+<h2 id="iz-chego-sobrat-vtoroy-mozg-dlya-biznesa-i-skolko-na-eto-nuz">Из чего собрать второй мозг для бизнеса и сколько на это нужно времени?</h2>
+<p>Второй мозг собирается из трёх кусков: база знаний, правила для ИИ и способ, которым вопрос попадает к модели. База это частые вопросы, цены, сроки и то, чего ты не делаешь. Правила говорят модели не придумывать то, чего нет в базе, и отвечать коротко. Третий кусок все пропускают, а без него помощник начинает сочинять.</p>
+<p>Способ доставки бывает двух видов. Первый: ты сам кладёшь файлы в проект ChatGPT или Claude и задаёшь вопросы в чате. Второй: сценарий в Make или n8n принимает сообщение клиента, отправляет его в модель вместе с базой и возвращает ответ. Для второго нужен API, это программный вход в нейросеть, через который её вызывает другая программа.</p>
+<p>Сколько времени уйдёт, зависит от того, сколько у тебя хаоса. Своих замеров по срокам на чужом бизнесе у меня нет, поэтому скажу про порядок работы. Начни с одного направления: одна услуга, её прайс и вопросы клиентов по ней. Когда помощник отвечает по ней без ошибок, добавляй следующую.</p>
+<p>Главная ошибка тут одна: попытка автоматизировать хаос. Если у тебя три версии прайса и менеджеры отвечают каждый по-своему, нейросеть соберёт всё это в один уверенный неправильный ответ. Сначала наведи порядок в материалах, потом подключай ИИ.</p>
+<!-- img: type=scheme what="узлы и стрелки: сырьё (чаты ChatGPT, Telegram, почта, прайс, созвоны) → чистка (убрать имена, телефоны, старое) → база по темам → файл правил → ИИ-помощник → ответ клиенту; от помощника отдельная стрелка «нет в базе» → человек" caption="Путь от сырых материалов до помощника: всё, чего нет в базе, уходит человеку." alt="схема второго мозга для бизнеса: от чатов, прайса и созвонов до ИИ-помощника" -->
+
+<figure class="scheme">
+<svg width="100%" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 670" role="img" aria-label="Схема второго мозга для бизнеса: сырьё из чатов ChatGPT, Telegram, почты, прайса и созвонов проходит чистку, собирается в базу по темам, к ней добавляется файл правил, и ИИ-помощник отвечает клиенту. Если ответа нет в базе, вопрос уходит человеку.">
+  <title>Второй мозг для бизнеса: от сырых материалов до ИИ-помощника</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--line)"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+
+  <!-- Ряд 1 -->
+  <rect x="40" y="40" width="320" height="150" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+  <circle cx="72" cy="72" r="17" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="72" y="78" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="18" fill="var(--accent)">1</text>
+  <text x="200" y="100" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="24" fill="var(--fg)">Сырьё</text>
+  <text x="200" y="138" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">Чаты ChatGPT, Telegram,</text>
+  <text x="200" y="164" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">почта, прайс, созвоны</text>
+
+  <line x1="362" y1="115" x2="434" y2="115" stroke="var(--line)" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="440" y="40" width="320" height="150" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+  <circle cx="472" cy="72" r="17" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="472" y="78" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="18" fill="var(--accent)">2</text>
+  <text x="600" y="100" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="24" fill="var(--fg)">Чистка</text>
+  <text x="600" y="138" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">Убрать имена, телефоны</text>
+  <text x="600" y="164" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">и всё устаревшее</text>
+
+  <line x1="762" y1="115" x2="834" y2="115" stroke="var(--line)" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="840" y="40" width="320" height="150" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+  <circle cx="872" cy="72" r="17" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="872" y="78" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="18" fill="var(--accent)">3</text>
+  <text x="1000" y="100" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="24" fill="var(--fg)">База по темам</text>
+  <text x="1000" y="138" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">Услуги, цены, ответы</text>
+  <text x="1000" y="164" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">на частые вопросы</text>
+
+  <!-- Переход на второй ряд -->
+  <path d="M1000 192 V235 H200 V274" fill="none" stroke="var(--line)" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- Ряд 2 -->
+  <rect x="40" y="280" width="320" height="150" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+  <circle cx="72" cy="312" r="17" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="72" y="318" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="18" fill="var(--accent)">4</text>
+  <text x="200" y="340" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="24" fill="var(--fg)">Файл правил</text>
+  <text x="200" y="378" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">Тон, границы, когда</text>
+  <text x="200" y="404" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">звать человека</text>
+
+  <line x1="362" y1="355" x2="434" y2="355" stroke="var(--line)" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="440" y="280" width="320" height="150" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.5"/>
+  <circle cx="472" cy="312" r="17" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="472" y="318" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="18" fill="var(--accent)">5</text>
+  <text x="600" y="340" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="24" fill="var(--fg)">ИИ-помощник</text>
+  <text x="600" y="378" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">Отвечает только</text>
+  <text x="600" y="404" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">по базе</text>
+
+  <line x1="762" y1="355" x2="834" y2="355" stroke="var(--accent)" stroke-width="3" marker-end="url(#arr-accent)"/>
+
+  <rect x="840" y="280" width="320" height="150" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+  <circle cx="872" cy="312" r="17" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="872" y="318" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="18" fill="var(--accent)">6</text>
+  <text x="1000" y="340" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="24" fill="var(--fg)">Ответ клиенту</text>
+  <text x="1000" y="378" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">По актуальному прайсу</text>
+  <text x="1000" y="404" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">и без выдумок</text>
+
+  <!-- Ветка «нет в базе» -->
+  <line x1="600" y1="432" x2="600" y2="514" stroke="var(--line)" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#arr)"/>
+  <text x="618" y="480" font-family="var(--font-body)" font-size="18" fill="var(--muted)">нет в базе</text>
+
+  <rect x="440" y="520" width="320" height="110" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+  <text x="600" y="564" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="24" fill="var(--fg)">Человек</text>
+  <text x="600" y="600" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">Отвечает и дополняет базу</text>
+</svg>
+<figcaption>Путь от сырых материалов до помощника: всё, чего нет в базе, уходит человеку.</figcaption>
+</figure>
+
+<h2 id="kakie-materialy-brat-v-bazu-a-kakie-srazu-vykinut">Какие материалы брать в базу, а какие сразу выкинуть?</h2>
+<p>Брать стоит то, на что ты сам опираешься, когда отвечаешь клиенту: актуальный прайс, описание услуг, условия оплаты и возврата, частые вопросы и удачные ответы на них. Выкидывать всё устаревшее, личное и спорное. Лишний файл в базе хуже пропущенного: помощник может взять ответ именно из него.</p>
+<p>Что беру в базу:</p>
+<ul>
+<li><strong>Прайс и условия.</strong> Одна действующая версия, с датой в названии файла.</li>
+<li><strong>Услуги.</strong> Что входит, что не входит, сроки, кому не подходит.</li>
+<li><strong>Частые вопросы.</strong> Реальные формулировки клиентов и твой ответ на каждый.</li>
+<li><strong>Возражения.</strong> «Дорого», «подумаю», «а гарантия есть»: что ты отвечаешь, когда отвечаешь хорошо.</li>
+<li><strong>Решения из созвонов.</strong> Выжимка: о чём договорились, какие вопросы задал клиент, что его остановило.</li>
+<li><strong>Список «чего мы не делаем».</strong> Помощник без него охотно соглашается на всё.</li>
+</ul>
+<p>Что выкидываю сразу:</p>
+<ul>
+<li>старые прайсы и акции, которые закончились;</li>
+<li>черновики, где ты сам ещё не решил, как правильно;</li>
+<li>личные переписки и всё, что не про работу;</li>
+<li>диалоги с ChatGPT, где ответ оказался ошибочным;</li>
+<li>пароли, ключи доступа, банковские реквизиты, договоры с суммами.</li>
+</ul>
+<p>Проверочный вопрос для каждого файла простой. Готов ли ты, чтобы клиент прочитал этот ответ от твоего имени? Если нет, файлу не место в базе.</p>
+<h2 id="kak-vygruzit-chaty-chatgpt-perepiski-v-telegram-i-pochtu-v-o">Как выгрузить чаты ChatGPT, переписки в Telegram и почту в один формат?</h2>
+<p>Всё выгружается штатными средствами сервисов, без сторонних программ. ChatGPT отдаёт архив по ссылке на почту, Telegram Desktop сохраняет чат в HTML или JSON, Gmail выгружается через Google Takeout. Дальше всё приводишь к одному формату: обычный текст или Markdown, один файл на тему.</p>
+<ol>
+<li><strong>ChatGPT.</strong> В настройках открой Data controls и нажми Export data. На почту придёт ссылка на архив. Внутри файл <code>chat.html</code> для чтения глазами и <code>conversations.json</code> со всеми диалогами в машинном виде. Путь описан в <a href="https://help.openai.com/en/articles/7260999-how-do-i-export-my-chatgpt-history-and-data">справке OpenAI</a>.</li>
+<li><strong>Telegram.</strong> В Telegram Desktop открой нужный чат, нажми три точки и выбери экспорт истории. Формат выбирай JSON, если дальше текст будет разбирать программа, и HTML, если будешь читать сам. Функцию Telegram описал в <a href="https://telegram.org/blog/export-and-more">своём блоге</a> в августе 2018 года.</li>
+<li><strong>Почта.</strong> Gmail выгружается через <a href="https://support.google.com/accounts/answer/3024190">Google Takeout</a> в формате MBOX. Бери только папку или ярлык с перепиской клиентов, целиком ящик не нужен.</li>
+<li><strong>Приведи к одному виду.</strong> Попроси нейросеть написать короткий скрипт или сделай вручную: на выходе пары «вопрос клиента → твой ответ», без имён и телефонов.</li>
+</ol>
+<p>Важный момент про JSON. Это текстовый формат, где у каждого сообщения есть автор, дата и текст. Он удобен для разбора программой, а в базу его класть не надо: модели проще работать с чистым текстом по темам.</p>
+<p>Перед тем как отдавать переписки облачной нейросети на разбор, вычисти персональные данные локально. Имена меняй на «Клиент», телефоны и адреса удаляй. Скрипт для этого можно попросить у той же нейросети, а запускать уже на своём компьютере, на своих файлах.</p>
+<h2 id="kak-prevratit-zapisi-sozvonov-v-tekst-prigodnyy-dlya-bazy">Как превратить записи созвонов в текст, пригодный для базы?</h2>
+<p>Созвон превращается в текст в два шага: расшифровка речи на своём компьютере, потом выжимка по шаблону. Сырая расшифровка в базу не годится: в ней «эм», повторы, имена и половина разговора не по делу. В базу идёт короткая карточка с вопросами, возражениями и решениями.</p>
+<p>Расшифровку я делаю локально через Whisper, это нейросеть для распознавания речи, которая работает на твоём компьютере без отправки звука в интернет. Как поставить её и гонять через неё голосовые и созвоны, я разобрал в статье <a href="/blog/rasshifrovka-golosovyh-sozvonov-besplatno-na-kompyutere/">про расшифровку созвонов на своём компьютере</a>. У себя я так же распознаю речь в дублях роликов, на видеокарте.</p>
+<p>Шаблон выжимки, который кладу в базу:</p>
+<ul>
+<li><strong>Тема созвона:</strong> какая услуга обсуждалась.</li>
+<li><strong>Вопросы клиента:</strong> дословно, как он их задал.</li>
+<li><strong>Возражения:</strong> что его остановило или насторожило.</li>
+<li><strong>Что ответил я:</strong> коротко, тот ответ, который сработал.</li>
+<li><strong>Решение:</strong> о чём договорились, без сумм конкретного договора.</li>
+</ul>
+<p>Выжимку можно делать облачной моделью, если в расшифровке уже нет имён и деталей, по которым узнаётся клиент. Если созвон с клиникой и в нём звучат диагнозы, выжимку тоже делай локально. Про это ниже, в разделе про облако.</p>
+<h2 id="kak-razlozhit-prays-perepiski-i-sozvony-chtoby-ii-nahodil-nu">Как разложить прайс, переписки и созвоны, чтобы ИИ находил нужное?</h2>
+<p>Раскладывай по принципу «одна тема, один файл», с понятным названием и датой. Помощник ищет ответ по смыслу и названиям, и чем короче и чище файл, тем точнее он попадает. Большой файл «всё о компании» на сорок страниц работает хуже десяти коротких.</p>
+<p>Структура, с которой я начинаю:</p>
+<div class="tablewrap"><table class="fix">
+<thead>
+<tr>
+<th>Папка или раздел</th>
+<th>Что внутри</th>
+<th>Как часто обновлять</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Прайс</td>
+<td>одна действующая версия, дата в названии</td>
+<td>в день изменения</td>
+</tr>
+<tr>
+<td>Услуги</td>
+<td>по файлу на услугу: состав, сроки, кому не подходит</td>
+<td>при изменении услуги</td>
+</tr>
+<tr>
+<td>Частые вопросы</td>
+<td>пары «вопрос → ответ» из переписок</td>
+<td>раз в неделю</td>
+</tr>
+<tr>
+<td>Возражения</td>
+<td>формулировка клиента и рабочий ответ</td>
+<td>раз в неделю</td>
+</tr>
+<tr>
+<td>Созвоны</td>
+<td>выжимки по шаблону, без имён</td>
+<td>после каждого важного созвона</td>
+</tr>
+<tr>
+<td>Правила</td>
+<td>файл правил для помощника</td>
+<td>при каждой найденной ошибке</td>
+</tr>
+</tbody>
+</table></div>
+<p>В начале каждого файла пиши три строки: о чём файл, дата обновления, кто отвечает. Модель видит дату и при двух похожих фактах берёт свежий. Ты видишь, кого спросить, если ответ странный.</p>
+<p>Notion для этого подходит хорошо: страница на тему, база с колонками «тема», «дата», «ответственный». Подойдёт и обычная папка с текстовыми файлами. Если хочешь, чтобы помощник ещё и помнил контекст между разговорами, это следующий слой, его я описал в статье <a href="/blog/pamyat-ii-agenta-dlya-biznesa-claude/">про память ИИ-агента</a>.</p>
+<!-- img: type=scheme caption="Шесть разделов базы, и в каждом файле три строки сверху: тема, дата и ответственный." alt="структура второго мозга для бизнеса в Notion: прайс, услуги, частые вопросы" was="Notion на компьютере Петра: открытая база второго мозга для бизнеса с разделами Прайс, Услуги, Частые вопросы, Возражения, Созвоны, Правила; видны колонки «тема», «дата», «ответственный»; без имён клиентов и телефонов" what="Центральный узел «База второго мозга» со стрелками к шести разделам: «Прайс», «Услуги», «Частые вопросы», «Возражения», «Созвоны», «Правила». У каждого раздела подпись, как часто обновлять: «при изменении», «раз в неделю», «после каждого важного созвона», «при каждой найденной ошибке». Отдельная врезка «Шапка файла»: «о чём файл», «дата обновления», «кто отвечает». От шапки стрелка к узлу «ИИ-помощник» с подписью «при двух похожих фактах берёт свежий»." -->
+
+<figure class="scheme">
+<svg width="100%" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img" aria-label="Схема базы второго мозга: центральный узел связан с шестью разделами — прайс, услуги, частые вопросы, возражения, созвоны, правила — у каждого указано, как часто обновлять. В каждом файле шапка из трёх строк: о чём файл, дата обновления, кто отвечает. По дате ИИ-помощник при двух похожих фактах берёт свежий.">
+  <title>База второго мозга: шесть разделов и шапка файла</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--line)"/>
+    </marker>
+    <marker id="arrAcc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+
+  <!-- Стрелки от центра к разделам -->
+  <g stroke="var(--line)" stroke-width="2" fill="none" marker-end="url(#arr)">
+    <line x1="450" y1="200" x2="336" y2="85"/>
+    <line x1="450" y1="215" x2="336" y2="215"/>
+    <line x1="450" y1="230" x2="336" y2="345"/>
+    <line x1="750" y1="200" x2="864" y2="85"/>
+    <line x1="750" y1="215" x2="864" y2="215"/>
+    <line x1="750" y1="230" x2="864" y2="345"/>
+  </g>
+
+  <!-- Центральный узел -->
+  <rect x="450" y="160" width="300" height="110" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
+  <text x="600" y="206" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="28" fill="var(--fg)">База</text>
+  <text x="600" y="240" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="28" fill="var(--fg)">второго мозга</text>
+
+  <!-- Левая колонка -->
+  <rect x="40" y="30" width="290" height="100" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+  <text x="185" y="72" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="24" fill="var(--fg)">Прайс</text>
+  <text x="185" y="104" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">при изменении</text>
+
+  <rect x="40" y="165" width="290" height="100" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+  <text x="185" y="207" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="24" fill="var(--fg)">Услуги</text>
+  <text x="185" y="239" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">при изменении</text>
+
+  <rect x="40" y="300" width="290" height="100" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+  <text x="185" y="342" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="24" fill="var(--fg)">Частые вопросы</text>
+  <text x="185" y="374" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">раз в неделю</text>
+
+  <!-- Правая колонка -->
+  <rect x="870" y="30" width="290" height="100" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+  <text x="1015" y="72" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="24" fill="var(--fg)">Возражения</text>
+  <text x="1015" y="104" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">раз в неделю</text>
+
+  <rect x="870" y="165" width="290" height="100" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+  <text x="1015" y="200" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="24" fill="var(--fg)">Созвоны</text>
+  <text x="1015" y="228" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">после каждого</text>
+  <text x="1015" y="251" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">важного созвона</text>
+
+  <rect x="870" y="300" width="290" height="100" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+  <text x="1015" y="335" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="24" fill="var(--fg)">Правила</text>
+  <text x="1015" y="363" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">при каждой</text>
+  <text x="1015" y="386" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">найденной ошибке</text>
+
+  <!-- Связь базы со шапкой -->
+  <line x1="560" y1="272" x2="424" y2="452" stroke="var(--line)" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+  <text x="508" y="372" font-family="var(--font-body)" font-size="18" fill="var(--muted)">в каждом файле</text>
+
+  <!-- Врезка «Шапка файла» -->
+  <rect x="40" y="460" width="480" height="190" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="70" y="502" font-family="var(--font-display)" font-weight="600" font-size="24" fill="var(--fg)">Шапка файла</text>
+
+  <circle cx="84" cy="539" r="14" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="84" y="545" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="17" fill="var(--accent)">1</text>
+  <text x="110" y="545" font-family="var(--font-body)" font-size="19" fill="var(--fg)">о чём файл</text>
+
+  <circle cx="84" cy="579" r="14" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="84" y="585" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="17" fill="var(--accent)">2</text>
+  <text x="110" y="585" font-family="var(--font-body)" font-size="19" fill="var(--fg)">дата обновления</text>
+
+  <circle cx="84" cy="619" r="14" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="84" y="625" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="17" fill="var(--accent)">3</text>
+  <text x="110" y="625" font-family="var(--font-body)" font-size="19" fill="var(--fg)">кто отвечает</text>
+
+  <!-- Главная стрелка к помощнику -->
+  <line x1="522" y1="560" x2="772" y2="560" stroke="var(--accent)" stroke-width="3" marker-end="url(#arrAcc)"/>
+  <text x="650" y="516" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">при двух похожих</text>
+  <text x="650" y="540" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">фактах берёт свежий</text>
+
+  <!-- ИИ-помощник -->
+  <rect x="780" y="505" width="380" height="110" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
+  <text x="970" y="553" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="26" fill="var(--fg)">ИИ-помощник</text>
+  <text x="970" y="585" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">отвечает по базе</text>
+</svg>
+<figcaption>Шесть разделов базы, и в каждом файле три строки сверху: тема, дата и ответственный.</figcaption>
+</figure>
+
+<h2 id="kak-napisat-pravila-chtoby-ii-pomoschnik-otvechal-po-nim-i-n">Как написать правила, чтобы ИИ-помощник отвечал по ним и не выдумывал?</h2>
+<p>Правила пишутся короткими командами с глаголом: «отвечай», «бери», «передавай». Каждое правило про одно место ответа, и никакие два правила не спорят между собой. Главное правило одно: если ответа нет в базе, помощник говорит об этом и передаёт вопрос человеку.</p>
+<p>Пример файла правил для студии, который можно взять за основу:</p>
+<pre><code>Ты отвечаешь клиентам студии в переписке. Источник фактов: папка «База».
+1. Отвечай только фактами из базы. Ничего не добавляй от себя.
+2. Цены и сроки бери из файла «Прайс» дословно, с той же суммой.
+3. Если ответа в базе нет, напиши, что уточнишь у мастера, и передай вопрос человеку.
+4. Скидки, возвраты и исключения не обещай. Передавай такие вопросы человеку.
+5. Пиши 2–4 предложения, на «вы», без смайлов.
+6. В служебной пометке в конце укажи, из какого файла взят факт.
+</code></pre>
+<p>Что я понял про правила на своих проектах, где нейросеть пишет тексты и ответы каждый день:</p>
+<ul>
+<li><strong>Не вставляй живой пример внутрь запрета.</strong> Если написать «не говори фразу такую-то», модель начинает её повторять. Запрет формулируй через действие.</li>
+<li><strong>Пиши правило глаголом.</strong> Заголовок «Тон» без команды модель читает как пожелание. «Пиши коротко, 2–4 предложения» она выполняет.</li>
+<li><strong>Убирай спорящие правила.</strong> Два правила про одно и то же место дают скучный осторожный ответ, где модель пытается угодить обоим.</li>
+<li><strong>Не задавай жёстких доз.</strong> «Минимум одно разговорное слово в ответе» превращается в навязчивый тик.</li>
+</ul>
+<p>Служебная пометка с источником в шестом правиле нужна тебе. Клиент её не видит, если сценарий её вырезает, а ты на проверке сразу видишь, откуда взялся ответ. Если источника нет, значит, модель сочинила.</p>
+<h2 id="chto-hranit-lokalno-a-chto-mozhno-otdavat-v-oblako">Что хранить локально, а что можно отдавать в облако?</h2>
+<p>Локально храни и обрабатывай всё, по чему можно узнать человека, плюс пароли и коммерческую тайну. В облако отдавай прайс, описание услуг и обезличенные типовые ответы. Граница проходит по закону о персональных данных и по настройкам конкретного сервиса.</p>
+<p>По <a href="https://www.consultant.ru/document/cons_doc_LAW_61801/">152-ФЗ</a> персональные данные это любая информация, которая прямо или косвенно относится к определённому человеку (ст. 3). Сведения о здоровье закон относит к специальной категории (ст. 10), а передачу данных за рубеж регулирует отдельно (ст. 12). Облачные нейросети работают на зарубежных серверах. Я не юрист: если у тебя клиника или школа с детьми, сверь схему с юристом до запуска.</p>
+<div class="tablewrap"><table class="fix">
+<thead>
+<tr>
+<th>Данные</th>
+<th>Где обрабатывать</th>
+<th>Что делать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Прайс, услуги, условия, частые вопросы</td>
+<td>можно в облако</td>
+<td>это и так публичная информация</td>
+</tr>
+<tr>
+<td>Типовые ответы из переписок</td>
+<td>в облако после чистки</td>
+<td>убрать имена, телефоны, детали заказа</td>
+</tr>
+<tr>
+<td>Переписки целиком</td>
+<td>локально</td>
+<td>сначала вычистить скриптом на своём компьютере</td>
+</tr>
+<tr>
+<td>Записи созвонов</td>
+<td>расшифровка локально</td>
+<td>в облако только обезличенная выжимка</td>
+</tr>
+<tr>
+<td>Медицинские данные, диагнозы</td>
+<td>только локально</td>
+<td>особая категория по 152-ФЗ</td>
+</tr>
+<tr>
+<td>Пароли, ключи, реквизиты, договоры</td>
+<td>вне базы помощника</td>
+<td>хранить в менеджере паролей и бухгалтерии</td>
+</tr>
+</tbody>
+</table></div>
+<p>Настройки приватности в облачных сервисах тоже стоит проверить сразу:</p>
+<ul>
+<li><strong>ChatGPT.</strong> На бесплатном тарифе и Plus открой Settings, затем Data Controls, и отключи использование чатов для обучения моделей. В тарифе Business данные для обучения по умолчанию не используются. Подробности в <a href="https://help.openai.com/en/articles/7730893-data-controls-faq">Data Controls FAQ</a>.</li>
+<li><strong>Claude.</strong> С августа 2025 года пользователи Free, Pro и Max сами выбирают, разрешать ли обучение на своих чатах, а API и коммерческие тарифы это не затрагивает. Так написано в <a href="https://www.anthropic.com/news/updates-to-our-consumer-terms">объявлении Anthropic</a> от 28.08.2025.</li>
+</ul>
+<p>Отключённое обучение не делает облако местом для персональных данных. Оно закрывает один риск, остальные остаются. Если помощник работает на твоём сервере и сам ходит в файлы, почитай ещё статью <a href="/blog/bezopasno-li-puskat-claude-code-na-server/">о безопасности Claude Code на сервере</a>: там про права доступа и изоляцию.</p>
+<!-- img: type=gen prompt="a heavy closed steel safe glowing softly on the left and an open glass shelf with neat paper cards on the right, on a dark graphite table, warm gold rim light, metaphor for local versus cloud data storage" caption="Что уходит в облако и что остаётся у тебя: прайс и типовые ответы можно отдать, данные клиентов остаются локально." -->
+
+<figure class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" decoding="async" alt="Что уходит в облако и что остаётся у тебя: прайс и типовые ответы можно отдать, данные клиентов остаются локально." src="/blog/vtoroy-mozg-dlya-biznesa-iz-svoih-materialov/img/gen-3.jpg"></div><figcaption>Что уходит в облако и что остаётся у тебя: прайс и типовые ответы можно отдать, данные клиентов остаются локально.</figcaption></figure>
+<h2 id="kak-proverit-chto-pomoschnik-otvechaet-pravilno-do-togo-kak-">Как проверить, что помощник отвечает правильно, до того как пустить его к клиентам?</h2>
+<p>Проверяй на 20 реальных вопросах клиентов из своих переписок, до первого живого диалога. Задаёшь каждый вопрос помощнику, сравниваешь с тем, что ответил бы сам, и записываешь ошибки. Пока на этих вопросах есть хоть одна выдуманная цена, к клиентам его не пускаешь.</p>
+<p>Порядок проверки:</p>
+<ol>
+<li><strong>Собери вопросы.</strong> Возьми 20 настоящих формулировок из переписок, с опечатками и как есть. Добавь пять вопросов, ответа на которые в базе точно нет.</li>
+<li><strong>Прогони и запиши.</strong> Таблица из трёх колонок: вопрос, ответ помощника, вердикт.</li>
+<li><strong>Проверь цифры отдельно.</strong> Каждая цена, срок и процент сверяется с прайсом глазами.</li>
+<li><strong>Проверь отказы.</strong> На пять вопросов без ответа помощник должен честно сказать, что уточнит, и передать вопрос.</li>
+<li><strong>Чини причину.</strong> Ошибся в цене: смотри, нет ли в базе второго прайса. Сочинил условие: добавь правило или файл.</li>
+<li><strong>Прогони заново.</strong> После каждой правки снова все 25 вопросов, правка в одном месте любит ломать другое.</li>
+</ol>
+<p>После запуска первые недели оставь подтверждение человеком. Помощник готовит ответ, менеджер нажимает «Отправить». Я держусь этого везде: ни черновик отчёта, ни статья блога, ни автоответ на комментарий у меня не уходят наружу без проверки человеком.</p>
+<h2 id="kak-eto-ustroeno-u-menya-proveril-na-sebe">Как это устроено у меня: проверил на себе</h2>
+<p>Самая большая база, которую я собирал из сырых материалов, это VetCTschool, сервис подготовки ветеринарных заключений КТ. Исходник был архив из 4 674 файлов Word, из него в базу легли 4 622 заключения, а эталонный банк фраз вырос до 1 475 формулировок. Цифры на 31.10.2026, они есть в <a href="/vetctschool/">кейсе VetCTschool</a>.</p>
+<p>Проверял я так же, как описал выше, только на большей выборке. Взял 100 случайных заключений и сверил, совпадают ли числа в извлечённых находках с исходным текстом. Совпадение вышло 99,7%.</p>
+<p>Два решения в этом проекте я переношу во все базы:</p>
+<ul>
+<li><strong>Персональные данные вырезаются на входе.</strong> ФИО и телефоны уходят до того, как текст увидит нейросеть.</li>
+<li><strong>Числа ставит код.</strong> Точные цифры, замеры и реквизиты подставляются программой прямо из базы. Модели остаётся вёрстка текста вокруг них.</li>
+</ul>
+<!-- img: type=screenshot url=https://petrsolovarov.ru/vetctschool/ caption="Кейс VetCTschool: архив из 4 674 файлов Word превратился в базу заключений и банк проверенных формулировок." alt="второй мозг для бизнеса на примере базы заключений VetCTschool" -->
+
+<figure class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" decoding="async" alt="второй мозг для бизнеса на примере базы заключений VetCTschool" src="/blog/vtoroy-mozg-dlya-biznesa-iz-svoih-materialov/img/screenshot-4.jpg"></div><figcaption>Кейс VetCTschool: архив из 4 674 файлов Word превратился в базу заключений и банк проверенных формулировок.</figcaption></figure>
+<p>Второй пример ты читаешь прямо сейчас. Статьи этого блога пишутся по моему второму мозгу: индекс собран из Notion, сайта, заметок и памяти Claude, каждый кусок хранит источник, ссылку, дату и тип (факт, цифра, мнение, правило). После черновика каждая цифра сверяется с индексом, а числа без куска и без внешней ссылки подсвечиваются как неподтверждённые. Так база работает как ограничитель: нет куска, нет числа.</p>
+<h3 id="chto-slomalos">Что сломалось</h3>
+<ul>
+<li><strong>Помощник перепутал задачу с базой.</strong> В ноябре 2026 года в клиентском проекте бот второго мозга получил просьбу собрать список ушедших клиентов и вместо выборки начал проверять, не нужно ли менять регламенты. Правило «отвечай по базе» оказалось сильнее запроса. Чинилось разделением: где помощник отвечает по базе, где выполняет задачу.</li>
+<li><strong>Примеры внутри запретов.</strong> Когда в правилах стояли образцы плохих фраз, модель начинала их повторять. Убрал примеры, оставил команды.</li>
+<li><strong>Спорящие правила.</strong> Два правила про тон в одном месте давали ровный безопасный текст без жизни. Оставил одно.</li>
+<li><strong>Хаос на входе.</strong> Пока материалы не разложены, нейросеть путает версии. Это самый частый сбой, и чинится он до подключения ИИ.</li>
+</ul>
+<h2 id="kak-proverit-takoy-primer-na-svoih-materialah">Как проверить такой пример на своих материалах?</h2>
+<p>Возьми один пример из статьи: прайс одной услуги, 10–20 реальных вопросов клиентов и файл правил по шаблону выше. Прогони вопросы и посмотри, где помощник ошибся. Обычно этого хватает, чтобы понять, готова ли база.</p>
+<p>Если хочешь сделать это вместе со мной, приходи на <a href="https://petrsolovarov.ru/konsultaciya/">личную консультацию по ИИ</a>: 60 минут, 5 000 ₽. На встрече берём этот пример на твоих материалах: кладём прайс и вопросы клиентов, пишем правила и проверяем, как помощник отвечает. После встречи пришлю конспект, слайды, готовый промпт, инструкцию и план на 7 дней, запись встречи с твоего согласия.</p>
+    </article>
+
+
+
+    <section class="faq" id="faq"><h2>Частые вопросы</h2><div class="qa"><h3 id="faq-1">Можно ли загрузить экспорт чатов ChatGPT целиком и сразу задавать вопросы?</h3><p>Загрузить можно, толку будет мало. В архиве OpenAI лежит файл conversations.json со всеми диалогами подряд: черновики, ошибки, личные вопросы и устаревшие цены вперемешку. Сначала вытащи из него только рабочие ответы и решения, разложи по темам, и только потом отдавай помощнику.</p></div><div class="qa"><h3 id="faq-2">Чем второй мозг для бизнеса отличается от памяти в ChatGPT или Claude?</h3><p>Память в чате хранит то, что модель сама решила запомнить о тебе, и ты плохо её контролируешь. Второй мозг это твоя папка или база в Notion: ты сам решаешь, что в ней лежит, обновляешь прайс и видишь, из какого файла взят ответ. Как устроить память агента поверх такой базы, я разобрал в отдельной статье про память Claude.</p></div><div class="qa"><h3 id="faq-3">Нужен ли программист, чтобы собрать базу знаний для ИИ-помощника?</h3><p>Для самой базы нет: выгрузка, чистка, раскладка по папкам и файл правил делаются руками и обычными инструментами. Программист или настройщик нужен, когда помощник должен сам отвечать в Telegram или на сайте: тогда понадобится сценарий в Make или n8n с подключённой нейросетью через API, то есть через программный вход сервиса.</p></div><div class="qa"><h3 id="faq-4">Как сделать, чтобы ИИ не выдумывал цены и сроки, которых нет в прайсе?</h3><p>Держи прайс отдельным коротким файлом с датой и пропиши в правилах: цены и сроки бери только из этого файла, а если позиции нет, передай вопрос человеку. Потом прогони 20 реальных вопросов клиентов и отдельно проверь каждый ответ с цифрой. В VetCTschool я пошёл дальше: числа подставляет код из базы, нейросеть их не пишет.</p></div><div class="qa"><h3 id="faq-5">Какие данные клиентов нельзя отдавать облачной нейросети?</h3><p>ФИО, телефоны, адреса, переписки с именами, данные о здоровье, пароли и коммерческую тайну. По 152-ФЗ персональными считаются любые сведения, по которым можно определить человека, а здоровье отнесено к специальной категории. В облако отдавай прайс, описание услуг и обезличенные типовые ответы.</p></div><div class="qa"><h3 id="faq-6">Как расшифровать записи созвонов, не отправляя их в облако?</h3><p>Поставить распознавание речи Whisper на свой компьютер и гонять записи через него. Я так расшифровываю голосовые и дубли роликов на своей видеокарте, пошагово это описано в статье про расшифровку созвонов. В базу потом кладёшь выжимку: вопросы клиента, возражения и решения, без имён.</p></div><div class="qa"><h3 id="faq-7">Как часто обновлять базу и кто за это отвечает?</h3><p>Прайс и условия обновляй в тот же день, когда они меняются, иначе помощник начнёт называть старые цены. Частые вопросы и возражения удобно пополнять раз в неделю из новых переписок. Отвечает за базу один человек, и его имя стоит в файле правил.</p></div></section>
+
+    <section class="sources" id="sources"><h2>Источники</h2><ul><li><a href="https://petrsolovarov.ru/vetctschool/" rel="noopener">Кейс VetCTschool на petrsolovarov.ru</a> <span>архив 4 674 файла, 4 622 заключения, 1 475 формулировок, проверка на 100 заключениях, 99,7% совпадения чисел; данные на 31.10.2026</span></li><li><a href="https://petrsolovarov.ru/blog/pamyat-ii-agenta-dlya-biznesa-claude/" rel="noopener">Память ИИ-агента: как сделать, чтобы Claude помнил бизнес</a> <span>архитектура памяти агента поверх базы, статья от 10.11.2026</span></li><li><a href="https://petrsolovarov.ru/blog/rasshifrovka-golosovyh-sozvonov-besplatno-na-kompyutere/" rel="noopener">Как расшифровать голосовые и созвоны нейросетью на своём компьютере</a> <span>локальный Whisper, статья от 07.11.2026</span></li><li><a href="https://petrsolovarov.ru/blog/bezopasno-li-puskat-claude-code-na-server/" rel="noopener">Безопасно ли пускать Claude Code на свой сервер</a> <span>изоляция прав и защита данных бизнеса, статья от 08.11.2026</span></li><li><a href="https://help.openai.com/en/articles/7260999-how-do-i-export-my-chatgpt-history-and-data" rel="noopener">OpenAI Help: How do I export my ChatGPT history and data?</a> <span>путь Settings → Data controls → Export data, архив с conversations.json и chat.html</span></li><li><a href="https://help.openai.com/en/articles/7730893-data-controls-faq" rel="noopener">OpenAI Help: Data Controls FAQ</a> <span>отключение использования чатов для обучения моделей</span></li><li><a href="https://telegram.org/blog/export-and-more" rel="noopener">Telegram: Export and more</a> <span>экспорт чатов в Telegram Desktop в HTML и JSON, август 2018</span></li><li><a href="https://support.google.com/accounts/answer/3024190" rel="noopener">Google: Download your Google data (Takeout)</a> <span>выгрузка почты Gmail в формате MBOX</span></li><li><a href="https://www.consultant.ru/document/cons_doc_LAW_61801/" rel="noopener">Федеральный закон № 152-ФЗ «О персональных данных»</a> <span>ст. 3 (понятие персональных данных), ст. 10 (специальные категории), ст. 12 (трансграничная передача)</span></li><li><a href="https://www.anthropic.com/news/updates-to-our-consumer-terms" rel="noopener">Anthropic: Updates to Consumer Terms and Privacy Policy</a> <span>выбор, использовать ли чаты Claude Free, Pro и Max для обучения; коммерческие тарифы и API не затронуты; 28.08.2025</span></li></ul></section>
+
+<section class="offer" id="offer"><div class="read">
+      <h2>Что из этого подойдёт тебе?</h2>
+      <p>За 60 минут разберём одну задачу из твоей работы. Покажу, с чего начать, как проверить результат и во сколько обойдутся сервисы. После встречи пришлю запись, конспект, слайды, промпт и план на неделю со скриншотами.</p>
+      <p><b>Личная консультация · 5 000 ₽ (≈ $60)</b></p><a class="btn" href="/konsultaciya/">Как проходит консультация →</a></div></section>
+
+      <section class="cases">
+      <h2>Кейсы, на которых это проверено</h2>
+      <ul><li><a href="/iisystema/">Кейс ii.systema: медиа-конвейер на ИИ</a><span>44 ролика за 14 дней, 170 942 просмотра, воронка по кодовому слову</span></li><li><a href="/vetctschool/">Кейс VetCTschool: голосовой чеклист для ветеринарных радиологов</a><span>4 622 заключения КТ стали проверяемой базой знаний</span></li></ul>
+    </section>
+
+    <section class="related"><h2>Из атласа "Второй мозг"</h2><ul><li><a href="https://brain.petrsolovarov.ru/atlas/cases/brain/" data-atlas-case="brain">Как я ищу ответ в заметках и рабочих архивах</a><span>Личная память · У каждого найденного фрагмента есть ссылка на оригинал.</span></li></ul></section><section class="related"><h2>Ещё в блоге</h2><ul><li><a href="/blog/pamyat-ii-agenta-dlya-biznesa-claude/">Память ИИ-агента: как сделать, чтобы Claude помнил бизнес и не путал контекст</a><span>Документы и знания · 8 ноября 2026</span></li><li><a href="/blog/kak-narezat-vebinar-na-shorts-reels-autoclip/">Как нарезать вебинар на Shorts и Reels нейросетью: настройка AutoClip</a><span>Контент и видео · 29 декабря 2026</span></li><li><a href="/blog/monitoring-konkurentov-ii-agent-skill/">Мониторинг конкурентов нейросетью: как настроить ИИ-агента и скилл</a><span>Автоматизация · 24 декабря 2026</span></li><li><a href="/blog/gpt-6-2-astra-sol-dlya-biznesa-claude/">GPT-6.2 Astra и Sol: что умеют и стоит ли менять на них Claude в бизнесе</a><span>Инструменты · 18 ноября 2026</span></li></ul><h3 class="related-all-t">Все статьи блога</h3><ul class="related-all"><li><a href="/blog/gemini-4-thinking-budget-dlya-biznesa/">Gemini 4 Thinking: когда модели думать долго, а когда быстро, и сколько это стоит</a></li><li><a href="/blog/ii-agent-otpravlyaet-soobscheniya-bezopasno/">ИИ-агент пишет клиентам от твоего имени: как не дать ему отправить лишнее</a></li><li><a href="/blog/ii-administrator-dlya-fitnes-studii-zapis-abonementy/">ИИ-администратор для фитнес-студии: как настроить запись на занятия и продление абонементов</a></li><li><a href="/blog/claude-code-parallelnye-zadachi-biznes/">Параллельные задачи в Claude Code: что новые Projects меняют для бизнеса</a></li><li><a href="/blog/skilly-claude-code-instruktsii-dlya-agenta/">Скиллы для Claude Code: как создать инструкцию, чтобы агент делал задачу одинаково каждый раз</a></li><li><a href="/blog/pochemu-claude-tupeet-ot-mcp-konnektorov/">Почему Claude тупеет от MCP-коннекторов и как настроить инструменты</a></li><li><a href="/blog/ii-agenty-adobe-premiere-photoshop-avtomontazh/">ИИ-агенты в Premiere и Photoshop: что они умеют и кому заменят монтажёра</a></li><li><a href="/blog/komanda-ii-sotrudnikov-multiagenty-nastroika/">Команда ИИ-сотрудников: почему мультиагенты путаются и как настроить работу</a></li><li><a href="/blog/razbor-obrascheniy-klientov-ii-chernoviki/">Как разбирать обращения клиентов через ИИ: сортировка и черновики с проверкой</a></li><li><a href="/blog/gemini-omni-1-2-flash-dlya-biznesa/">Gemini Omni 1.2 Flash: что умеет новая модель и как применить её в бизнесе</a></li><li><a href="/blog/bezopasno-li-puskat-claude-code-na-server/">Безопасно ли пускать Claude Code на свой сервер: как защитить данные бизнеса</a></li><li><a href="/blog/rasshifrovka-golosovyh-sozvonov-besplatno-na-kompyutere/">Как бесплатно расшифровать голосовые и созвоны нейросетью на своём компьютере</a></li><li><a href="/blog/zadachi-ii-golosom-telegram/">Как ставить задачи ИИ голосом в Telegram и получать готовый результат</a></li><li><a href="/blog/reklama-meta-cherez-claude-pipeboard/">Как запустить рекламу в Meta через Claude и Pipeboard без Ads Manager</a></li><li><a href="/blog/pochemu-limit-claude-bystro-konchaetsya/">Почему лимит Claude по подписке кончается к обеду и как растянуть его на день</a></li><li><a href="/blog/claude-code-agent-telegram-server/">Claude Code в Telegram на своём сервере: ИИ-агент по подписке без API</a></li><li><a href="/blog/pochemu-rolik-zaletel/">Как понять, почему ролик залетел: разбор чужих рилс через ИИ</a></li><li><a href="/blog/skolko-stoit-ii-konveyer-rolikov/">Сколько стоит внедрить ИИ-конвейер роликов: смета, форматы и окупаемость</a></li><li><a href="/blog/media-konveyer-na-ii/">Как одному человеку собрать медиа-конвейер на ИИ: от чужого референса до выложенного ролика</a></li><li><a href="/blog/avtootvet-kodovoe-slovo/">Автоответ в Instagram: как собирать заявки по кодовому слову через ИИ</a></li></ul></section>
+
+    <p class="footer"><span>© 2027 <a href="/">Пётр Соловаров</a></span><span><a href="/blog/">Блог</a> · <a href="/blog/rss.xml">RSS</a> · <a href="https://t.me/solovarov" rel="noopener">Telegram</a></span></p>
+  </main>
+</div>
+</body>
+</html>

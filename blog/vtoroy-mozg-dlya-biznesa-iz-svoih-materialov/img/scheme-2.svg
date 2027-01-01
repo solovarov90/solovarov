@@ -1,0 +1,84 @@
+<svg width="100%" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img" aria-label="Схема базы второго мозга: центральный узел связан с шестью разделами — прайс, услуги, частые вопросы, возражения, созвоны, правила — у каждого указано, как часто обновлять. В каждом файле шапка из трёх строк: о чём файл, дата обновления, кто отвечает. По дате ИИ-помощник при двух похожих фактах берёт свежий.">
+  <title>База второго мозга: шесть разделов и шапка файла</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--line)"/>
+    </marker>
+    <marker id="arrAcc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+
+  <!-- Стрелки от центра к разделам -->
+  <g stroke="var(--line)" stroke-width="2" fill="none" marker-end="url(#arr)">
+    <line x1="450" y1="200" x2="336" y2="85"/>
+    <line x1="450" y1="215" x2="336" y2="215"/>
+    <line x1="450" y1="230" x2="336" y2="345"/>
+    <line x1="750" y1="200" x2="864" y2="85"/>
+    <line x1="750" y1="215" x2="864" y2="215"/>
+    <line x1="750" y1="230" x2="864" y2="345"/>
+  </g>
+
+  <!-- Центральный узел -->
+  <rect x="450" y="160" width="300" height="110" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
+  <text x="600" y="206" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="28" fill="var(--fg)">База</text>
+  <text x="600" y="240" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="28" fill="var(--fg)">второго мозга</text>
+
+  <!-- Левая колонка -->
+  <rect x="40" y="30" width="290" height="100" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+  <text x="185" y="72" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="24" fill="var(--fg)">Прайс</text>
+  <text x="185" y="104" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">при изменении</text>
+
+  <rect x="40" y="165" width="290" height="100" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+  <text x="185" y="207" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="24" fill="var(--fg)">Услуги</text>
+  <text x="185" y="239" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">при изменении</text>
+
+  <rect x="40" y="300" width="290" height="100" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+  <text x="185" y="342" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="24" fill="var(--fg)">Частые вопросы</text>
+  <text x="185" y="374" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">раз в неделю</text>
+
+  <!-- Правая колонка -->
+  <rect x="870" y="30" width="290" height="100" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+  <text x="1015" y="72" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="24" fill="var(--fg)">Возражения</text>
+  <text x="1015" y="104" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">раз в неделю</text>
+
+  <rect x="870" y="165" width="290" height="100" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+  <text x="1015" y="200" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="24" fill="var(--fg)">Созвоны</text>
+  <text x="1015" y="228" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">после каждого</text>
+  <text x="1015" y="251" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">важного созвона</text>
+
+  <rect x="870" y="300" width="290" height="100" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+  <text x="1015" y="335" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="24" fill="var(--fg)">Правила</text>
+  <text x="1015" y="363" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">при каждой</text>
+  <text x="1015" y="386" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">найденной ошибке</text>
+
+  <!-- Связь базы со шапкой -->
+  <line x1="560" y1="272" x2="424" y2="452" stroke="var(--line)" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+  <text x="508" y="372" font-family="var(--font-body)" font-size="18" fill="var(--muted)">в каждом файле</text>
+
+  <!-- Врезка «Шапка файла» -->
+  <rect x="40" y="460" width="480" height="190" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="70" y="502" font-family="var(--font-display)" font-weight="600" font-size="24" fill="var(--fg)">Шапка файла</text>
+
+  <circle cx="84" cy="539" r="14" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="84" y="545" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="17" fill="var(--accent)">1</text>
+  <text x="110" y="545" font-family="var(--font-body)" font-size="19" fill="var(--fg)">о чём файл</text>
+
+  <circle cx="84" cy="579" r="14" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="84" y="585" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="17" fill="var(--accent)">2</text>
+  <text x="110" y="585" font-family="var(--font-body)" font-size="19" fill="var(--fg)">дата обновления</text>
+
+  <circle cx="84" cy="619" r="14" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="84" y="625" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="17" fill="var(--accent)">3</text>
+  <text x="110" y="625" font-family="var(--font-body)" font-size="19" fill="var(--fg)">кто отвечает</text>
+
+  <!-- Главная стрелка к помощнику -->
+  <line x1="522" y1="560" x2="772" y2="560" stroke="var(--accent)" stroke-width="3" marker-end="url(#arrAcc)"/>
+  <text x="650" y="516" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">при двух похожих</text>
+  <text x="650" y="540" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">фактах берёт свежий</text>
+
+  <!-- ИИ-помощник -->
+  <rect x="780" y="505" width="380" height="110" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
+  <text x="970" y="553" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="26" fill="var(--fg)">ИИ-помощник</text>
+  <text x="970" y="585" text-anchor="middle" font-family="var(--font-body)" font-size="18" fill="var(--muted)">отвечает по базе</text>
+</svg>

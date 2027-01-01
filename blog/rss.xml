@@ -6,7 +6,16 @@
   <atom:link href="https://petrsolovarov.ru/blog/rss.xml" rel="self" type="application/rss+xml"/>
   <description>Статьи и инструкции про внедрение ИИ в бизнес: конвейеры контента, автоответы, базы знаний. Факты из своих проектов.</description>
   <language>ru</language>
-  <lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0300</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 09:00:00 +0300</lastBuildDate>
+  <item>
+    <title>Второй мозг для бизнеса: как собрать базу для ИИ из чатов, прайса и созвонов</title>
+    <link>https://petrsolovarov.ru/blog/vtoroy-mozg-dlya-biznesa-iz-svoih-materialov/</link>
+    <guid isPermaLink="true">https://petrsolovarov.ru/blog/vtoroy-mozg-dlya-biznesa-iz-svoih-materialov/</guid>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0300</pubDate>
+    <category>Документы и знания</category>
+    <description>Второй мозг для бизнеса из своих материалов: как выгрузить чаты ChatGPT, переписки, прайс и созвоны в базу, по которой ИИ-помощник отвечает клиентам.</description>
+    <enclosure url="https://petrsolovarov.ru/blog/vtoroy-mozg-dlya-biznesa-iz-svoih-materialov/img/cover.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>Как нарезать вебинар на Shorts и Reels нейросетью: настройка AutoClip</title>
     <link>https://petrsolovarov.ru/blog/kak-narezat-vebinar-na-shorts-reels-autoclip/</link>
